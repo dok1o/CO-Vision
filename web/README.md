@@ -38,3 +38,9 @@ Map tiles and district boundary data are based on [OpenStreetMap](https://www.op
 ```powershell
 powershell -File scripts/fetch_districts.ps1
 ```
+
+For a single-file public preview, regenerate `preview.html` after changing the web source files:
+
+```powershell
+powershell -File scripts/build_preview.ps1
+```

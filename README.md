@@ -112,6 +112,8 @@ npx --yes serve .
 
 The language can be switched in the header or selected directly with `?lang=en`, `?lang=ru`, or `?lang=kk`. District polygons are stored locally in `web/data/`; refresh them with `powershell -File scripts/fetch_districts.ps1` while respecting the OpenStreetMap/Nominatim usage policy.
 
+`web/preview.html` is a generated standalone build used for GitHub HTML preview links. Rebuild it after web changes with `powershell -File scripts/build_preview.ps1`.
+
 The remaining Python services are planned:
 
 ```bash
