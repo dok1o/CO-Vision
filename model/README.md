@@ -41,9 +41,9 @@ We matched other evenings in the same month, year and weekday at the same locati
 
 | Outcome | Incident nights | Matched control nights |
 |---|---:|---:|
-| Nights | 6 | 22 |
+| Nights | 6 | 21 |
 | Mean peak index, points | 13.51 | 15.48 |
-| Red nights | 0 / 6 | 0 / 22 |
+| Red nights | 0 / 6 | 0 / 21 |
 
 The mean within-case difference is **−2.20 points**, giving each incident equal weight. The Taraz case was added after the initial five-case pilot had been scored. The six-case result is therefore exploratory and susceptible to selection bias, not an independent holdout test. The expanded registry is not equivalent to 21 model validation examples: fifteen unique events are daytime or lack a reliable overnight time and cannot test this overnight index. This remains a small, geographically selective sample and offers no evidence that the current threshold identifies poisoning nights. No conditional logistic regression was fitted to six strata. Household faults, time of use and ventilation are unmeasured. Reanalysis uses reconstructed weather and the nightly peak may follow the reported event. Forecast lead time and notification delivery were not evaluated.
 
@@ -72,3 +72,7 @@ For the researcher handoff, provide CSV columns `place,lat,lon,night_start,devic
 **How often would Almaty get an alert?** “Across eight districts last winter, the archive model found zero red nights. We need archived forecast scenarios and delivery logs to estimate actual messages.”
 
 **What would you do next?** “Obtain timestamped, de-identified CO alarm activations and appliance types from the Emergency Department. Calibrate on early winters and reserve a later winter and new districts for prospective evaluation.”
+
+## Dashboard evidence panel
+
+Run `python -m model.export_dashboard` after a backtest, then `powershell -File scripts/build_preview.ps1`. The Backtest & replay section reads the bundled result files offline, including all six timelines, matched controls, winter counts and all twelve sensitivity variations.

@@ -859,6 +859,7 @@ select { min-width: 220px; padding: 0 28px 5px 0; border: 0; border-bottom: 1px 
     </a>
     <nav class="main-nav" aria-label="Primary navigation">
       <a class="active" href="#overview" data-i18n="navOverview">Overview</a>
+      <a href="#validation">Backtest & replay</a>
       <a href="#method" data-i18n="navMethod">How it works</a>
       <a href="#sources" data-i18n="navSources">Data sources</a>
     </nav>
@@ -1004,7 +1005,6 @@ select { min-width: 220px; padding: 0 28px 5px 0; border: 0; border-bottom: 1px 
         </aside>
       </div>
     </section>
-
     <section id="replay-view" class="dashboard-view replay-view" role="tabpanel" hidden>
       <div class="replay-toolbar">
         <div><p class="section-label" data-i18n="replayLabel">Historical case replay</p><h2 data-i18n="replayTitle">Reconstruct an incident night</h2></div>
@@ -1040,6 +1040,8 @@ select { min-width: 220px; padding: 0 28px 5px 0; border: 0; border-bottom: 1px 
         <div class="backtest-caveat"><strong data-i18n="importantContext">Important context</strong><p data-i18n="backtestCaveat">Small sample from news reports; next step — calibration on Emergency Dept data.</p></div>
       </div>
     </section>
+    <section id="validation" style="margin:32px 0;padding:24px;border:1px solid #dfe4df;border-radius:16px;background:white" aria-label="Model validation"></section>
+    <style>.validation-metrics{display:flex;gap:20px;flex-wrap:wrap}.validation-metrics article{min-width:160px}#validation table{border-collapse:collapse}#validation td,#validation th{padding:8px;text-align:left}#validation p{line-height:1.6;margin:14px 0}#validation details{margin:16px 0}#validation select{padding:12px;max-width:100%}</style>
   </main>
 
   <script>
@@ -1865,7 +1867,7 @@ const COPY = {
     riskLow: 'Low risk', riskWatch: 'Watch', riskHigh: 'High risk', loading: 'Loading', districtSuffix: 'District',
     updated: 'Updated {time}', peakAt: '{district} peaks {time}', noElevated: 'No elevated weather-risk window is expected tonight from 20:00 to 08:00.', dangerWindow: '{level} night window: {start}–{end}. Night peak at {peak}.',
     noStrongDriver: 'No strong weather driver is present. Chimney draft should remain comparatively stable.',
-    confidence: '{count} ECMWF scenarios: {elevated}% reach watch or high risk; {high}% reach high risk.', confidenceUnavailable: 'The ensemble feed is unavailable. No confidence percentage is claimed.',
+    confidence: '{count} GFS scenarios: {elevated}% reach watch or high risk; {high}% reach high risk.', confidenceUnavailable: 'The ensemble feed is unavailable. No confidence percentage is claimed.',
     ensembleWarning: 'The live forecast loaded, but the 51-member ensemble feed is unavailable. Confidence percentages are hidden.', offlineWarning: 'Offline — last updated {time}', demoWarning: 'No saved forecast is available. Demonstration data is shown and must not be treated as a live forecast.',
     mapUnavailable: 'The interactive map could not load. Check the connection and refresh the page.',
     actionLow: 'Keep your certified CO alarm active and maintain normal ventilation. Continue routine chimney and appliance checks.',
@@ -1891,7 +1893,7 @@ const COPY = {
     riskLow: 'Низкий риск', riskWatch: 'Внимание', riskHigh: 'Высокий риск', loading: 'Загрузка', districtSuffix: 'район',
     updated: 'Обновлено в {time}', peakAt: 'Пик: {district}, {time}', noElevated: 'Сегодня ночью с 20:00 до 08:00 повышенного погодного риска не ожидается.', dangerWindow: 'Ночной период «{level}»: {start}–{end}. Ночной пик в {peak}.',
     noStrongDriver: 'Сильных погодных факторов нет. Тяга дымохода должна оставаться относительно стабильной.',
-    confidence: '51 сценарий ECMWF: {elevated}% достигают жёлтого или красного уровня; {high}% — красного.', confidenceUnavailable: 'Ансамблевый прогноз недоступен. Процент уверенности не рассчитывается.',
+    confidence: '31 сценарий GFS: {elevated}% достигают жёлтого или красного уровня; {high}% — красного.', confidenceUnavailable: 'Ансамблевый прогноз недоступен. Процент уверенности не рассчитывается.',
     ensembleWarning: 'Основной прогноз загружен, но ансамбль из 51 сценария недоступен. Проценты уверенности скрыты.', offlineWarning: 'Офлайн — последние данные на {time}', demoWarning: 'Сохранённого прогноза нет. Показаны демонстрационные данные — их нельзя считать реальным прогнозом.',
     mapUnavailable: 'Интерактивная карта не загрузилась. Проверьте подключение и обновите страницу.',
     actionLow: 'Держите сертифицированный датчик CO включённым и поддерживайте обычную вентиляцию. Регулярно проверяйте дымоход и оборудование.',
@@ -1917,8 +1919,8 @@ const COPY = {
     riskLow: 'Төмен қауіп', riskWatch: 'Назар аудару', riskHigh: 'Жоғары қауіп', loading: 'Жүктелуде', districtSuffix: 'ауданы',
     updated: '{time} жаңартылды', peakAt: 'Шың: {district}, {time}', noElevated: 'Бүгін түнде 20:00–08:00 аралығында жоғары ауа райы қаупі күтілмейді.', dangerWindow: '«{level}» түнгі кезеңі: {start}–{end}. Түнгі шың: {peak}.',
     noStrongDriver: 'Күшті ауа райы факторы жоқ. Мұржа тартуы салыстырмалы түрде тұрақты болуы тиіс.',
-    confidence: 'ECMWF-тің 51 сценарийі: {elevated}% сары немесе қызыл деңгейге, {high}% қызыл деңгейге жетеді.', confidenceUnavailable: 'Ансамбль болжамы қолжетімсіз. Сенімділік пайызы есептелмейді.',
-    ensembleWarning: 'Негізгі болжам жүктелді, бірақ 51 сценарийлік ансамбль қолжетімсіз. Сенімділік пайызы жасырылды.', offlineWarning: 'Офлайн — соңғы деректер {time}', demoWarning: 'Сақталған болжам жоқ. Демонстрациялық деректер көрсетілді — оларды нақты болжам деп қабылдамаңыз.',
+    confidence: 'GFS-тің 31 сценарийі: {elevated}% сары немесе қызыл деңгейге, {high}% қызыл деңгейге жетеді.', confidenceUnavailable: 'Ансамбль болжамы қолжетімсіз. Сенімділік пайызы есептелмейді.',
+    ensembleWarning: 'Негізгі болжам жүктелді, бірақ 31 сценарийлік ансамбль қолжетімсіз. Сенімділік пайызы жасырылды.', offlineWarning: 'Офлайн — соңғы деректер {time}', demoWarning: 'Сақталған болжам жоқ. Демонстрациялық деректер көрсетілді — оларды нақты болжам деп қабылдамаңыз.',
     mapUnavailable: 'Интерактивті карта жүктелмеді. Байланысты тексеріп, бетті жаңартыңыз.',
     actionLow: 'Сертификатталған CO датчигін қосулы ұстаңыз және қалыпты желдетуді сақтаңыз. Мұржа мен жабдықты тұрақты тексеріңіз.',
     actionWatch: 'Мұржа мен CO датчигін тексеріңіз, бөлмені желдетіңіз және отын жанып жатқанда жапқышты жаппаңыз.',
@@ -1937,9 +1939,9 @@ const DEVICES = {
   open_chamber: { flueTemperature: 120, multiplier: 1.0 },
   closed_chamber: { flueTemperature: 120, multiplier: 0.4 },
 };
-const ENSEMBLE_MODEL = 'ecmwf_ifs025';
+const ENSEMBLE_MODEL = 'gfs_seamless';
 const FORECAST_CACHE_KEY = 'co-vision-live-forecast-v1';
-const ENSEMBLE_MEMBER_SUFFIXES = ['', ...Array.from({ length: 50 }, (_, index) => `_member${String(index + 1).padStart(2, '0')}`)];
+const ENSEMBLE_MEMBER_SUFFIXES = ['', ...Array.from({ length: 30 }, (_, index) => `_member${String(index + 1).padStart(2, '0')}`)];
 const REFRESH_INTERVAL_MS = 30 * 60 * 1000;
 const browserLocation = typeof location === 'undefined' ? { search: '' } : location;
 const browserStorage = typeof localStorage === 'undefined' ? { getItem: () => null, setItem: () => {} } : localStorage;
@@ -2035,7 +2037,7 @@ function analyseForecast(district, rows, device = state.device) {
   const nightPeak = nightHours.length ? nightHours.reduce((best, row) => row.score > best.score ? row : best, nightHours[0]) : peak;
   return { district, hours: future, peak, nightHours, nightPeak, highHours: future.filter((row) => row.score >= 60), watchHours: future.filter((row) => row.score >= 35) };
 }
-function summarizeEnsemble(memberResults, model = 'ECMWF IFS 0.25°') {
+function summarizeEnsemble(memberResults, model = 'GFS 31') {
   const counts = memberResults.reduce((total, result) => { total[level(result.peak.score)] += 1; return total; }, { low: 0, medium: 0, high: 0 });
   const memberCount = memberResults.length;
   const percentages = Object.fromEntries(Object.entries(counts).map(([key, count]) => [key, count / memberCount * 100]));
@@ -2130,7 +2132,7 @@ function renderDevicePicker() {
 function setDevice(device) {
   if (!DEVICES[device] || device === state.device) return;
   state.device = device; renderDevicePicker();
-  if (state.deterministicRows.length) { rebuildForecasts(); renderAll(); }
+  browserStorage.setItem('co-vision-device', device); loadForecasts();
 }
 function deviceLabel(device = state.device) {
   return tr(device === 'stove' ? 'deviceStove' : device === 'closed_chamber' ? 'deviceClosed' : 'deviceOpen');
@@ -2366,11 +2368,49 @@ function whenText(result) {
 }
 function actionText(score) { return tr(score >= 60 ? 'actionHigh' : score >= 35 ? 'actionWatch' : 'actionLow'); }
 
+function modelResult(district, card) {
+  if (card.source !== 'model' || !Array.isArray(card.hourly) || !card.hourly.length) throw new Error('Real model card unavailable');
+  const factors = { ...card.factors, inversion: card.factors.inv }; delete factors.inv;
+  const hours = card.hourly.map(h => ({time: h.time, score: h.index, factors}));
+  const peak = hours.find(h => h.time === card.peak_time) || hours.reduce((a,b) => a.score > b.score ? a : b);
+  return {district, card, hours, peak, nightHours: hours, nightPeak: peak,
+    highHours: hours.filter(h => h.score >= 60), watchHours: hours.filter(h => h.score >= 35),
+    ensemble: card.confidence === null ? null : {nightRedPercent: card.confidence * 100}};
+}
+async function loadModelCards() {
+  const key = `co-vision-model-${state.device}`, today = almatyDateString();
+  let cards, offline = false;
+  try {
+    cards = await Promise.all(DISTRICTS.map(d => fetchJson(`/api/risk?district=${d.names.en}&device=${state.device}`, 'Python model')));
+    cards.forEach((c,i) => modelResult(DISTRICTS[i],c));
+    browserStorage.setItem(key, JSON.stringify(cards));
+  } catch(error) {
+    console.warn('Python model unavailable', error);
+    cards = JSON.parse(browserStorage.getItem(key) || 'null'); offline = true;
+    if (!cards || cards.length !== 8) throw error;
+  }
+  state.forecasts.clear();
+  cards.forEach((c,i) => state.forecasts.set(DISTRICTS[i].id, modelResult(DISTRICTS[i],c)));
+  state.lastUpdated = new Date(cards[0].forecast_retrieved_utc); state.demo = false;
+  COPY.en.modelSource = COPY.ru.modelSource = COPY.kk.modelSource = offline
+    ? `Offline — saved Python model for ${cards[0].night}; retrieved ${cards[0].forecast_retrieved_utc}.`
+    : `Python model v0 · GFS 31 · night ${cards[0].night} (20:00–08:00 Almaty).`;
+  state.bannerKey = 'modelSource'; state.bannerVars = {};
+}
 function renderDetails(result) {
   const score = result.peak.score, risk = level(score);
+  document.querySelector('[data-i18n="forecastPeak"]').textContent = result.card ? 'Night peak' : '48-hour peak';
+  document.querySelector('[data-i18n="timelineLabel"]').textContent = result.card ? 'Model night · 20:00–08:00 Almaty' : '48-hour browser outlook';
   $('risk-score').textContent = Math.round(score); $('risk-badge').textContent = levelLabel(score); $('risk-badge').className = `risk-badge ${risk}`;
   $('peak-time').textContent = formatHour(result.peak.time); $('what-text').textContent = whatText(result); $('when-text').textContent = whenText(result); $('action-text').textContent = actionText(score);
-  if (result.ensemble) {
+  $('ensemble-bar').hidden = Boolean(result.card);
+  document.querySelector('.ensemble-legend').hidden = Boolean(result.card);
+  if (result.card) {
+    const c = result.card;
+    $('what-text').textContent = c.what; $('action-text').textContent = c.action;
+    $('when-text').textContent = c.window?.length ? c.red_hours.map(t => formatHour(t)).join(', ') : 'No red hour in this model night.';
+    $('confidence-text').textContent = c.confidence === null ? 'Ensemble incomplete; agreement unavailable.' : `${c.ensemble.red} of ${c.ensemble.expected} GFS weather scenarios reach red. This is not poisoning probability.`;
+  } else if (result.ensemble) {
     const { memberCount, percentages, elevatedPercent, highPercent } = result.ensemble;
     $('confidence-text').textContent = tr('confidence', { count: memberCount, elevated: Math.round(elevatedPercent), high: Math.round(highPercent) });
     $('ensemble-low').style.width = `${percentages.low}%`; $('ensemble-watch').style.width = `${percentages.medium}%`; $('ensemble-high').style.width = `${percentages.high}%`;
@@ -2392,11 +2432,14 @@ function renderChart(result) {
   const width = 900, height = 210, padX = 34, padY = 18;
   const x = (i) => padX + i * (width - padX * 2) / (result.hours.length - 1), y = (score) => height - padY - score * (height - padY * 2) / 100;
   const points = result.hours.map((h, i) => `${x(i)},${y(h.score)}`).join(' '), area = `${padX},${height - padY} ${points} ${x(result.hours.length - 1)},${height - padY}`;
-  const peakIndex = result.hours.indexOf(result.peak), labels = [0, 12, 24, 36, 47].map((i) => `<text class="chart-label" x="${x(i)}" y="205" text-anchor="middle">${formatHour(result.hours[i].time)}</text>`).join('');
+  const peakIndex = result.hours.indexOf(result.peak), labels = [...new Set([0, Math.floor(result.hours.length/2), result.hours.length-1])].map((i) => `<text class="chart-label" x="${x(i)}" y="205" text-anchor="middle">${formatHour(result.hours[i].time)}</text>`).join('');
   $('timeline-chart').innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"><defs><linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17824f" stop-opacity=".16"/><stop offset="1" stop-color="#17824f" stop-opacity="0"/></linearGradient></defs>${[25,50,75].map(v=>`<line class="chart-grid" x1="${padX}" x2="${width-padX}" y1="${y(v)}" y2="${y(v)}"/>`).join('')}<line class="chart-threshold" x1="${padX}" x2="${width-padX}" y1="${y(60)}" y2="${y(60)}"/><polygon class="chart-area" points="${area}"/><polyline class="chart-line" points="${points}"/><circle class="chart-dot" cx="${x(peakIndex)}" cy="${y(result.peak.score)}" r="5"/>${labels}</svg>`;
 }
 function renderFactors(result) {
   const labels = COPY[state.language].factors;
+  if (result.card) {
+    $('factor-bars').innerHTML = Object.entries(result.card.contributions).map(([k,v]) => `<div class="factor"><div class="factor-top"><span>${labels[k === 'inv' ? 'inversion' : k]}</span><strong>${v.toFixed(2)} points</strong></div><div class="factor-track"><i style="width:${v}%"></i></div></div>`).join(''); return;
+  }
   $('factor-bars').innerHTML = Object.entries(result.peak.factors).sort((a,b) => b[1]-a[1]).map(([key, value]) => `<div class="factor"><div class="factor-top"><span>${labels[key]}</span><strong>${Math.round(value * 100)}%</strong></div><div class="factor-track"><i style="width:${Math.round(value * 100)}%"></i></div></div>`).join('');
 }
 function renderAll() {
@@ -2426,6 +2469,7 @@ async function loadForecasts({ silent = false } = {}) {
   if (state.loading) return;
   state.loading = true; $('refresh-btn').classList.add('loading'); if (!silent) { state.bannerKey = null; state.bannerVars = {}; renderBanner(); }
   try {
+    try { await loadModelCards(); return; } catch (error) { console.warn('Using browser estimate', error); }
     state.deterministicRows = await fetchDeterministicForecasts(); state.ensembleRows = []; state.cachedEnsembles = {}; state.bannerKey = null; state.bannerVars = {};
     try { state.ensembleRows = await fetchEnsembleForecasts(); }
     catch (error) { console.warn('Ensemble unavailable', error); state.bannerKey = 'ensembleWarning'; }
@@ -2443,11 +2487,17 @@ async function loadForecasts({ silent = false } = {}) {
       state.cachedEnsembles = {}; rebuildForecasts();
     }
   } finally {
-    state.loading = false; $('refresh-btn').classList.remove('loading'); renderBanner(); renderAll(); scheduleRefresh();
+    state.loading = false; $('refresh-btn').classList.remove('loading'); if (state.forecasts.size && ![...state.forecasts.values()][0].card) {
+      COPY.en.browserSource = COPY.ru.browserSource = COPY.kk.browserSource = 'Browser estimate — Python model unavailable. ' + (state.bannerKey ? tr(state.bannerKey, state.bannerVars) : '');
+      state.bannerKey = 'browserSource'; state.bannerVars = {};
+      state.forecasts.forEach(r => { r.ensemble = null; });
+    }
+    renderBanner(); renderAll(); scheduleRefresh();
   }
 }
 
 function init() {
+  const savedDevice = browserStorage.getItem('co-vision-device'); if (DEVICES[savedDevice]) state.device = savedDevice;
   document.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
   document.querySelectorAll('[data-device]').forEach((button) => button.addEventListener('click', () => setDevice(button.dataset.device)));
   document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
@@ -2463,7 +2513,53 @@ function init() {
 }
 
 if (typeof document !== 'undefined') init();
-if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, DEVICES, REPLAY_CASES, draftPressure, scoreHour, frostRunForDate, alertEndpoint, alertPayload, alertResultStatus, archiveParams, rowsFromHourly, analyseReplay };
+if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, DEVICES, REPLAY_CASES, draftPressure, scoreHour, frostRunForDate, alertEndpoint, alertPayload, alertResultStatus, archiveParams, rowsFromHourly, analyseReplay, modelResult };
+
+</script>
+  <script>
+window.CO_VALIDATION = {"backtest_results": {"cases": {"n": 6, "mean_index": 13.51, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 15.476, "red_nights": 0, "red_fraction": 0.0}, "mean_within_case_difference": -2.196, "studies": [{"id": "karaganda-2021", "place": "Karaganda", "night": "2021-02-28", "source": "https://www.inform.kz/ru/chetyre-cheloveka-otravilis-ugarnym-gazom-v-karagande_a3760179", "device": "stove", "lat": 49.8, "lon": 73.1, "index": 39.9458360794, "controls": [{"night": "2021-02-07", "index": 26.306623826, "red": false}, {"night": "2021-02-14", "index": 1.57697042, "red": false}, {"night": "2021-02-21", "index": 30.6, "red": false}], "timeline": [{"night": "2021-02-21", "index": 30.6, "red": false}, {"night": "2021-02-22", "index": 11.75, "red": false}, {"night": "2021-02-23", "index": 40.3973433584, "red": false}, {"night": "2021-02-24", "index": 17.6, "red": false}, {"night": "2021-02-25", "index": 16.4, "red": false}, {"night": "2021-02-26", "index": 10.5, "red": false}, {"night": "2021-02-27", "index": 33.9513330983, "red": false}, {"night": "2021-02-28", "index": 39.9458360794, "red": false}, {"night": "2021-03-01", "index": 12.675797542, "red": false}, {"night": "2021-03-02", "index": 2.3, "red": false}, {"night": "2021-03-03", "index": 22.6869966465, "red": false}, {"night": "2021-03-04", "index": 16.925797542, "red": false}, {"night": "2021-03-05", "index": 10.711895816, "red": false}, {"night": "2021-03-06", "index": 11.0597926482, "red": false}, {"night": "2021-03-07", "index": 10.0501426722, "red": false}]}, {"id": "petropavl-2023", "place": "Petropavl", "night": "2023-01-23", "source": "https://www.gov.kz/memleket/entities/emer/press/news/details/493833?lang=ru", "device": "stove", "lat": 54.87, "lon": 69.15, "index": 0.5856604687, "controls": [{"night": "2023-01-02", "index": 35.475797542, "red": false}, {"night": "2023-01-09", "index": 6.6666666667, "red": false}, {"night": "2023-01-16", "index": 0.7598461787, "red": false}, {"night": "2023-01-30", "index": 3.3333333333, "red": false}], "timeline": [{"night": "2023-01-16", "index": 0.7598461787, "red": false}, {"night": "2023-01-17", "index": 3.3333333333, "red": false}, {"night": "2023-01-18", "index": 13.9166666667, "red": false}, {"night": "2023-01-19", "index": 20.5, "red": false}, {"night": "2023-01-20", "index": 12.5, "red": false}, {"night": "2023-01-21", "index": 20.8333333333, "red": false}, {"night": "2023-01-22", "index": 14.0704598746, "red": false}, {"night": "2023-01-23", "index": 0.5856604687, "red": false}, {"night": "2023-01-24", "index": 1.5, "red": false}, {"night": "2023-01-25", "index": 2.25, "red": false}, {"night": "2023-01-26", "index": 10.2833333333, "red": false}, {"night": "2023-01-27", "index": 13.8137198943, "red": false}, {"night": "2023-01-28", "index": 7.3608938322, "red": false}, {"night": "2023-01-29", "index": 0.0, "red": false}, {"night": "2023-01-30", "index": 3.3333333333, "red": false}]}, {"id": "novoishimskoye-2023", "place": "Novoishimskoye", "night": "2023-03-07", "source": "https://www.gov.kz/memleket/entities/emer/press/news/details/518788?lang=ru", "device": "stove", "lat": 53.203, "lon": 66.826, "index": 8.8770531912, "controls": [{"night": "2023-03-14", "index": 17.0417398968, "red": false}, {"night": "2023-03-21", "index": 21.1146849715, "red": false}, {"night": "2023-03-28", "index": 6.0068893636, "red": false}], "timeline": [{"night": "2023-02-28", "index": 15.0460099783, "red": false}, {"night": "2023-03-01", "index": 5.9908856564, "red": false}, {"night": "2023-03-02", "index": 0.3577017577, "red": false}, {"night": "2023-03-03", "index": 21.7372065633, "red": false}, {"night": "2023-03-04", "index": 15.9526539306, "red": false}, {"night": "2023-03-05", "index": 16.259302112, "red": false}, {"night": "2023-03-06", "index": 3.7684410797, "red": false}, {"night": "2023-03-07", "index": 8.8770531912, "red": false}, {"night": "2023-03-08", "index": 18.7822444049, "red": false}, {"night": "2023-03-09", "index": 14.5026539306, "red": false}, {"night": "2023-03-10", "index": 22.2832909334, "red": false}, {"night": "2023-03-11", "index": 10.7593949335, "red": false}, {"night": "2023-03-12", "index": 1.6782365865, "red": false}, {"night": "2023-03-13", "index": 22.3072621451, "red": false}, {"night": "2023-03-14", "index": 17.0417398968, "red": false}]}, {"id": "semey-march-2023", "place": "Semey", "night": "2023-03-08", "source": "https://www.gov.kz/memleket/entities/emer/press/news/details/518788?lang=ru", "device": "stove", "lat": 50.41, "lon": 80.23, "index": 4.0312157664, "controls": [{"night": "2023-03-01", "index": 19.9243955644, "red": false}, {"night": "2023-03-15", "index": 19.6448515184, "red": false}, {"night": "2023-03-22", "index": 9.4364800236, "red": false}, {"night": "2023-03-29", "index": 14.3017075517, "red": false}], "timeline": [{"night": "2023-03-01", "index": 19.9243955644, "red": false}, {"night": "2023-03-02", "index": 13.1375447636, "red": false}, {"night": "2023-03-03", "index": 7.5538011386, "red": false}, {"night": "2023-03-04", "index": 0.7367761162, "red": false}, {"night": "2023-03-05", "index": 24.3417398968, "red": false}, {"night": "2023-03-06", "index": 5.7352956615, "red": false}, {"night": "2023-03-07", "index": 27.5013758415, "red": false}, {"night": "2023-03-08", "index": 4.0312157664, "red": false}, {"night": "2023-03-09", "index": 1.8001426722, "red": false}, {"night": "2023-03-10", "index": 17.2290703156, "red": false}, {"night": "2023-03-11", "index": 22.903035875, "red": false}, {"night": "2023-03-12", "index": 2.5697887563, "red": false}, {"night": "2023-03-13", "index": 2.259302112, "red": false}, {"night": "2023-03-14", "index": 5.9131703408, "red": false}, {"night": "2023-03-15", "index": 19.6448515184, "red": false}]}, {"id": "semey-dec-2023", "place": "Semey", "night": "2023-12-10", "source": "https://astanatv.kz/ru/news/99791/", "device": "stove", "lat": 50.41, "lon": 80.23, "index": 15.5, "controls": [{"night": "2023-12-03", "index": 19.218111924, "red": false}, {"night": "2023-12-17", "index": 18.25, "red": false}, {"night": "2023-12-24", "index": 16.6051518168, "red": false}, {"night": "2023-12-31", "index": 5.5572621451, "red": false}], "timeline": [{"night": "2023-12-03", "index": 19.218111924, "red": false}, {"night": "2023-12-04", "index": 14.0908856564, "red": false}, {"night": "2023-12-05", "index": 22.9713844557, "red": false}, {"night": "2023-12-06", "index": 4.1120585011, "red": false}, {"night": "2023-12-07", "index": 3.3333333333, "red": false}, {"night": "2023-12-08", "index": 6.6666666667, "red": false}, {"night": "2023-12-09", "index": 13.0, "red": false}, {"night": "2023-12-10", "index": 15.5, "red": false}, {"night": "2023-12-11", "index": 17.25, "red": false}, {"night": "2023-12-12", "index": 10.0, "red": false}, {"night": "2023-12-13", "index": 12.25, "red": false}, {"night": "2023-12-14", "index": 16.0, "red": false}, {"night": "2023-12-15", "index": 11.25, "red": false}, {"night": "2023-12-16", "index": 18.5, "red": false}, {"night": "2023-12-17", "index": 18.25, "red": false}]}, {"id": "taraz-2023", "place": "Taraz", "night": "2023-03-06", "source": "https://www.gov.kz/org/emer/press/news/details/517882?lang=ru", "device": "stove", "lat": 42.9, "lon": 71.37, "index": 12.1186657563, "controls": [{"night": "2023-03-13", "index": 36.6221311686, "red": false}, {"night": "2023-03-20", "index": 5.8619423082, "red": false}, {"night": "2023-03-27", "index": 10.6925252927, "red": false}], "timeline": [{"night": "2023-02-27", "index": 19.7751556164, "red": false}, {"night": "2023-02-28", "index": 12.2960099783, "red": false}, {"night": "2023-03-01", "index": 12.0484043789, "red": false}, {"night": "2023-03-02", "index": 14.1129669748, "red": false}, {"night": "2023-03-03", "index": 3.9881356798, "red": false}, {"night": "2023-03-04", "index": 21.5069895878, "red": false}, {"night": "2023-03-05", "index": 12.7233874821, "red": false}, {"night": "2023-03-06", "index": 12.1186657563, "red": false}, {"night": "2023-03-07", "index": 20.2913645312, "red": false}, {"night": "2023-03-08", "index": 3.6910775232, "red": false}, {"night": "2023-03-09", "index": 32.8302124782, "red": false}, {"night": "2023-03-10", "index": 26.0778636891, "red": false}, {"night": "2023-03-11", "index": 19.2213073173, "red": false}, {"night": "2023-03-12", "index": 4.5293564971, "red": false}, {"night": "2023-03-13", "index": 36.6221311686, "red": false}]}], "winter": {"start": "2025-12-01", "end": "2026-02-28", "nights": 90, "device": "open_chamber", "city_rule": "any district red", "city_red_nights": 0, "city_red_dates": [], "districts": {"Alatau": {"nights": 90, "red_nights": 0, "dates": []}, "Almaly": {"nights": 90, "red_nights": 0, "dates": []}, "Auezov": {"nights": 90, "red_nights": 0, "dates": []}, "Bostandyk": {"nights": 90, "red_nights": 0, "dates": []}, "Medeu": {"nights": 90, "red_nights": 0, "dates": []}, "Nauryzbay": {"nights": 90, "red_nights": 0, "dates": []}, "Turksib": {"nights": 90, "red_nights": 0, "dates": []}, "Zhetysu": {"nights": 90, "red_nights": 0, "dates": []}}, "verified_city_incident_coverage": null, "coverage_note": "A population-based Almaty incident series is unavailable."}, "model_freeze": "a23c514fa167189aa0550b05dc1baf956bbce3b0", "weights": {"draft": 0.3, "thaw": 0.2, "inv": 0.2, "fog": 0.1, "gust": 0.1, "frost": 0.1}, "red_threshold": 60, "incident_input": "pilot_incidents.csv", "excluded": [], "incident_registry": {"reports": 22, "unique_incident_location_dates": 21, "overnight_eligible": 6, "daytime_or_time_unresolved": 15, "duplicate_reports": 1, "eligible_ids": ["karaganda-2021", "petropavl-2023", "novoishimskoye-2023", "semey-march-2023", "semey-dec-2023", "taraz-2023"], "excluded_ids": ["hleborob-2022", "evgenyevka-2022", "novoilinovka-2022", "semey-nov-2022", "semey-dec-2022", "astana-dec-2022", "ust-kamenogorsk-2023", "astana-hostel-2023", "karaturyk-2024", "zhangiztobe-2023", "glubokoe-2023", "belaya-gora-2023", "atyrau-2024", "almaty-shugyla-2024", "east-kazakhstan-2024"], "note": "Only cases with a source reporting an event within 20:00\u201308:00 enter the night model. Date-only and daytime events are catalogued but do not count as overnight validation examples."}, "cohort_selection_note": "The Taraz case was added after the initial five-case pilot had been scored. The six-case result is exploratory and susceptible to selection bias, not an independent holdout validation. Weights and threshold remained fixed.", "design": "Same point, weekday, month and year of local evening. Other known incident nights at the point excluded.", "interpretation": "Retrospective weather reconstruction. A full-night peak can occur after an incident. Red nights estimate weather flags only. Historical ensemble alert delivery was not evaluated.", "inversion": "All archive hours use RH >95% and wind <2 m/s as an inversion proxy. It overlaps the fog factor. Forecast cards use 850 hPa temperatures.", "conditional_logit": "Not estimated in this descriptive pilot.", "weather_urls": ["https://archive-api.open-meteo.com/v1/archive?latitude=49.8&longitude=73.1&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2021-02-03&end_date=2021-03-08&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms", "https://archive-api.open-meteo.com/v1/archive?latitude=54.87&longitude=69.15&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2022-12-29&end_date=2023-01-31&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms", "https://archive-api.open-meteo.com/v1/archive?latitude=53.203&longitude=66.826&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2023-02-24&end_date=2023-03-29&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms", "https://archive-api.open-meteo.com/v1/archive?latitude=50.41&longitude=80.23&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2023-02-25&end_date=2023-03-30&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms", "https://archive-api.open-meteo.com/v1/archive?latitude=50.41&longitude=80.23&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2023-11-29&end_date=2024-01-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms", "https://archive-api.open-meteo.com/v1/archive?latitude=42.9&longitude=71.37&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2023-02-23&end_date=2023-03-28&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms", "https://archive-api.open-meteo.com/v1/archive?latitude=43.305&longitude=76.814&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms", "https://archive-api.open-meteo.com/v1/archive?latitude=43.252&longitude=76.92&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms", "https://archive-api.open-meteo.com/v1/archive?latitude=43.224&longitude=76.851&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms", "https://archive-api.open-meteo.com/v1/archive?latitude=43.177&longitude=76.908&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms", "https://archive-api.open-meteo.com/v1/archive?latitude=43.255&longitude=76.972&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms", "https://archive-api.open-meteo.com/v1/archive?latitude=43.193&longitude=76.8&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms", "https://archive-api.open-meteo.com/v1/archive?latitude=43.338&longitude=76.982&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms", "https://archive-api.open-meteo.com/v1/archive?latitude=43.289&longitude=76.933&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"]}, "sensitivity": {"model_freeze": "a23c514fa167189aa0550b05dc1baf956bbce3b0", "method": "Vary one expert weight by \u00b120%, then renormalise all six weights to sum to one.", "baseline": {"cases": {"n": 6, "mean_index": 13.51, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 15.476, "red_nights": 0, "red_fraction": 0.0}, "city_red_dates": []}, "variants": [{"factor": "draft", "relative_change": -0.2, "weights": {"draft": 0.2553191489361702, "thaw": 0.2127659574468085, "inv": 0.2127659574468085, "fog": 0.10638297872340426, "gust": 0.10638297872340426, "frost": 0.10638297872340426}, "cases": {"n": 6, "mean_index": 13.975, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 16.003, "red_nights": 0, "red_fraction": 0.0}, "mean_within_case_difference": -2.261, "winter_city_red_nights": 0, "city_dates_added": [], "city_dates_removed": []}, {"factor": "draft", "relative_change": 0.2, "weights": {"draft": 0.33962264150943394, "thaw": 0.18867924528301888, "inv": 0.18867924528301888, "fog": 0.09433962264150944, "gust": 0.09433962264150944, "frost": 0.09433962264150944}, "cases": {"n": 6, "mean_index": 13.098, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 15.011, "red_nights": 0, "red_fraction": 0.0}, "mean_within_case_difference": -2.14, "winter_city_red_nights": 0, "city_dates_added": [], "city_dates_removed": []}, {"factor": "thaw", "relative_change": -0.2, "weights": {"draft": 0.31249999999999994, "thaw": 0.16666666666666669, "inv": 0.20833333333333331, "fog": 0.10416666666666666, "gust": 0.10416666666666666, "frost": 0.10416666666666666}, "cases": {"n": 6, "mean_index": 12.762, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 14.315, "red_nights": 0, "red_fraction": 0.0}, "mean_within_case_difference": -1.792, "winter_city_red_nights": 0, "city_dates_added": [], "city_dates_removed": []}, {"factor": "thaw", "relative_change": 0.2, "weights": {"draft": 0.28846153846153844, "thaw": 0.23076923076923075, "inv": 0.19230769230769232, "fog": 0.09615384615384616, "gust": 0.09615384615384616, "frost": 0.09615384615384616}, "cases": {"n": 6, "mean_index": 14.2, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 16.561, "red_nights": 0, "red_fraction": 0.0}, "mean_within_case_difference": -2.58, "winter_city_red_nights": 0, "city_dates_added": [], "city_dates_removed": []}, {"factor": "inv", "relative_change": -0.2, "weights": {"draft": 0.31249999999999994, "thaw": 0.20833333333333331, "inv": 0.16666666666666669, "fog": 0.10416666666666666, "gust": 0.10416666666666666, "frost": 0.10416666666666666}, "cases": {"n": 6, "mean_index": 14.073, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 15.922, "red_nights": 0, "red_fraction": 0.0}, "mean_within_case_difference": -2.056, "winter_city_red_nights": 0, "city_dates_added": [], "city_dates_removed": []}, {"factor": "inv", "relative_change": 0.2, "weights": {"draft": 0.28846153846153844, "thaw": 0.19230769230769232, "inv": 0.23076923076923075, "fog": 0.09615384615384616, "gust": 0.09615384615384616, "frost": 0.09615384615384616}, "cases": {"n": 6, "mean_index": 12.99, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 15.064, "red_nights": 0, "red_fraction": 0.0}, "mean_within_case_difference": -2.325, "winter_city_red_nights": 0, "city_dates_added": [], "city_dates_removed": []}, {"factor": "fog", "relative_change": -0.2, "weights": {"draft": 0.30612244897959184, "thaw": 0.20408163265306123, "inv": 0.20408163265306123, "fog": 0.08163265306122451, "gust": 0.10204081632653061, "frost": 0.10204081632653061}, "cases": {"n": 6, "mean_index": 13.785, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 15.695, "red_nights": 0, "red_fraction": 0.0}, "mean_within_case_difference": -2.127, "winter_city_red_nights": 0, "city_dates_added": [], "city_dates_removed": []}, {"factor": "fog", "relative_change": 0.2, "weights": {"draft": 0.29411764705882354, "thaw": 0.19607843137254902, "inv": 0.19607843137254902, "fog": 0.11764705882352941, "gust": 0.09803921568627451, "frost": 0.09803921568627451}, "cases": {"n": 6, "mean_index": 13.245, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 15.266, "red_nights": 0, "red_fraction": 0.0}, "mean_within_case_difference": -2.262, "winter_city_red_nights": 0, "city_dates_added": [], "city_dates_removed": []}, {"factor": "gust", "relative_change": -0.2, "weights": {"draft": 0.30612244897959184, "thaw": 0.20408163265306123, "inv": 0.20408163265306123, "fog": 0.10204081632653061, "gust": 0.08163265306122451, "frost": 0.10204081632653061}, "cases": {"n": 6, "mean_index": 13.374, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 15.572, "red_nights": 0, "red_fraction": 0.0}, "mean_within_case_difference": -2.428, "winter_city_red_nights": 0, "city_dates_added": [], "city_dates_removed": []}, {"factor": "gust", "relative_change": 0.2, "weights": {"draft": 0.29411764705882354, "thaw": 0.19607843137254902, "inv": 0.19607843137254902, "fog": 0.09803921568627451, "gust": 0.11764705882352941, "frost": 0.09803921568627451}, "cases": {"n": 6, "mean_index": 13.64, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 15.396, "red_nights": 0, "red_fraction": 0.0}, "mean_within_case_difference": -1.983, "winter_city_red_nights": 0, "city_dates_added": [], "city_dates_removed": []}, {"factor": "frost", "relative_change": -0.2, "weights": {"draft": 0.30612244897959184, "thaw": 0.20408163265306123, "inv": 0.20408163265306123, "fog": 0.10204081632653061, "gust": 0.10204081632653061, "frost": 0.08163265306122451}, "cases": {"n": 6, "mean_index": 13.105, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 15.371, "red_nights": 0, "red_fraction": 0.0}, "mean_within_case_difference": -2.515, "winter_city_red_nights": 0, "city_dates_added": [], "city_dates_removed": []}, {"factor": "frost", "relative_change": 0.2, "weights": {"draft": 0.29411764705882354, "thaw": 0.19607843137254902, "inv": 0.19607843137254902, "fog": 0.09803921568627451, "gust": 0.09803921568627451, "frost": 0.11764705882352941}, "cases": {"n": 6, "mean_index": 13.898, "red_nights": 0, "red_fraction": 0.0}, "controls": {"n": 21, "mean_index": 15.577, "red_nights": 0, "red_fraction": 0.0}, "mean_within_case_difference": -1.89, "winter_city_red_nights": 0, "city_dates_added": [], "city_dates_removed": []}]}};
+
+</script>
+  <script>
+/* Local evidence panel. Generated data comes from python -m model.export_dashboard. */
+(function () {
+  'use strict';
+  const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const metric = (name, value) => `<article><small>${name}</small><p><strong>${escape(value)}</strong></p></article>`;
+  function render(data) {
+    const b = data.backtest_results, s = data.sensitivity;
+    const total = Object.values(b.winter.districts).reduce((n, d) => n + d.nights, 0);
+    const redTotal = Object.values(b.winter.districts).reduce((n, d) => n + d.red_nights, 0);
+    return `<h2>Backtest and sensitivity</h2>
+      <p>Small news-based sample; calibration on Emergency Dept alarm logs is our pilot request. Six-case results are exploratory. A green weather score does not establish safe indoor air.</p>
+      <div class="validation-metrics">${metric('Incident nights / red', `${b.cases.n} / ${b.cases.red_nights}`)}${metric('Control nights / red', `${b.controls.n} / ${b.controls.red_nights}`)}${metric('Mean index: cases / controls', `${b.cases.mean_index.toFixed(2)} / ${b.controls.mean_index.toFixed(2)}`)}${metric('Winter district-nights / red', `${total} / ${redTotal}`)}${metric('Winter city nights / red', `${b.winter.nights} / ${b.winter.city_red_nights}`)}${metric('Documented unique events', b.incident_registry.unique_incident_location_dates)}</div>
+      <p>Winter: ${escape(b.winter.start)} to ${escape(b.winter.end)}. Citywide incident coverage is unknown. Controls are matched by location, month, year and weekday; their true incident status is unknown.</p>
+      <details><summary>Weight sensitivity: ${s.variants.length} variations (each weight ±20%, renormalised)</summary>
+      <div style="overflow:auto"><table><thead><tr><th>Weight</th><th>Change</th><th>Case mean</th><th>Control mean</th><th>Red cases</th><th>Red controls</th><th>City red nights</th></tr></thead><tbody>${s.variants.map(v => `<tr><td>${escape(v.factor)}</td><td>${Math.round(v.relative_change * 100)}%</td><td>${v.cases.mean_index}</td><td>${v.controls.mean_index}</td><td>${v.cases.red_nights}</td><td>${v.controls.red_nights}</td><td>${v.winter_city_red_nights}</td></tr>`).join('')}</tbody></table></div></details>
+      <h3>Historical replay · ERA5 archive</h3><p>Inversion proxied by humidity + calm wind. Reconstructed full-night peaks may occur after the event; this is not an advance forecast.</p>
+      <label for="validation-case">Documented incident (outside Almaty)</label>
+      <select id="validation-case">${b.studies.map((v, i) => `<option value="${i}">${escape(v.place)} · ${escape(v.night)}</option>`).join('')}</select>
+      <div id="validation-replay"></div><p>${escape(b.cohort_selection_note)}</p>`;
+  }
+  function replay(study) {
+    const rows = study.timeline, y = v => 150 - v * 1.2;
+    const x = i => 40 + i * 720 / Math.max(1, rows.length - 1);
+    const points = rows.map((r, i) => `${x(i)},${y(r.index)}`).join(' ');
+    const i = rows.findIndex(r => r.night === study.night);
+    const source = /^https?:\/\//.test(study.source) ? study.source : '#';
+    return `<p><strong>${escape(study.place)} · ${escape(study.night)} · index ${study.index.toFixed(2)}</strong> · <a href="${escape(source)}" target="_blank" rel="noreferrer">Incident source</a></p>
+      <svg role="img" aria-label="Index seven nights before and after incident; red threshold 60" viewBox="0 0 800 190" style="width:100%;max-height:240px;background:#fafbf9"><line x1="40" x2="760" y1="${y(60)}" y2="${y(60)}" stroke="#c54c36" stroke-dasharray="4 4"/><text x="42" y="${y(60)-5}" font-size="12">Red threshold 60</text><polyline points="${points}" fill="none" stroke="#17824f" stroke-width="3"/><circle cx="${x(i)}" cy="${y(study.index)}" r="6" fill="#d89b00"/>${[0, i, rows.length-1].map(n => `<text x="${x(n)}" y="178" text-anchor="middle" font-size="12">${escape(rows[n].night)}</text>`).join('')}</svg>
+      <details><summary>Exact timeline and matched control scores</summary><p>${rows.map(r => `${escape(r.night)}: ${r.index.toFixed(2)}${r.night === study.night ? ' (incident)' : ''}`).join(' · ')}</p><p>Controls: ${study.controls.map(r => `${escape(r.night)}: ${r.index.toFixed(2)}`).join(' · ')}</p></details>`;
+  }
+  if (typeof module !== 'undefined') module.exports = {render, replay};
+  if (typeof document === 'undefined') return;
+  const root = document.getElementById('validation');
+  if (!window.CO_VALIDATION) { root.textContent = 'Validation data unavailable. Run python -m model.export_dashboard.'; return; }
+  root.innerHTML = render(window.CO_VALIDATION);
+  const select = document.getElementById('validation-case');
+  const update = () => { document.getElementById('validation-replay').innerHTML = replay(window.CO_VALIDATION.backtest_results.studies[Number(select.value)]); };
+  select.addEventListener('change', update); update();
+})();
 
 </script>
 </body>

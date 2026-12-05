@@ -32,7 +32,7 @@ const COPY = {
     riskLow: 'Low risk', riskWatch: 'Watch', riskHigh: 'High risk', loading: 'Loading', districtSuffix: 'District',
     updated: 'Updated {time}', peakAt: '{district} peaks {time}', noElevated: 'No elevated weather-risk window is expected tonight from 20:00 to 08:00.', dangerWindow: '{level} night window: {start}–{end}. Night peak at {peak}.',
     noStrongDriver: 'No strong weather driver is present. Chimney draft should remain comparatively stable.',
-    confidence: '{count} ECMWF scenarios: {elevated}% reach watch or high risk; {high}% reach high risk.', confidenceUnavailable: 'The ensemble feed is unavailable. No confidence percentage is claimed.',
+    confidence: '{count} GFS scenarios: {elevated}% reach watch or high risk; {high}% reach high risk.', confidenceUnavailable: 'The ensemble feed is unavailable. No confidence percentage is claimed.',
     ensembleWarning: 'The live forecast loaded, but the 51-member ensemble feed is unavailable. Confidence percentages are hidden.', offlineWarning: 'Offline — last updated {time}', demoWarning: 'No saved forecast is available. Demonstration data is shown and must not be treated as a live forecast.',
     mapUnavailable: 'The interactive map could not load. Check the connection and refresh the page.',
     actionLow: 'Keep your certified CO alarm active and maintain normal ventilation. Continue routine chimney and appliance checks.',
@@ -58,7 +58,7 @@ const COPY = {
     riskLow: 'Низкий риск', riskWatch: 'Внимание', riskHigh: 'Высокий риск', loading: 'Загрузка', districtSuffix: 'район',
     updated: 'Обновлено в {time}', peakAt: 'Пик: {district}, {time}', noElevated: 'Сегодня ночью с 20:00 до 08:00 повышенного погодного риска не ожидается.', dangerWindow: 'Ночной период «{level}»: {start}–{end}. Ночной пик в {peak}.',
     noStrongDriver: 'Сильных погодных факторов нет. Тяга дымохода должна оставаться относительно стабильной.',
-    confidence: '51 сценарий ECMWF: {elevated}% достигают жёлтого или красного уровня; {high}% — красного.', confidenceUnavailable: 'Ансамблевый прогноз недоступен. Процент уверенности не рассчитывается.',
+    confidence: '31 сценарий GFS: {elevated}% достигают жёлтого или красного уровня; {high}% — красного.', confidenceUnavailable: 'Ансамблевый прогноз недоступен. Процент уверенности не рассчитывается.',
     ensembleWarning: 'Основной прогноз загружен, но ансамбль из 51 сценария недоступен. Проценты уверенности скрыты.', offlineWarning: 'Офлайн — последние данные на {time}', demoWarning: 'Сохранённого прогноза нет. Показаны демонстрационные данные — их нельзя считать реальным прогнозом.',
     mapUnavailable: 'Интерактивная карта не загрузилась. Проверьте подключение и обновите страницу.',
     actionLow: 'Держите сертифицированный датчик CO включённым и поддерживайте обычную вентиляцию. Регулярно проверяйте дымоход и оборудование.',
@@ -84,8 +84,8 @@ const COPY = {
     riskLow: 'Төмен қауіп', riskWatch: 'Назар аудару', riskHigh: 'Жоғары қауіп', loading: 'Жүктелуде', districtSuffix: 'ауданы',
     updated: '{time} жаңартылды', peakAt: 'Шың: {district}, {time}', noElevated: 'Бүгін түнде 20:00–08:00 аралығында жоғары ауа райы қаупі күтілмейді.', dangerWindow: '«{level}» түнгі кезеңі: {start}–{end}. Түнгі шың: {peak}.',
     noStrongDriver: 'Күшті ауа райы факторы жоқ. Мұржа тартуы салыстырмалы түрде тұрақты болуы тиіс.',
-    confidence: 'ECMWF-тің 51 сценарийі: {elevated}% сары немесе қызыл деңгейге, {high}% қызыл деңгейге жетеді.', confidenceUnavailable: 'Ансамбль болжамы қолжетімсіз. Сенімділік пайызы есептелмейді.',
-    ensembleWarning: 'Негізгі болжам жүктелді, бірақ 51 сценарийлік ансамбль қолжетімсіз. Сенімділік пайызы жасырылды.', offlineWarning: 'Офлайн — соңғы деректер {time}', demoWarning: 'Сақталған болжам жоқ. Демонстрациялық деректер көрсетілді — оларды нақты болжам деп қабылдамаңыз.',
+    confidence: 'GFS-тің 31 сценарийі: {elevated}% сары немесе қызыл деңгейге, {high}% қызыл деңгейге жетеді.', confidenceUnavailable: 'Ансамбль болжамы қолжетімсіз. Сенімділік пайызы есептелмейді.',
+    ensembleWarning: 'Негізгі болжам жүктелді, бірақ 31 сценарийлік ансамбль қолжетімсіз. Сенімділік пайызы жасырылды.', offlineWarning: 'Офлайн — соңғы деректер {time}', demoWarning: 'Сақталған болжам жоқ. Демонстрациялық деректер көрсетілді — оларды нақты болжам деп қабылдамаңыз.',
     mapUnavailable: 'Интерактивті карта жүктелмеді. Байланысты тексеріп, бетті жаңартыңыз.',
     actionLow: 'Сертификатталған CO датчигін қосулы ұстаңыз және қалыпты желдетуді сақтаңыз. Мұржа мен жабдықты тұрақты тексеріңіз.',
     actionWatch: 'Мұржа мен CO датчигін тексеріңіз, бөлмені желдетіңіз және отын жанып жатқанда жапқышты жаппаңыз.',
@@ -104,9 +104,9 @@ const DEVICES = {
   open_chamber: { flueTemperature: 120, multiplier: 1.0 },
   closed_chamber: { flueTemperature: 120, multiplier: 0.4 },
 };
-const ENSEMBLE_MODEL = 'ecmwf_ifs025';
+const ENSEMBLE_MODEL = 'gfs_seamless';
 const FORECAST_CACHE_KEY = 'co-vision-live-forecast-v1';
-const ENSEMBLE_MEMBER_SUFFIXES = ['', ...Array.from({ length: 50 }, (_, index) => `_member${String(index + 1).padStart(2, '0')}`)];
+const ENSEMBLE_MEMBER_SUFFIXES = ['', ...Array.from({ length: 30 }, (_, index) => `_member${String(index + 1).padStart(2, '0')}`)];
 const REFRESH_INTERVAL_MS = 30 * 60 * 1000;
 const browserLocation = typeof location === 'undefined' ? { search: '' } : location;
 const browserStorage = typeof localStorage === 'undefined' ? { getItem: () => null, setItem: () => {} } : localStorage;
@@ -202,7 +202,7 @@ function analyseForecast(district, rows, device = state.device) {
   const nightPeak = nightHours.length ? nightHours.reduce((best, row) => row.score > best.score ? row : best, nightHours[0]) : peak;
   return { district, hours: future, peak, nightHours, nightPeak, highHours: future.filter((row) => row.score >= 60), watchHours: future.filter((row) => row.score >= 35) };
 }
-function summarizeEnsemble(memberResults, model = 'ECMWF IFS 0.25°') {
+function summarizeEnsemble(memberResults, model = 'GFS 31') {
   const counts = memberResults.reduce((total, result) => { total[level(result.peak.score)] += 1; return total; }, { low: 0, medium: 0, high: 0 });
   const memberCount = memberResults.length;
   const percentages = Object.fromEntries(Object.entries(counts).map(([key, count]) => [key, count / memberCount * 100]));
@@ -297,7 +297,7 @@ function renderDevicePicker() {
 function setDevice(device) {
   if (!DEVICES[device] || device === state.device) return;
   state.device = device; renderDevicePicker();
-  if (state.deterministicRows.length) { rebuildForecasts(); renderAll(); }
+  browserStorage.setItem('co-vision-device', device); loadForecasts();
 }
 function deviceLabel(device = state.device) {
   return tr(device === 'stove' ? 'deviceStove' : device === 'closed_chamber' ? 'deviceClosed' : 'deviceOpen');
@@ -533,11 +533,49 @@ function whenText(result) {
 }
 function actionText(score) { return tr(score >= 60 ? 'actionHigh' : score >= 35 ? 'actionWatch' : 'actionLow'); }
 
+function modelResult(district, card) {
+  if (card.source !== 'model' || !Array.isArray(card.hourly) || !card.hourly.length) throw new Error('Real model card unavailable');
+  const factors = { ...card.factors, inversion: card.factors.inv }; delete factors.inv;
+  const hours = card.hourly.map(h => ({time: h.time, score: h.index, factors}));
+  const peak = hours.find(h => h.time === card.peak_time) || hours.reduce((a,b) => a.score > b.score ? a : b);
+  return {district, card, hours, peak, nightHours: hours, nightPeak: peak,
+    highHours: hours.filter(h => h.score >= 60), watchHours: hours.filter(h => h.score >= 35),
+    ensemble: card.confidence === null ? null : {nightRedPercent: card.confidence * 100}};
+}
+async function loadModelCards() {
+  const key = `co-vision-model-${state.device}`, today = almatyDateString();
+  let cards, offline = false;
+  try {
+    cards = await Promise.all(DISTRICTS.map(d => fetchJson(`/api/risk?district=${d.names.en}&device=${state.device}`, 'Python model')));
+    cards.forEach((c,i) => modelResult(DISTRICTS[i],c));
+    browserStorage.setItem(key, JSON.stringify(cards));
+  } catch(error) {
+    console.warn('Python model unavailable', error);
+    cards = JSON.parse(browserStorage.getItem(key) || 'null'); offline = true;
+    if (!cards || cards.length !== 8) throw error;
+  }
+  state.forecasts.clear();
+  cards.forEach((c,i) => state.forecasts.set(DISTRICTS[i].id, modelResult(DISTRICTS[i],c)));
+  state.lastUpdated = new Date(cards[0].forecast_retrieved_utc); state.demo = false;
+  COPY.en.modelSource = COPY.ru.modelSource = COPY.kk.modelSource = offline
+    ? `Offline — saved Python model for ${cards[0].night}; retrieved ${cards[0].forecast_retrieved_utc}.`
+    : `Python model v0 · GFS 31 · night ${cards[0].night} (20:00–08:00 Almaty).`;
+  state.bannerKey = 'modelSource'; state.bannerVars = {};
+}
 function renderDetails(result) {
   const score = result.peak.score, risk = level(score);
+  document.querySelector('[data-i18n="forecastPeak"]').textContent = result.card ? 'Night peak' : '48-hour peak';
+  document.querySelector('[data-i18n="timelineLabel"]').textContent = result.card ? 'Model night · 20:00–08:00 Almaty' : '48-hour browser outlook';
   $('risk-score').textContent = Math.round(score); $('risk-badge').textContent = levelLabel(score); $('risk-badge').className = `risk-badge ${risk}`;
   $('peak-time').textContent = formatHour(result.peak.time); $('what-text').textContent = whatText(result); $('when-text').textContent = whenText(result); $('action-text').textContent = actionText(score);
-  if (result.ensemble) {
+  $('ensemble-bar').hidden = Boolean(result.card);
+  document.querySelector('.ensemble-legend').hidden = Boolean(result.card);
+  if (result.card) {
+    const c = result.card;
+    $('what-text').textContent = c.what; $('action-text').textContent = c.action;
+    $('when-text').textContent = c.window?.length ? c.red_hours.map(t => formatHour(t)).join(', ') : 'No red hour in this model night.';
+    $('confidence-text').textContent = c.confidence === null ? 'Ensemble incomplete; agreement unavailable.' : `${c.ensemble.red} of ${c.ensemble.expected} GFS weather scenarios reach red. This is not poisoning probability.`;
+  } else if (result.ensemble) {
     const { memberCount, percentages, elevatedPercent, highPercent } = result.ensemble;
     $('confidence-text').textContent = tr('confidence', { count: memberCount, elevated: Math.round(elevatedPercent), high: Math.round(highPercent) });
     $('ensemble-low').style.width = `${percentages.low}%`; $('ensemble-watch').style.width = `${percentages.medium}%`; $('ensemble-high').style.width = `${percentages.high}%`;
@@ -559,11 +597,14 @@ function renderChart(result) {
   const width = 900, height = 210, padX = 34, padY = 18;
   const x = (i) => padX + i * (width - padX * 2) / (result.hours.length - 1), y = (score) => height - padY - score * (height - padY * 2) / 100;
   const points = result.hours.map((h, i) => `${x(i)},${y(h.score)}`).join(' '), area = `${padX},${height - padY} ${points} ${x(result.hours.length - 1)},${height - padY}`;
-  const peakIndex = result.hours.indexOf(result.peak), labels = [0, 12, 24, 36, 47].map((i) => `<text class="chart-label" x="${x(i)}" y="205" text-anchor="middle">${formatHour(result.hours[i].time)}</text>`).join('');
+  const peakIndex = result.hours.indexOf(result.peak), labels = [...new Set([0, Math.floor(result.hours.length/2), result.hours.length-1])].map((i) => `<text class="chart-label" x="${x(i)}" y="205" text-anchor="middle">${formatHour(result.hours[i].time)}</text>`).join('');
   $('timeline-chart').innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"><defs><linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17824f" stop-opacity=".16"/><stop offset="1" stop-color="#17824f" stop-opacity="0"/></linearGradient></defs>${[25,50,75].map(v=>`<line class="chart-grid" x1="${padX}" x2="${width-padX}" y1="${y(v)}" y2="${y(v)}"/>`).join('')}<line class="chart-threshold" x1="${padX}" x2="${width-padX}" y1="${y(60)}" y2="${y(60)}"/><polygon class="chart-area" points="${area}"/><polyline class="chart-line" points="${points}"/><circle class="chart-dot" cx="${x(peakIndex)}" cy="${y(result.peak.score)}" r="5"/>${labels}</svg>`;
 }
 function renderFactors(result) {
   const labels = COPY[state.language].factors;
+  if (result.card) {
+    $('factor-bars').innerHTML = Object.entries(result.card.contributions).map(([k,v]) => `<div class="factor"><div class="factor-top"><span>${labels[k === 'inv' ? 'inversion' : k]}</span><strong>${v.toFixed(2)} points</strong></div><div class="factor-track"><i style="width:${v}%"></i></div></div>`).join(''); return;
+  }
   $('factor-bars').innerHTML = Object.entries(result.peak.factors).sort((a,b) => b[1]-a[1]).map(([key, value]) => `<div class="factor"><div class="factor-top"><span>${labels[key]}</span><strong>${Math.round(value * 100)}%</strong></div><div class="factor-track"><i style="width:${Math.round(value * 100)}%"></i></div></div>`).join('');
 }
 function renderAll() {
@@ -593,6 +634,7 @@ async function loadForecasts({ silent = false } = {}) {
   if (state.loading) return;
   state.loading = true; $('refresh-btn').classList.add('loading'); if (!silent) { state.bannerKey = null; state.bannerVars = {}; renderBanner(); }
   try {
+    try { await loadModelCards(); return; } catch (error) { console.warn('Using browser estimate', error); }
     state.deterministicRows = await fetchDeterministicForecasts(); state.ensembleRows = []; state.cachedEnsembles = {}; state.bannerKey = null; state.bannerVars = {};
     try { state.ensembleRows = await fetchEnsembleForecasts(); }
     catch (error) { console.warn('Ensemble unavailable', error); state.bannerKey = 'ensembleWarning'; }
@@ -610,11 +652,17 @@ async function loadForecasts({ silent = false } = {}) {
       state.cachedEnsembles = {}; rebuildForecasts();
     }
   } finally {
-    state.loading = false; $('refresh-btn').classList.remove('loading'); renderBanner(); renderAll(); scheduleRefresh();
+    state.loading = false; $('refresh-btn').classList.remove('loading'); if (state.forecasts.size && ![...state.forecasts.values()][0].card) {
+      COPY.en.browserSource = COPY.ru.browserSource = COPY.kk.browserSource = 'Browser estimate — Python model unavailable. ' + (state.bannerKey ? tr(state.bannerKey, state.bannerVars) : '');
+      state.bannerKey = 'browserSource'; state.bannerVars = {};
+      state.forecasts.forEach(r => { r.ensemble = null; });
+    }
+    renderBanner(); renderAll(); scheduleRefresh();
   }
 }
 
 function init() {
+  const savedDevice = browserStorage.getItem('co-vision-device'); if (DEVICES[savedDevice]) state.device = savedDevice;
   document.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
   document.querySelectorAll('[data-device]').forEach((button) => button.addEventListener('click', () => setDevice(button.dataset.device)));
   document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
@@ -630,4 +678,4 @@ function init() {
 }
 
 if (typeof document !== 'undefined') init();
-if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, DEVICES, REPLAY_CASES, draftPressure, scoreHour, frostRunForDate, alertEndpoint, alertPayload, alertResultStatus, archiveParams, rowsFromHourly, analyseReplay };
+if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, DEVICES, REPLAY_CASES, draftPressure, scoreHour, frostRunForDate, alertEndpoint, alertPayload, alertResultStatus, archiveParams, rowsFromHourly, analyseReplay, modelResult };

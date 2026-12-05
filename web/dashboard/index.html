@@ -20,6 +20,7 @@
     </a>
     <nav class="main-nav" aria-label="Primary navigation">
       <a class="active" href="#overview" data-i18n="navOverview">Overview</a>
+      <a href="#validation">Backtest & replay</a>
       <a href="#method" data-i18n="navMethod">How it works</a>
       <a href="#sources" data-i18n="navSources">Data sources</a>
     </nav>
@@ -165,7 +166,6 @@
         </aside>
       </div>
     </section>
-
     <section id="replay-view" class="dashboard-view replay-view" role="tabpanel" hidden>
       <div class="replay-toolbar">
         <div><p class="section-label" data-i18n="replayLabel">Historical case replay</p><h2 data-i18n="replayTitle">Reconstruct an incident night</h2></div>
@@ -201,11 +201,15 @@
         <div class="backtest-caveat"><strong data-i18n="importantContext">Important context</strong><p data-i18n="backtestCaveat">Small sample from news reports; next step — calibration on Emergency Dept data.</p></div>
       </div>
     </section>
+    <section id="validation" style="margin:32px 0;padding:24px;border:1px solid #dfe4df;border-radius:16px;background:white" aria-label="Model validation"></section>
+    <style>.validation-metrics{display:flex;gap:20px;flex-wrap:wrap}.validation-metrics article{min-width:160px}#validation table{border-collapse:collapse}#validation td,#validation th{padding:8px;text-align:left}#validation p{line-height:1.6;margin:14px 0}#validation details{margin:16px 0}#validation select{padding:12px;max-width:100%}</style>
   </main>
 
   <script src="vendor/leaflet.js"></script>
   <script src="data/almaty-districts.js"></script>
   <script>window.BACKTEST_RESULTS = null;</script>
   <script src="app.js"></script>
+  <script src="validation-data.js"></script>
+  <script src="validation.js"></script>
 </body>
 </html>
