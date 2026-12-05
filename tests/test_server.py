@@ -1,0 +1,63 @@
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from fastapi.testclient import TestClient
+
+from notify import push
+from web import server
+
+client = TestClient(server.app)
+SUB = {"endpoint": "https://push.example/xyz", "keys": {"p256dh": "k", "auth": "a"}}
+
+
+def test_pages_served():
+    assert client.get("/").status_code == 200
+    sw = client.get("/sw.js")
+    assert sw.status_code == 200 and "javascript" in sw.headers["content-type"]
+    assert client.get("/manifest.webmanifest").status_code == 200
+
+
+def test_config_and_locate_and_risk():
+    assert client.get("/api/config").json()["vapid_public_key"] == "test-public"
+    assert client.get("/api/locate", params={"lat": 43.19, "lon": 76.80}).json() == {"district": "Nauryzbay"}
+    assert client.get("/api/risk", params={"district": "nauryzbay"}).json()["level"] == "red"
+    assert client.get("/api/risk", params={"district": "Nowhere"}).status_code == 400
+
+
+def test_subscribe_validates_input():
+    bad = client.post("/api/subscribe", json={"subscription": {**SUB, "endpoint": "http://x"}, "district": "Medeu"})
+    assert bad.status_code == 422
+    ok = client.post("/api/subscribe", json={"subscription": SUB, "district": "Medeu", "lang": "xx"})
+    assert ok.status_code == 200
+    assert server.store.get_push(SUB["endpoint"])["lang"] == "en"
+    assert client.post("/api/unsubscribe", json={"endpoint": SUB["endpoint"]}).json()["removed"] == 1
+
+
+def test_alert_requires_token(monkeypatch):
+    assert client.post("/api/alert", json={}).status_code == 401
+    calls = []
+    monkeypatch.setattr(server.dispatch, "run", lambda **kw: calls.append(kw) or server.dispatch.Report(push_sent=1))
+    r = client.post("/api/alert", json={"district": "nauryzbay", "force": True}, headers={"X-Alert-Token": "test-token"})
+    assert r.status_code == 200 and r.json()["push_sent"] == 1
+    assert calls[0]["districts"] == ["Nauryzbay"] and calls[0]["force"] is True
+
+
+def test_alert_disabled_without_token(monkeypatch):
+    monkeypatch.setenv("ALERT_API_TOKEN", "")
+    assert client.post("/api/alert", json={}, headers={"X-Alert-Token": ""}).status_code == 503
+
+
+def test_test_push_only_to_own_subscription(monkeypatch):
+    client.post("/api/subscribe", json={"subscription": SUB, "district": "Nauryzbay"})
+    sent = []
+    monkeypatch.setattr(server.push, "send", lambda sub, payload: sent.append(sub["endpoint"]) or push.OK)
+    assert client.post("/api/test-push", json={"endpoint": SUB["endpoint"]}).json() == {"result": "ok"}
+    assert sent == [SUB["endpoint"]]
+    assert client.post("/api/test-push", json={"endpoint": "https://other"}).status_code == 404
+
+
+def test_evening_checks_every_hour_until_23():
+    tz = ZoneInfo("Asia/Almaty")
+    assert server.seconds_to_next_check(datetime(2026, 12, 6, 17, 0, tzinfo=tz)) == 3600
+    assert server.seconds_to_next_check(datetime(2026, 12, 6, 18, 30, tzinfo=tz)) == 1800  # 19:00
+    assert server.seconds_to_next_check(datetime(2026, 12, 6, 23, 30, tzinfo=tz)) == 18.5 * 3600  # 18:00 next day

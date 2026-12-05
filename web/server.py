@@ -1,0 +1,231 @@
+"""CO-Vision alert server: PWA for browser push, alert API, scheduler, Telegram bot.
+
+Run from the repo root:  uvicorn web.server:app --port 8000
+
+This one process does everything users need without opening any app:
+- checks the forecast every evening (18:00-23:00, hourly) and alerts each
+  subscription at most once per night (Telegram + browser push);
+- runs the Telegram bot (subscriptions) when TELEGRAM_BOT_TOKEN is set.
+"""
+import asyncio
+import logging
+import secrets
+from contextlib import asynccontextmanager
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Optional
+from zoneinfo import ZoneInfo
+
+from fastapi import FastAPI, Header, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from notify import config, dispatch, districts, messages, push
+from notify.risk import get_risk
+from notify.rules import DEVICES
+from notify.storage import Store
+
+log = logging.getLogger("web.server")
+STATIC = Path(__file__).resolve().parent / "static"
+store = Store()
+
+
+# Evening schedule: first check at ALERT_TIME, re-check until ALERT_RECHECK_UNTIL
+def _minutes(hhmm: str) -> int:
+    hour, minute = (int(x) for x in hhmm.split(":"))
+    return hour * 60 + minute
+
+
+def check_minutes(start: str, until: str, step: int) -> list:
+    first, last = _minutes(start), max(_minutes(until), _minutes(start))
+    return list(range(first, last + 1, max(step, 1)))
+
+
+def seconds_to_next_check(now: datetime = None) -> float:
+    zone = ZoneInfo(config.env("ALERT_TZ", "Asia/Almaty"))
+    now = now.astimezone(zone) if now else datetime.now(zone)
+    minutes = check_minutes(config.env("ALERT_TIME", "18:00"), config.env("ALERT_RECHECK_UNTIL", "23:00"),
+                            int(config.env("ALERT_RECHECK_MINUTES", "60")))
+    midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    for day in (0, 1):
+        for m in minutes:
+            target = midnight + timedelta(days=day, minutes=m)
+            if target > now:
+                return (target - now).total_seconds()
+    raise RuntimeError("no check time")
+
+
+async def alert_loop():
+    while True:
+        await asyncio.sleep(seconds_to_next_check())
+        try:
+            report = await asyncio.to_thread(dispatch.run)
+            log.info("Scheduled check: %s", report)
+        except Exception:
+            log.exception("Scheduled check failed")
+        await asyncio.sleep(1)
+
+
+async def start_bot():
+    """Run the Telegram bot in this process, so one server is all we host."""
+    token = config.env("TELEGRAM_BOT_TOKEN")
+    if not token or config.env("RUN_BOT", "on").lower() == "off":
+        log.info("Telegram bot not started (no token or RUN_BOT=off)")
+        return None
+    from bot.bot import build_app
+
+    bot_app = build_app(token)
+    await bot_app.initialize()
+    await bot_app.start()
+    await bot_app.updater.start_polling(drop_pending_updates=False)
+    log.info("Telegram bot started")
+    return bot_app
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    if not logging.getLogger().handlers:
+        logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(name)s: %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # its log lines contain the bot token
+    task = None
+    if config.env("ALERT_SCHEDULE", "on").lower() != "off":
+        task = asyncio.create_task(alert_loop())
+        log.info("Alert checks %s-%s %s", config.env("ALERT_TIME", "18:00"),
+                 config.env("ALERT_RECHECK_UNTIL", "23:00"), config.env("ALERT_TZ", "Asia/Almaty"))
+    bot_app = await start_bot()
+    yield
+    if bot_app:
+        await bot_app.updater.stop()
+        await bot_app.stop()
+        await bot_app.shutdown()
+    if task:
+        task.cancel()
+
+
+app = FastAPI(title="CO-Vision alerts", lifespan=lifespan)
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+# Request bodies
+class PushKeys(BaseModel):
+    p256dh: str
+    auth: str
+
+
+class PushSubscription(BaseModel):
+    endpoint: str = Field(pattern=r"^https://")
+    keys: PushKeys
+
+
+class SubscribeIn(BaseModel):
+    subscription: PushSubscription
+    district: str
+    device: str = "open_chamber"
+    lang: str = "en"
+    label: Optional[str] = Field(default=None, max_length=20)
+
+
+class EndpointIn(BaseModel):
+    endpoint: str
+
+
+class AlertIn(BaseModel):
+    district: Optional[str] = None
+    force: bool = False
+
+
+def _check_district(key: str) -> str:
+    try:
+        return districts.get(key).key
+    except KeyError:
+        raise HTTPException(400, f"Unknown district {key!r}")
+
+
+def _check_device(device: str) -> str:
+    if device not in DEVICES:
+        raise HTTPException(400, f"Unknown device {device!r}")
+    return device
+
+
+# Pages
+@app.get("/", include_in_schema=False)
+def index():
+    return FileResponse(STATIC / "index.html")
+
+
+@app.get("/sw.js", include_in_schema=False)
+def service_worker():
+    # Served from the root so the worker controls the whole site.
+    return FileResponse(STATIC / "sw.js", media_type="text/javascript", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/manifest.webmanifest", include_in_schema=False)
+def manifest():
+    return FileResponse(STATIC / "manifest.webmanifest", media_type="application/manifest+json")
+
+
+# API
+@app.get("/health")
+def health():
+    return {"ok": True}
+
+
+@app.get("/api/config")
+def api_config():
+    return {
+        "vapid_public_key": config.env("VAPID_PUBLIC_KEY"),
+        "districts": [{"key": d.key, "lat": d.lat, "lon": d.lon} for d in districts.all_districts()],
+        "devices": list(DEVICES),
+        "langs": list(messages.LANGS),
+    }
+
+
+@app.get("/api/locate")
+def api_locate(lat: float, lon: float):
+    d = districts.nearest(lat, lon)
+    return {"district": d.key if d else None}
+
+
+@app.get("/api/risk")
+def api_risk(district: str, device: str = "open_chamber"):
+    return get_risk(_check_district(district), _check_device(device))
+
+
+@app.post("/api/subscribe")
+def api_subscribe(body: SubscribeIn):
+    district, device = _check_district(body.district), _check_device(body.device)
+    lang = body.lang if body.lang in messages.LANGS else "en"
+    label = (body.label or "").strip() or None
+    store.add_push(body.subscription.model_dump(), district, device, lang, label)
+    return {"ok": True, "district": district}
+
+
+@app.post("/api/unsubscribe")
+def api_unsubscribe(body: EndpointIn):
+    return {"ok": True, "removed": store.remove_push(body.endpoint)}
+
+
+@app.post("/api/test-push")
+def api_test_push(body: EndpointIn):
+    """Send tonight's alert to the caller's own subscription only."""
+    sub = store.get_push(body.endpoint)
+    if sub is None:
+        raise HTTPException(404, "Subscription not found")
+    risk = get_risk(sub["district"], sub["device"])
+    result = push.send(sub["subscription"], dispatch.push_payload(risk, sub["lang"], sub["label"]))
+    if result == push.GONE:
+        store.remove_push(sub["endpoint"])
+    return {"result": result}
+
+
+@app.post("/api/alert")
+def api_alert(body: AlertIn, x_alert_token: str = Header(default="")):
+    """Dashboard "Send alert" button: alert Telegram and push subscribers."""
+    expected = config.env("ALERT_API_TOKEN")
+    if not expected:
+        raise HTTPException(503, "ALERT_API_TOKEN is not configured on the server")
+    if not secrets.compare_digest(x_alert_token.encode(), expected.encode()):
+        raise HTTPException(401, "Bad or missing X-Alert-Token")
+    district_list = [_check_district(body.district)] if body.district else None
+    return dispatch.run(force=body.force, districts=district_list, store=store).as_dict()
