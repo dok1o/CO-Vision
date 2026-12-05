@@ -4,6 +4,10 @@
 
 Built for AIH 2026, "Carbon Monoxide" case.
 
+**Weather demo.** Run `python -m data.weather --offline` from the repository root to replay
+the eight-district snapshot bundled with this branch. See the [weather handoff](data/README.md)
+for live refresh, individual ensemble members, the archive export and model input limits.
+
 > The model runs on this branch. See the [analyst handoff](model/README.md) for the forecast contract, historical results, evidence and English defence notes.
 
 ## The problem
