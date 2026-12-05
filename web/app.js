@@ -206,14 +206,27 @@ function updateMap() {
     if (id === state.selected) layer.bringToFront();
   });
 }
-function initMap() {
+async function initMap() {
   const container = $('district-map');
-  if (!window.L || !window.ALMATY_DISTRICTS) { container.innerHTML = `<div class="map-loading">${tr('mapUnavailable')}</div>`; return; }
+  if (!window.L) { container.innerHTML = `<div class="map-loading">${tr('mapUnavailable')}</div>`; return; }
+  let districtData = window.ALMATY_DISTRICTS;
+  if (!districtData) {
+    try {
+      districtData = await fetch('https://raw.githubusercontent.com/dok1o/CO-Vision/elmir/web/data/almaty-districts.geojson').then((response) => {
+        if (!response.ok) throw new Error(`Boundary data returned ${response.status}`);
+        return response.json();
+      });
+    } catch (error) {
+      console.warn('District boundaries unavailable', error);
+      container.innerHTML = `<div class="map-loading">${tr('mapUnavailable')}</div>`;
+      return;
+    }
+  }
   container.innerHTML = '';
   state.map = L.map(container, { zoomControl: false, attributionControl: false, minZoom: 9, maxZoom: 15 });
   L.control.zoom({ position: 'topright' }).addTo(state.map);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(state.map);
-  state.geoLayer = L.geoJSON(window.ALMATY_DISTRICTS, {
+  state.geoLayer = L.geoJSON(districtData, {
     style: mapStyle,
     onEachFeature: (feature, layer) => {
       state.districtLayers.set(feature.properties.id, layer);
