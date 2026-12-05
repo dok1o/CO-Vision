@@ -1,17 +1,17 @@
 {
   "cases": {
-    "n": 5,
-    "mean_index": 13.788,
+    "n": 6,
+    "mean_index": 13.51,
     "red_nights": 0,
     "red_fraction": 0.0
   },
   "controls": {
-    "n": 18,
-    "mean_index": 15.101,
+    "n": 21,
+    "mean_index": 15.476,
     "red_nights": 0,
     "red_fraction": 0.0
   },
-  "mean_within_case_difference": -1.514,
+  "mean_within_case_difference": -2.196,
   "studies": [
     {
       "id": "karaganda-2021",
@@ -547,6 +547,110 @@
           "red": false
         }
       ]
+    },
+    {
+      "id": "taraz-2023",
+      "place": "Taraz",
+      "night": "2023-03-06",
+      "source": "https://www.gov.kz/org/emer/press/news/details/517882?lang=ru",
+      "device": "stove",
+      "lat": 42.9,
+      "lon": 71.37,
+      "index": 12.1186657563,
+      "controls": [
+        {
+          "night": "2023-03-13",
+          "index": 36.6221311686,
+          "red": false
+        },
+        {
+          "night": "2023-03-20",
+          "index": 5.8619423082,
+          "red": false
+        },
+        {
+          "night": "2023-03-27",
+          "index": 10.6925252927,
+          "red": false
+        }
+      ],
+      "timeline": [
+        {
+          "night": "2023-02-27",
+          "index": 19.7751556164,
+          "red": false
+        },
+        {
+          "night": "2023-02-28",
+          "index": 12.2960099783,
+          "red": false
+        },
+        {
+          "night": "2023-03-01",
+          "index": 12.0484043789,
+          "red": false
+        },
+        {
+          "night": "2023-03-02",
+          "index": 14.1129669748,
+          "red": false
+        },
+        {
+          "night": "2023-03-03",
+          "index": 3.9881356798,
+          "red": false
+        },
+        {
+          "night": "2023-03-04",
+          "index": 21.5069895878,
+          "red": false
+        },
+        {
+          "night": "2023-03-05",
+          "index": 12.7233874821,
+          "red": false
+        },
+        {
+          "night": "2023-03-06",
+          "index": 12.1186657563,
+          "red": false
+        },
+        {
+          "night": "2023-03-07",
+          "index": 20.2913645312,
+          "red": false
+        },
+        {
+          "night": "2023-03-08",
+          "index": 3.6910775232,
+          "red": false
+        },
+        {
+          "night": "2023-03-09",
+          "index": 32.8302124782,
+          "red": false
+        },
+        {
+          "night": "2023-03-10",
+          "index": 26.0778636891,
+          "red": false
+        },
+        {
+          "night": "2023-03-11",
+          "index": 19.2213073173,
+          "red": false
+        },
+        {
+          "night": "2023-03-12",
+          "index": 4.5293564971,
+          "red": false
+        },
+        {
+          "night": "2023-03-13",
+          "index": 36.6221311686,
+          "red": false
+        }
+      ]
     }
   ],
   "winter": {
@@ -614,6 +718,40 @@
   "red_threshold": 60,
   "incident_input": "pilot_incidents.csv",
   "excluded": [],
+  "incident_registry": {
+    "reports": 22,
+    "unique_incident_location_dates": 21,
+    "overnight_eligible": 6,
+    "daytime_or_time_unresolved": 15,
+    "duplicate_reports": 1,
+    "eligible_ids": [
+      "karaganda-2021",
+      "petropavl-2023",
+      "novoishimskoye-2023",
+      "semey-march-2023",
+      "semey-dec-2023",
+      "taraz-2023"
+    ],
+    "excluded_ids": [
+      "hleborob-2022",
+      "evgenyevka-2022",
+      "novoilinovka-2022",
+      "semey-nov-2022",
+      "semey-dec-2022",
+      "astana-dec-2022",
+      "ust-kamenogorsk-2023",
+      "astana-hostel-2023",
+      "karaturyk-2024",
+      "zhangiztobe-2023",
+      "glubokoe-2023",
+      "belaya-gora-2023",
+      "atyrau-2024",
+      "almaty-shugyla-2024",
+      "east-kazakhstan-2024"
+    ],
+    "note": "Only cases with a source reporting an event within 20:00–08:00 enter the night model. Date-only and daytime events are catalogued but do not count as overnight validation examples."
+  },
+  "cohort_selection_note": "The Taraz case was added after the initial five-case pilot had been scored. The six-case result is exploratory and susceptible to selection bias, not an independent holdout validation. Weights and threshold remained fixed.",
   "design": "Same point, weekday, month and year of local evening. Other known incident nights at the point excluded.",
   "interpretation": "Retrospective weather reconstruction. A full-night peak can occur after an incident. Red nights estimate weather flags only. Historical ensemble alert delivery was not evaluated.",
   "inversion": "All archive hours use RH >95% and wind <2 m/s as an inversion proxy. It overlaps the fog factor. Forecast cards use 850 hPa temperatures.",
@@ -624,6 +762,7 @@
     "https://archive-api.open-meteo.com/v1/archive?latitude=53.203&longitude=66.826&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2023-02-24&end_date=2023-03-29&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
     "https://archive-api.open-meteo.com/v1/archive?latitude=50.41&longitude=80.23&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2023-02-25&end_date=2023-03-30&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
     "https://archive-api.open-meteo.com/v1/archive?latitude=50.41&longitude=80.23&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2023-11-29&end_date=2024-01-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=42.9&longitude=71.37&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2023-02-23&end_date=2023-03-28&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
     "https://archive-api.open-meteo.com/v1/archive?latitude=43.305&longitude=76.814&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
     "https://archive-api.open-meteo.com/v1/archive?latitude=43.252&longitude=76.92&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
     "https://archive-api.open-meteo.com/v1/archive?latitude=43.224&longitude=76.851&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
