@@ -71,6 +71,12 @@
 
     <div id="status-banner" class="status-banner" role="status" hidden></div>
 
+    <div class="view-tabs" role="tablist" aria-label="Dashboard view">
+      <button type="button" role="tab" data-view="overview" data-i18n="overviewTab">Public dashboard</button>
+      <button type="button" role="tab" data-view="emergency" data-i18n="emergencyTab">Emergency Dept view</button>
+    </div>
+
+    <div id="overview-view" class="dashboard-view" role="tabpanel">
     <section class="workspace-grid">
       <article class="map-card">
         <div class="card-header map-header">
@@ -133,6 +139,30 @@
     <section class="method-note" id="sources">
       <div><span class="method-icon">i</span><div><strong data-i18n="methodNoteTitle">What this forecast means</strong><p data-i18n="methodNote">CO‑Vision estimates weather-related chimney-draft risk. It does not detect carbon monoxide and does not replace a certified CO alarm, appliance maintenance, or emergency guidance.</p></div></div>
       <p><span data-i18n="sources">Sources</span>: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open‑Meteo</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a></p>
+    </section>
+    </div>
+
+    <section id="emergency-view" class="dashboard-view emergency-view" role="tabpanel" hidden>
+      <div class="emergency-head">
+        <div><p class="section-label" data-i18n="emergencyLabel">Clinical operations</p><h2 data-i18n="emergencyTitle">Tonight risk queue</h2><p data-i18n="emergencySubtitle">Districts ranked by the highest weather-risk score from 20:00 to 08:00.</p></div>
+        <span class="device-context" id="emergency-device">—</span>
+      </div>
+      <div class="emergency-layout">
+        <article class="emergency-table-card">
+          <div class="emergency-table-head"><span data-i18n="districtColumn">District</span><span data-i18n="scoreColumn">Score</span><span data-i18n="levelColumn">Level</span><span data-i18n="confidenceColumn">Reliability</span><span data-i18n="ruleColumn">Alert rule</span></div>
+          <div id="emergency-list" class="emergency-list"></div>
+        </article>
+        <aside class="alert-card">
+          <p class="section-label" data-i18n="notificationServer">Notification server</p>
+          <h2 data-i18n="sendAlertTitle">Send verified alert</h2>
+          <p class="alert-rule-copy" data-i18n="alertRuleHelp">An alert is allowed only for a red night with at least 60% red ensemble scenarios.</p>
+          <label><span data-i18n="serverAddress">Server address</span><input id="alert-server" type="url" autocomplete="url" placeholder="https://alerts.example.kz"></label>
+          <label><span data-i18n="alertToken">Alert token</span><input id="alert-token" type="password" autocomplete="off" placeholder="X-Alert-Token"></label>
+          <button id="send-alert-btn" class="send-alert-button" type="button"><span data-i18n="sendAlert">Send alert</span></button>
+          <p id="alert-send-status" class="alert-send-status" role="status"></p>
+          <p class="secret-note" data-i18n="secretNote">The token stays in this browser session and is never committed to Git.</p>
+        </aside>
+      </div>
     </section>
   </main>
 

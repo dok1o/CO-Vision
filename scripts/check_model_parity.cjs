@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { RISK_WEIGHTS, DEVICES, scoreHour, frostRunForDate } = require('../web/app.js');
+const { RISK_WEIGHTS, DEVICES, scoreHour, frostRunForDate, alertEndpoint } = require('../web/app.js');
 
 assert.deepEqual(RISK_WEIGHTS, {
   draft: 0.30,
@@ -41,5 +41,7 @@ for (const [date, minimum] of [['2026-01-01', -18], ['2026-01-02', -16], ['2026-
 assert.equal(frostRunForDate(rows, '2026-01-03'), 2);
 assert.equal(frostRunForDate(rows, '2026-01-04'), 0, 'A day with a −15 °C minimum breaks the strict below −15 °C run');
 assert.equal(frostRunForDate(rows, '2026-01-05'), 1);
+assert.equal(alertEndpoint('https://alerts.example.kz'), 'https://alerts.example.kz/api/alert');
+assert.equal(alertEndpoint('https://alerts.example.kz/api/alert'), 'https://alerts.example.kz/api/alert');
 
 console.log(`Model parity OK: ${result.score}`);

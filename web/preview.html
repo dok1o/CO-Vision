@@ -736,6 +736,10 @@ h1 { margin: 0; font-size: clamp(32px, 3.2vw, 48px); line-height: 1.08; letter-s
 .metric { display: flex; align-items: baseline; gap: 3px; font-weight: 680; line-height: 1; }
 .metric b { font-size: 28px; letter-spacing: -.04em; }.metric small { color: var(--muted); font-size: 10px; font-weight: 500; }
 .status-banner { margin: 0 0 18px; padding: 11px 14px; border: 1px solid #e6c65e; border-radius: 8px; background: #fff8dc; color: #69520a; font-size: 11px; line-height: 1.45; }
+.view-tabs { display: inline-flex; gap: 4px; margin: 0 0 18px; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: #e9ede9; }
+.view-tabs button { padding: 9px 14px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; font-size: 10px; font-weight: 720; }
+.view-tabs button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(20,35,27,.12); }
+.dashboard-view[hidden] { display: none; }
 
 .workspace-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(350px, .75fr); gap: 18px; align-items: stretch; }
 .map-card, .district-panel, .analysis-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
@@ -798,10 +802,28 @@ select { min-width: 220px; padding: 0 28px 5px 0; border: 0; border-bottom: 1px 
 .method-note { margin-top: 18px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 30px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 10px; line-height: 1.5; }
 .method-note > div { display: flex; align-items: flex-start; gap: 12px; max-width: 900px; }.method-note strong { display: block; margin-bottom: 3px; color: var(--text); font-size: 11px; }.method-note p { margin: 0; }.method-icon { width: 24px; height: 24px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--text); font-weight: 700; }.method-note a { color: var(--blue); }
 
+.emergency-view { min-height: 640px; }
+.emergency-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 16px; }
+.emergency-head h2 { font-size: 26px; }.emergency-head > div > p:last-child { max-width: 680px; margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.device-context { padding: 8px 10px; border-radius: 6px; background: var(--green-soft); color: var(--green); font-size: 9px; font-weight: 760; text-transform: uppercase; letter-spacing: .06em; }
+.emergency-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(310px, .65fr); gap: 18px; align-items: start; }
+.emergency-table-card, .alert-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+.emergency-table-head, .emergency-row { display: grid; grid-template-columns: minmax(150px, 1.2fr) 68px 105px 100px minmax(190px, 1.25fr); align-items: center; gap: 12px; }
+.emergency-table-head { min-height: 46px; padding: 0 18px; border-bottom: 1px solid var(--line); background: var(--surface-subtle); color: var(--muted); font-size: 8px; font-weight: 780; text-transform: uppercase; letter-spacing: .08em; }
+.emergency-row { min-height: 67px; padding: 10px 18px; border-bottom: 1px solid var(--line); font-size: 11px; }
+.emergency-row:last-child { border-bottom: 0; }.emergency-rank { display: flex; align-items: center; gap: 10px; }.emergency-rank b { min-width: 18px; color: var(--muted); font-size: 9px; }.emergency-rank strong { font-size: 13px; }
+.emergency-score { font-size: 20px; letter-spacing: -.04em; }.emergency-confidence { color: var(--muted); font-size: 10px; }
+.alert-rule { font-size: 10px; font-weight: 750; }.alert-rule.yes { color: var(--red); }.alert-rule.no { color: var(--muted); }
+.alert-card { padding: 20px; }.alert-card h2 { margin-bottom: 8px; font-size: 20px; }.alert-rule-copy { margin: 0 0 18px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.alert-card label { display: block; margin-top: 12px; color: var(--muted); font-size: 9px; font-weight: 700; }.alert-card input { width: 100%; margin-top: 6px; padding: 10px 11px; border: 1px solid var(--line-strong); border-radius: 7px; outline: none; color: var(--text); background: #fff; font: 11px var(--sans); }.alert-card input:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+.send-alert-button { width: 100%; margin-top: 16px; padding: 11px 14px; border: 0; border-radius: 7px; background: var(--red); color: #fff; cursor: pointer; font-size: 11px; font-weight: 760; }.send-alert-button:disabled { cursor: not-allowed; background: #b9c0bb; }
+.alert-send-status { min-height: 17px; margin: 9px 0 0; color: var(--muted); font-size: 10px; line-height: 1.4; }.alert-send-status.error { color: var(--red); }.alert-send-status.success { color: var(--green); }
+.secret-note { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; line-height: 1.45; }
+
 @media (max-width: 1120px) {
   .app-header { grid-template-columns: 1fr auto; }.main-nav { display: none; }
   .workspace-grid { grid-template-columns: 1fr; }.district-panel { min-height: auto; }
-  #district-map { height: 540px; }.analysis-grid { grid-template-columns: 1fr; }
+  #district-map { height: 540px; }.analysis-grid { grid-template-columns: 1fr; }.emergency-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .app-header { padding: 0 14px; gap: 10px; }.prototype-label, .live-status { display: none; }.brand-name { font-size: 15px; }.language-switch button { min-width: 34px; }
@@ -810,7 +832,7 @@ select { min-width: 220px; padding: 0 28px 5px 0; border: 0; border-bottom: 1px 
   .workspace-grid { gap: 12px; }.map-header { align-items: flex-start; flex-direction: column; }.card-header { padding: 15px; }.risk-legend { width: 100%; justify-content: space-between; }
   #district-map { height: 430px; }.map-footer { padding: 8px 12px; flex-direction: column; align-items: flex-start; }
   .device-picker { padding: 14px 15px; }.device-switch { grid-template-columns: 1fr; }.device-switch button { min-height: 34px; }.district-panel-head { padding: 15px; flex-wrap: wrap; }.detail-list { padding-inline: 15px; }.recommendation { margin-inline: -15px; padding-inline: 15px; }
-  .analysis-grid { gap: 12px; margin-top: 12px; }.method-note { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .analysis-grid { gap: 12px; margin-top: 12px; }.method-note { align-items: flex-start; flex-direction: column; gap: 14px; }.view-tabs { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }.emergency-head { align-items: flex-start; flex-direction: column; }.emergency-table-card { overflow-x: auto; }.emergency-table-head, .emergency-row { min-width: 720px; }.alert-card { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
@@ -876,6 +898,12 @@ select { min-width: 220px; padding: 0 28px 5px 0; border: 0; border-bottom: 1px 
 
     <div id="status-banner" class="status-banner" role="status" hidden></div>
 
+    <div class="view-tabs" role="tablist" aria-label="Dashboard view">
+      <button type="button" role="tab" data-view="overview" data-i18n="overviewTab">Public dashboard</button>
+      <button type="button" role="tab" data-view="emergency" data-i18n="emergencyTab">Emergency Dept view</button>
+    </div>
+
+    <div id="overview-view" class="dashboard-view" role="tabpanel">
     <section class="workspace-grid">
       <article class="map-card">
         <div class="card-header map-header">
@@ -939,6 +967,30 @@ select { min-width: 220px; padding: 0 28px 5px 0; border: 0; border-bottom: 1px 
       <div><span class="method-icon">i</span><div><strong data-i18n="methodNoteTitle">What this forecast means</strong><p data-i18n="methodNote">CO‑Vision estimates weather-related chimney-draft risk. It does not detect carbon monoxide and does not replace a certified CO alarm, appliance maintenance, or emergency guidance.</p></div></div>
       <p><span data-i18n="sources">Sources</span>: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open‑Meteo</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a></p>
     </section>
+    </div>
+
+    <section id="emergency-view" class="dashboard-view emergency-view" role="tabpanel" hidden>
+      <div class="emergency-head">
+        <div><p class="section-label" data-i18n="emergencyLabel">Clinical operations</p><h2 data-i18n="emergencyTitle">Tonight risk queue</h2><p data-i18n="emergencySubtitle">Districts ranked by the highest weather-risk score from 20:00 to 08:00.</p></div>
+        <span class="device-context" id="emergency-device">—</span>
+      </div>
+      <div class="emergency-layout">
+        <article class="emergency-table-card">
+          <div class="emergency-table-head"><span data-i18n="districtColumn">District</span><span data-i18n="scoreColumn">Score</span><span data-i18n="levelColumn">Level</span><span data-i18n="confidenceColumn">Reliability</span><span data-i18n="ruleColumn">Alert rule</span></div>
+          <div id="emergency-list" class="emergency-list"></div>
+        </article>
+        <aside class="alert-card">
+          <p class="section-label" data-i18n="notificationServer">Notification server</p>
+          <h2 data-i18n="sendAlertTitle">Send verified alert</h2>
+          <p class="alert-rule-copy" data-i18n="alertRuleHelp">An alert is allowed only for a red night with at least 60% red ensemble scenarios.</p>
+          <label><span data-i18n="serverAddress">Server address</span><input id="alert-server" type="url" autocomplete="url" placeholder="https://alerts.example.kz"></label>
+          <label><span data-i18n="alertToken">Alert token</span><input id="alert-token" type="password" autocomplete="off" placeholder="X-Alert-Token"></label>
+          <button id="send-alert-btn" class="send-alert-button" type="button"><span data-i18n="sendAlert">Send alert</span></button>
+          <p id="alert-send-status" class="alert-send-status" role="status"></p>
+          <p class="secret-note" data-i18n="secretNote">The token stays in this browser session and is never committed to Git.</p>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -973,6 +1025,8 @@ const COPY = {
     mapLabel: 'District map', mapTitle: 'Risk across Almaty', low: 'Low', watch: 'Watch', high: 'High', mapLoading: 'Loading district boundaries…', mapHint: 'Select a district to view its forecast',
     selectedDistrict: 'Selected district', forecastPeak: '48-hour peak', whatHeading: 'What is happening?', whenHeading: 'When could it be dangerous?', reliabilityHeading: 'How reliable?', actionHeading: 'What should I do?',
     deviceLabel: 'Heating appliance', deviceStove: 'Stove', deviceOpen: 'Open-chamber gas', deviceClosed: 'Closed-chamber (turbo)', deviceNote: '{temp} °C flue gas · ×{factor} index',
+    overviewTab: 'Public dashboard', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Clinical operations', emergencyTitle: 'Tonight risk queue', emergencySubtitle: 'Districts ranked by the highest weather-risk score from 20:00 to 08:00.',
+    districtColumn: 'District', scoreColumn: 'Score', levelColumn: 'Level', confidenceColumn: 'Reliability', ruleColumn: 'Alert rule', notificationServer: 'Notification server', sendAlertTitle: 'Send verified alert', alertRuleHelp: 'An alert is allowed only for a red night with at least 60% red ensemble scenarios.', serverAddress: 'Server address', alertToken: 'Alert token', sendAlert: 'Send alert', secretNote: 'The token stays in this browser session and is never committed to Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% red scenarios', unavailable: 'Unavailable', alertMissingConfig: 'Enter the server address and token.', alertNoEligible: 'No district currently meets the alert rule.', alertSending: 'Sending alert…', alertSent: 'Alert sent successfully.', alertFailed: 'Send failed: {message}',
     timelineLabel: '48-hour outlook', timelineTitle: 'Risk by hour', driversLabel: 'Transparent model', driversTitle: 'Why this score?',
     methodNoteTitle: 'What this forecast means', methodNote: 'CO‑Vision estimates weather-related chimney-draft risk. It does not detect carbon monoxide and does not replace a certified CO alarm, appliance maintenance, or emergency guidance.', sources: 'Sources',
     riskLow: 'Low risk', riskWatch: 'Watch', riskHigh: 'High risk', loading: 'Loading', districtSuffix: 'District',
@@ -995,6 +1049,8 @@ const COPY = {
     mapLabel: 'Карта районов', mapTitle: 'Риск по Алматы', low: 'Низкий', watch: 'Внимание', high: 'Высокий', mapLoading: 'Загружаем границы районов…', mapHint: 'Выберите район, чтобы посмотреть прогноз',
     selectedDistrict: 'Выбранный район', forecastPeak: 'Пик за 48 часов', whatHeading: 'Что происходит?', whenHeading: 'Когда может быть опасно?', reliabilityHeading: 'Насколько надёжно?', actionHeading: 'Что делать?',
     deviceLabel: 'Тип отопительного прибора', deviceStove: 'Печь', deviceOpen: 'Газовая открытая камера', deviceClosed: 'Закрытая камера (турбо)', deviceNote: 'Газы {temp} °C · индекс ×{factor}',
+    overviewTab: 'Общий дашборд', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Клинический режим', emergencyTitle: 'Риски на сегодняшнюю ночь', emergencySubtitle: 'Районы отсортированы по максимальному погодному риску с 20:00 до 08:00.',
+    districtColumn: 'Район', scoreColumn: 'Балл', levelColumn: 'Уровень', confidenceColumn: 'Надёжность', ruleColumn: 'Правило', notificationServer: 'Сервер уведомлений', sendAlertTitle: 'Отправить подтверждённое предупреждение', alertRuleHelp: 'Оповещение разрешено только при красной ночи и не менее 60% красных сценариев.', serverAddress: 'Адрес сервера', alertToken: 'Токен оповещений', sendAlert: 'Send alert', secretNote: 'Токен хранится только в текущей сессии браузера и не попадает в Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% красных сценариев', unavailable: 'Недоступно', alertMissingConfig: 'Введите адрес сервера и токен.', alertNoEligible: 'Сейчас ни один район не проходит правило оповещения.', alertSending: 'Отправляем оповещение…', alertSent: 'Оповещение успешно отправлено.', alertFailed: 'Ошибка отправки: {message}',
     timelineLabel: 'Прогноз на 48 часов', timelineTitle: 'Риск по часам', driversLabel: 'Прозрачная модель', driversTitle: 'Из чего складывается оценка?',
     methodNoteTitle: 'Что означает этот прогноз', methodNote: 'CO‑Vision оценивает погодный риск ослабления тяги. Система не измеряет угарный газ и не заменяет сертифицированный датчик CO, обслуживание оборудования и инструкции экстренных служб.', sources: 'Источники',
     riskLow: 'Низкий риск', riskWatch: 'Внимание', riskHigh: 'Высокий риск', loading: 'Загрузка', districtSuffix: 'район',
@@ -1017,6 +1073,8 @@ const COPY = {
     mapLabel: 'Аудандар картасы', mapTitle: 'Алматыдағы қауіп', low: 'Төмен', watch: 'Назар аудару', high: 'Жоғары', mapLoading: 'Аудан шекаралары жүктелуде…', mapHint: 'Болжамды көру үшін ауданды таңдаңыз',
     selectedDistrict: 'Таңдалған аудан', forecastPeak: '48 сағаттағы шың', whatHeading: 'Не болып жатыр?', whenHeading: 'Қай кезде қауіпті болуы мүмкін?', reliabilityHeading: 'Қаншалықты сенімді?', actionHeading: 'Не істеу керек?',
     deviceLabel: 'Жылыту құрылғысы', deviceStove: 'Пеш', deviceOpen: 'Ашық камералы газ', deviceClosed: 'Жабық камера (турбо)', deviceNote: 'Газ температурасы {temp} °C · индекс ×{factor}',
+    overviewTab: 'Жалпы дашборд', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Клиникалық режим', emergencyTitle: 'Бүгінгі түнгі қауіп кезегі', emergencySubtitle: 'Аудандар 20:00–08:00 аралығындағы ең жоғары ауа райы қаупі бойынша реттелген.',
+    districtColumn: 'Аудан', scoreColumn: 'Балл', levelColumn: 'Деңгей', confidenceColumn: 'Сенімділік', ruleColumn: 'Ереже', notificationServer: 'Хабарлама сервері', sendAlertTitle: 'Расталған ескертуді жіберу', alertRuleHelp: 'Ескерту тек қызыл түн және қызыл сценарийлер кемінде 60% болғанда жіберіледі.', serverAddress: 'Сервер мекенжайы', alertToken: 'Ескерту токені', sendAlert: 'Send alert', secretNote: 'Токен тек осы браузер сессиясында сақталады және Git-ке түспейді.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% қызыл сценарий', unavailable: 'Қолжетімсіз', alertMissingConfig: 'Сервер мекенжайы мен токенді енгізіңіз.', alertNoEligible: 'Қазір бірде-бір аудан ескерту ережесіне сай емес.', alertSending: 'Ескерту жіберілуде…', alertSent: 'Ескерту сәтті жіберілді.', alertFailed: 'Жіберу қатесі: {message}',
     timelineLabel: '48 сағаттық болжам', timelineTitle: 'Сағаттық қауіп', driversLabel: 'Түсінікті модель', driversTitle: 'Баға неден құралады?',
     methodNoteTitle: 'Бұл болжам нені білдіреді', methodNote: 'CO‑Vision мұржа тартуының ауа райына байланысты әлсіреу қаупін бағалайды. Жүйе иіс газын өлшемейді және сертификатталған CO датчигін, жабдықты тексеруді немесе төтенше қызмет нұсқаулығын алмастырмайды.', sources: 'Дереккөздер',
     riskLow: 'Төмен қауіп', riskWatch: 'Назар аудару', riskHigh: 'Жоғары қауіп', loading: 'Жүктелуде', districtSuffix: 'ауданы',
@@ -1047,10 +1105,12 @@ const ENSEMBLE_MEMBER_SUFFIXES = ['', ...Array.from({ length: 50 }, (_, index) =
 const REFRESH_INTERVAL_MS = 30 * 60 * 1000;
 const browserLocation = typeof location === 'undefined' ? { search: '' } : location;
 const browserStorage = typeof localStorage === 'undefined' ? { getItem: () => null, setItem: () => {} } : localStorage;
-const requestedLanguage = new URLSearchParams(browserLocation.search).get('lang');
+const browserSession = typeof sessionStorage === 'undefined' ? { getItem: () => null, setItem: () => {} } : sessionStorage;
+const query = new URLSearchParams(browserLocation.search), requestedLanguage = query.get('lang'), requestedView = query.get('view');
 const state = {
-  forecasts: new Map(), selected: 'bostandyk', device: 'open_chamber', language: COPY[requestedLanguage] ? requestedLanguage : (browserStorage.getItem('co-vision-language') || 'en'), demo: false,
+  forecasts: new Map(), selected: 'bostandyk', device: 'open_chamber', activeView: requestedView === 'emergency' ? 'emergency' : 'overview', language: COPY[requestedLanguage] ? requestedLanguage : (browserStorage.getItem('co-vision-language') || 'en'), demo: false,
   deterministicRows: [], ensembleRows: [],
+  alertSending: false, alertStatusKey: null, alertStatusVars: {}, alertStatusClass: '',
   loading: false, lastUpdated: null, nextRefreshAt: null, refreshTimer: null, countdownTimer: null,
   map: null, geoLayer: null, districtLayers: new Map(), bannerKey: null,
 };
@@ -1069,6 +1129,11 @@ function levelLabel(score) { return tr(score >= 60 ? 'riskHigh' : score >= 35 ? 
 function formatHour(iso) { return new Intl.DateTimeFormat(locale(), { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso)); }
 function formatShortHour(iso) { return new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso)); }
 function formatClock(date) { return new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit', hour12: false }).format(date); }
+function almatyDateString(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Almaty', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);
+  const value = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return `${value.year}-${value.month}-${value.day}`;
+}
 
 function draftPressure(tempC, flueC = 120, height = 5, pressure = 92000) {
   return 0.0342 * pressure * height * (1 / (tempC + 273.15) - 1 / (flueC + 273.15));
@@ -1116,14 +1181,18 @@ function analyseForecast(district, rows, device = state.device) {
   const now = Date.now();
   const match = rows.findIndex((row) => new Date(row.time).getTime() >= now - 60 * 60 * 1000);
   const futureStart = match < 0 ? Math.min(24, rows.length - 1) : match;
-  const future = rows.slice(futureStart, futureStart + 48).map((row, idx) => {
-    const ago = rows[Math.max(0, futureStart + idx - 24)]?.temperature_2m ?? row.temperature_2m;
+  const scoreAt = (row, index) => {
+    const ago = rows[Math.max(0, index - 24)]?.temperature_2m ?? row.temperature_2m;
     const frostDays = frostRunForDate(rows, String(row.time).slice(0, 10));
     return { ...row, ...scoreHour(row, ago, frostDays, device) };
-  });
+  };
+  const future = rows.slice(futureStart, futureStart + 48).map((row, idx) => scoreAt(row, futureStart + idx));
   if (!future.length) throw new Error('No future forecast hours returned');
   const peak = future.reduce((best, row) => row.score > best.score ? row : best, future[0]);
-  return { district, hours: future, peak, highHours: future.filter((row) => row.score >= 60), watchHours: future.filter((row) => row.score >= 35) };
+  const night = almatyDateString(), nightStart = `${night}T20:00`, nightEnd = `${shiftDate(night, 1)}T08:00`;
+  const nightHours = rows.map((row, index) => ({ row, index })).filter(({ row }) => row.time >= nightStart && row.time <= nightEnd).map(({ row, index }) => scoreAt(row, index));
+  const nightPeak = nightHours.length ? nightHours.reduce((best, row) => row.score > best.score ? row : best, nightHours[0]) : peak;
+  return { district, hours: future, peak, nightHours, nightPeak, highHours: future.filter((row) => row.score >= 60), watchHours: future.filter((row) => row.score >= 35) };
 }
 function summarizeEnsemble(memberResults, model = 'ECMWF IFS 0.25°') {
   const counts = memberResults.reduce((total, result) => { total[level(result.peak.score)] += 1; return total; }, { low: 0, medium: 0, high: 0 });
@@ -1132,7 +1201,9 @@ function summarizeEnsemble(memberResults, model = 'ECMWF IFS 0.25°') {
   return { model, memberCount, counts, percentages, elevatedPercent: percentages.medium + percentages.high, highPercent: percentages.high };
 }
 function analyseEnsemble(district, memberRows, device = state.device) {
-  return summarizeEnsemble(memberRows.map((rows) => analyseForecast(district, rows, device)));
+  const memberResults = memberRows.map((rows) => analyseForecast(district, rows, device));
+  const summary = summarizeEnsemble(memberResults), nightRed = memberResults.filter((result) => result.nightPeak.score >= 60).length;
+  return { ...summary, nightRed, nightRedPercent: nightRed / memberResults.length * 100 };
 }
 
 function demoRows(districtIndex, memberIndex = 0) {
@@ -1181,6 +1252,7 @@ function applyTranslations() {
   populateDistrictSelect();
   renderDevicePicker();
   renderAll();
+  setView(state.activeView);
   renderBanner();
 }
 function setLanguage(language) {
@@ -1199,6 +1271,60 @@ function setDevice(device) {
   if (!DEVICES[device] || device === state.device) return;
   state.device = device; renderDevicePicker();
   if (state.deterministicRows.length) { rebuildForecasts(); renderAll(); }
+}
+function deviceLabel(device = state.device) {
+  return tr(device === 'stove' ? 'deviceStove' : device === 'closed_chamber' ? 'deviceClosed' : 'deviceOpen');
+}
+function setView(view) {
+  if (!['overview', 'emergency'].includes(view)) return;
+  state.activeView = view;
+  document.querySelectorAll('[data-view]').forEach((button) => {
+    const active = button.dataset.view === view; button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active));
+  });
+  $('overview-view').hidden = view !== 'overview'; $('emergency-view').hidden = view !== 'emergency';
+  if (view === 'emergency') renderEmergency();
+}
+function eligibleAlerts() {
+  return [...state.forecasts.values()].filter((result) => result.nightPeak.score >= 60 && result.ensemble?.nightRedPercent >= 60);
+}
+function renderEmergency() {
+  if (!$('emergency-list')) return;
+  $('emergency-device').textContent = deviceLabel();
+  const ordered = [...state.forecasts.values()].sort((a, b) => b.nightPeak.score - a.nightPeak.score);
+  $('emergency-list').innerHTML = ordered.map((result, index) => {
+    const score = result.nightPeak.score, confidence = result.ensemble?.nightRedPercent, canAlert = score >= 60 && confidence >= 60;
+    return `<div class="emergency-row"><div class="emergency-rank"><b>${String(index + 1).padStart(2, '0')}</b><strong>${districtName(result.district)}</strong></div><strong class="emergency-score">${Math.round(score)}</strong><span class="risk-badge ${level(score)}">${levelLabel(score)}</span><span class="emergency-confidence">${Number.isFinite(confidence) ? tr('redAgreement', { value: Math.round(confidence) }) : tr('unavailable')}</span><span class="alert-rule ${canAlert ? 'yes' : 'no'}">${tr(canAlert ? 'alertYes' : 'alertNo')}</span></div>`;
+  }).join('');
+  const server = $('alert-server').value.trim(), token = $('alert-token').value.trim(), eligible = eligibleAlerts();
+  $('send-alert-btn').disabled = state.alertSending || !server || !token || !eligible.length;
+  const status = $('alert-send-status');
+  if (state.alertStatusKey) status.textContent = tr(state.alertStatusKey, state.alertStatusVars);
+  else if (!eligible.length) status.textContent = tr('alertNoEligible');
+  else if (!server || !token) status.textContent = tr('alertMissingConfig');
+  else status.textContent = '';
+  status.className = `alert-send-status ${state.alertStatusClass}`;
+}
+function alertEndpoint(serverAddress) {
+  const url = new URL(serverAddress);
+  if (!url.pathname.endsWith('/api/alert')) url.pathname = `${url.pathname.replace(/\/$/, '')}/api/alert`;
+  return url.toString();
+}
+async function sendAlert() {
+  const server = $('alert-server').value.trim(), token = $('alert-token').value.trim(), eligible = eligibleAlerts();
+  if (!server || !token || !eligible.length || state.alertSending) { renderEmergency(); return; }
+  browserStorage.setItem('co-vision-alert-server', server); browserSession.setItem('co-vision-alert-token', token);
+  state.alertSending = true; state.alertStatusKey = 'alertSending'; state.alertStatusVars = {}; state.alertStatusClass = ''; renderEmergency();
+  const payload = {
+    source: 'CO-Vision', generated_at: new Date().toISOString(), night: almatyDateString(), device: state.device,
+    districts: eligible.map((result) => ({ district: result.district.id, name: districtName(result.district), score: result.nightPeak.score, level: 'red', confidence: result.ensemble.nightRedPercent / 100, peak_time: result.nightPeak.time })),
+  };
+  try {
+    const response = await fetch(alertEndpoint(server), { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Alert-Token': token }, body: JSON.stringify(payload) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''}`);
+    state.alertStatusKey = 'alertSent'; state.alertStatusClass = 'success';
+  } catch (error) {
+    state.alertStatusKey = 'alertFailed'; state.alertStatusVars = { message: error.message }; state.alertStatusClass = 'error';
+  } finally { state.alertSending = false; renderEmergency(); }
 }
 function populateDistrictSelect() {
   const select = $('district-select');
@@ -1312,6 +1438,7 @@ function renderAll() {
   const result = state.forecasts.get(state.selected); if (!result) return;
   renderDetails(result); renderChart(result); renderFactors(result);
   if (state.lastUpdated) $('updated-at').textContent = tr('updated', { time: formatClock(state.lastUpdated) });
+  if (state.activeView === 'emergency') renderEmergency();
 }
 function renderBanner() {
   const banner = $('status-banner');
@@ -1350,7 +1477,10 @@ async function loadForecasts({ silent = false } = {}) {
 function init() {
   document.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
   document.querySelectorAll('[data-device]').forEach((button) => button.addEventListener('click', () => setDevice(button.dataset.device)));
+  document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
   $('district-select').addEventListener('change', (event) => selectDistrict(event.target.value)); $('refresh-btn').addEventListener('click', () => loadForecasts());
+  $('alert-server').value = browserStorage.getItem('co-vision-alert-server') || ''; $('alert-token').value = browserSession.getItem('co-vision-alert-token') || '';
+  $('alert-server').addEventListener('input', () => { state.alertStatusKey = null; renderEmergency(); }); $('alert-token').addEventListener('input', () => { state.alertStatusKey = null; renderEmergency(); }); $('send-alert-btn').addEventListener('click', sendAlert);
   applyTranslations(); initMap();
   state.countdownTimer = setInterval(updateCountdown, 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && state.nextRefreshAt && Date.now() >= state.nextRefreshAt.getTime()) loadForecasts({ silent: true }); });
@@ -1358,7 +1488,7 @@ function init() {
 }
 
 if (typeof document !== 'undefined') init();
-if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, DEVICES, draftPressure, scoreHour, frostRunForDate };
+if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, DEVICES, draftPressure, scoreHour, frostRunForDate, alertEndpoint };
 
 </script>
 </body>
