@@ -1,17 +1,17 @@
 # CO-Vision · Board
 
-Updated **2026-12-05 19:10** by Architect (seed) · Next sync **22:00** · Freeze **06:30 features / 08:30 code**
+Updated **2026-12-05 19:25** by Architect (sync 1: T01 done) · Next sync **22:00** · Freeze **06:30 features / 08:30 code**
 Only the Architect edits sections 1–3 and creates cards. Coders and the Reviewer edit only the `Status`, `Review` and `Handoff` lines of their card.
 
 ## 1. Score status (evidence the jury will see)
 
 | Crit | Pts | Now | Missing evidence → card |
 |---|---:|:---:|---|
-| A MVP | 20 | 🟡 | Live map and 4-block card work (Elmir). No Send alert in the UI (T05); server serves the mock on calm nights (T02); no offline cache (T06); no red path on a calm night (T09) |
+| A MVP | 20 | 🟡 | `demo` serves map + card at `/` and push page at `/alerts`. Send alert button and offline cache exist on demo but are unreviewed (T05, T06); `/api/risk` still serves the mock on calm nights (T02); no red path on a calm night (T09) |
 | B Solution | 15 | 🟡 | Physics factors shown, but frost and device are missing and the JS model diverges (T03, T04) |
 | C Impact | 15 | ❌ | Numbers without sources in the repo (T13); slides (S1) |
-| D Feasibility | 15 | 🟡 | Alert rule and server exist; no Emergency Dept view (T05); rollout slide (S1) |
-| E Technical | 10 | 🟡 | Tests, frozen model and backtest exist; three branches not integrated (T01); two model implementations (T03); no root README (T13) |
+| D Feasibility | 15 | 🟡 | Alert rule, server and an Emergency Dept view exist (T05 in REVIEW); phone delivery not yet proven (T07); rollout slide (S1) |
+| E Technical | 10 | 🟡 | All branches integrated on `demo`, 101 tests pass (T01). Two model implementations remain (T03); no clean root README (T13) |
 | F Pitch | 10 | ❌ | Slides and rehearsal not started (S1, S2) |
 | G Q&A | 10 | 🟡 | 15 answers exist in the plan; add answers for weak backtest and GFS (S3) |
 | H Understanding | 5 | 🟡 | Mechanism known; reverse-draft picture and East Kazakhstan source missing (S1) |
@@ -25,6 +25,8 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
 - D5 · Weights and thresholds never change. More incidents only re-run the test; a negative result is reported honestly · Reg. 11.2 and Q&A credibility · 12-05
 - D6 · **Calm-night demo story**: live map green ("the system stays silent") → simulator preset shows how a thaw plus inversion turns red → Send alert → phone rings → Replay and Backtest for honesty · real nights are green and the pilot had 0 red nights · 12-05
 - D7 · Dashboard served by FastAPI at `/`; push subscription page at `/alerts` · one origin, so no CORS and one ngrok URL · 12-05
+- D8 · Push notification links and the installed PWA open `/alerts` (not `/`) · `/` is now the dashboard; `/alerts` shows the resident card for `?district=` · 12-05
+- D9 · Elmir's pre-card commits for T04–T06 (aa3d7ea, 7a9a9cb, 49cc809) are already on `demo` via T01; they go to REVIEW against their cards instead of being redone · saves ~2.5 h · 12-05
 
 ## 3. Open questions for people
 
@@ -35,7 +37,7 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
 ## 4. Cards
 
 ### T01 · Create the `demo` integration branch and one-origin serving · P0
-- Status: TODO
+- Status: DONE (f8a4ca0)
 - Owner: Architect · Branch: demo · Est: 60 · Rubric: E, A
 - Files: `web/server.py` (routes ~L152–165, mount ~L107), `web/README.md` (merge conflict), Elmir's dashboard files moved to `web/dashboard/`, `scripts/build_preview.ps1` (paths)
 - Context: CONTEXT §3 and §4; decisions D4 and D7.
@@ -52,10 +54,10 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
   - [ ] Branch pushed.
 - Verify: `uvicorn web.server:app --port 8000`, then open `/`, `/alerts` and `/api/risk?...`.
 - Review: —
-- Handoff: —
+- Handoff: demo = main + feature/notifications + Nura + elmir (49cc809). Dashboard moved to `web/dashboard/` (Elmir: run `git merge origin/demo` into `elmir` before any new commit). `/` = dashboard (StaticFiles mounted last), `/alerts` = push page, `/sw.js` and `/manifest.webmanifest` stay at the root; manifest `start_url`, the SW click fallback and `notify/dispatch.py` push links now point to `/alerts` (D8). Script paths fixed (`build_preview.ps1`, `check_model_parity.cjs`, `fetch_districts.ps1`); parity check OK. `pytest -q`: 101 passed. Smoke: `/` 200 (Leaflet map), `/alerts` 200, `/api/risk?district=Bostandyk&device=stove` 200 JSON but from the mock (T02), `POST /api/alert` without token → 401 (dry-run Send alert not run: no token in this session). Conflicts: root README model facts kept from Nura (GFS 31, D3), repo table and run section merged; `web/README.md` = alert server, Elmir's README moved to `web/dashboard/README.md`; `.gitignore` union. Follow-ups: root README still mentions Streamlit `app/` and the ECMWF dashboard text lives in `web/dashboard/README.md` → T13 and T03.
 
 ### T02 · Stop the silent fall back to the mock (`window: []`) · P0
-- Status: TODO
+- Status: TODO — confirmed at 19:25: `/api/risk?district=Bostandyk&device=stove` logs `Bad window: []` and serves the mock (index 64 red)
 - Owner: Aisar (coder) · Branch: feature/notifications → demo · Est: 30 · Rubric: A, E
 - Files: `notify/risk.py` (`validate` ~L21, `get_risk`), `tests/test_core.py`
 - Context: CONTEXT §7.2. The model returns `window: []` when there is no red hour; `validate` raises; `get_risk` catches it and serves the mock.
@@ -90,7 +92,7 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
 - Handoff: —
 
 ### T04 · Appliance selector · P0
-- Status: TODO (after T03; same file)
+- Status: REVIEW — pre-card commit aa3d7ea is on demo (D9); Reviewer checks Accept
 - Owner: Elmir (coder) · Branch: elmir → demo · Est: 40 · Rubric: B, A
 - Files: `web/dashboard/app.js` (`state` ~L84, `loadForecasts`, `renderDetails` ~L262), `web/dashboard/index.html` (above the risk card), `web/dashboard/styles.css`
 - Do:
@@ -106,7 +108,7 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
 - Handoff: —
 
 ### T05 · Emergency Dept view + Send alert button · P0
-- Status: TODO (after T04; same file)
+- Status: REVIEW — pre-card commit 7a9a9cb is on demo (D9); Reviewer checks Accept; the phone part depends on T07
 - Owner: Elmir (coder) · Branch: elmir → demo · Est: 75 · Rubric: D, A
 - Files: `web/dashboard/app.js` (new `renderEmergency`, `sendAlert`), `web/dashboard/index.html` (new tab or section "Emergency Dept view"), `web/dashboard/styles.css`
 - Context: API in `docs/CONTRACT.md` › Alert API: `POST /api/alert`, header `X-Alert-Token`, body `{"district": "...", "force": true}`.
@@ -123,7 +125,7 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
 - Handoff: —
 
 ### T06 · Offline: cache the last real forecast · P0
-- Status: TODO (after T05; same file)
+- Status: REVIEW — pre-card commit 49cc809 is on demo (D9); Reviewer checks Accept
 - Owner: Elmir (coder) · Branch: elmir → demo · Est: 40 · Rubric: A
 - Files: `web/dashboard/app.js` (`loadForecasts` ~L317, `renderBanner` ~L301, `demoRows` ~L146)
 - Do:
