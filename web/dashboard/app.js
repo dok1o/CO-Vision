@@ -17,8 +17,8 @@ const COPY = {
     mapLabel: 'District map', mapTitle: 'Risk across Almaty', low: 'Low', watch: 'Watch', high: 'High', mapLoading: 'Loading district boundaries…', mapHint: 'Select a district to view its forecast',
     selectedDistrict: 'Selected district', forecastPeak: '48-hour peak', whatHeading: 'What is happening?', whenHeading: 'When could it be dangerous?', reliabilityHeading: 'How reliable?', actionHeading: 'What should I do?',
     deviceLabel: 'Heating appliance', deviceStove: 'Stove', deviceOpen: 'Open-chamber gas', deviceClosed: 'Closed-chamber (turbo)', deviceNote: '{temp} °C flue gas · ×{factor} index',
-    overviewTab: 'Public dashboard', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Clinical operations', emergencyTitle: 'Tonight risk queue', emergencySubtitle: 'Districts ranked by the highest weather-risk score from 20:00 to 08:00.',
-    districtColumn: 'District', scoreColumn: 'Score', levelColumn: 'Level', confidenceColumn: 'Reliability', ruleColumn: 'Alert rule', notificationServer: 'Notification server', sendAlertTitle: 'Send verified alert', alertRuleHelp: 'An alert is allowed only for a red night with at least 60% red ensemble scenarios.', serverAddress: 'Server address', alertToken: 'Alert token', sendAlert: 'Send alert', secretNote: 'The token stays in this browser session and is never committed to Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% red scenarios', unavailable: 'Unavailable', alertMissingConfig: 'Enter the server address and token.', alertNoEligible: 'No district currently meets the alert rule.', alertSending: 'Sending alert…', alertSent: 'Alert sent successfully.', alertFailed: 'Send failed: {message}',
+    overviewTab: 'Public dashboard', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Emergency operations', emergencyTitle: 'Tonight risk queue', emergencySubtitle: 'Districts ranked by the highest weather-risk score from 20:00 to 08:00.',
+    districtColumn: 'District', scoreColumn: 'Score', levelColumn: 'Level', confidenceColumn: 'Reliability', ruleColumn: 'Alert rule', notificationServer: 'Notification server', sendAlertTitle: 'Send verified alert', alertRuleHelp: 'Alert: YES means a red night with at least 60% red ensemble scenarios. Send alert on a row is a manual dispatcher override and always sends.', serverAddress: 'Server address', alertToken: 'Alert token', sendAlert: 'Send alert', secretNote: 'The token stays in this browser session and is never committed to Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% red scenarios', unavailable: 'Unavailable', alertMissingConfig: 'Enter the server address and token.', alertNoEligible: 'No district meets the alert rule tonight. Manual send is still available.', alertSending: 'Sending alert…', alertFailed: 'Send failed: {message}', redHoursColumn: 'Red hours', alertSentCounts: 'Sent for {district}: {telegram} Telegram, {push} push, {errors} failed.', alertBadToken: 'Wrong alert token.', alertNotConfigured: 'Alert server not configured.', alertTokenPrompt: 'Alert token (X-Alert-Token)',
     timelineLabel: '48-hour outlook', timelineTitle: 'Risk by hour', driversLabel: 'Transparent model', driversTitle: 'Why this score?',
     methodNoteTitle: 'What this forecast means', methodNote: 'CO‑Vision estimates weather-related chimney-draft risk. It does not detect carbon monoxide and does not replace a certified CO alarm, appliance maintenance, or emergency guidance.', sources: 'Sources',
     riskLow: 'Low risk', riskWatch: 'Watch', riskHigh: 'High risk', loading: 'Loading', districtSuffix: 'District',
@@ -41,8 +41,8 @@ const COPY = {
     mapLabel: 'Карта районов', mapTitle: 'Риск по Алматы', low: 'Низкий', watch: 'Внимание', high: 'Высокий', mapLoading: 'Загружаем границы районов…', mapHint: 'Выберите район, чтобы посмотреть прогноз',
     selectedDistrict: 'Выбранный район', forecastPeak: 'Пик за 48 часов', whatHeading: 'Что происходит?', whenHeading: 'Когда может быть опасно?', reliabilityHeading: 'Насколько надёжно?', actionHeading: 'Что делать?',
     deviceLabel: 'Тип отопительного прибора', deviceStove: 'Печь', deviceOpen: 'Газовая открытая камера', deviceClosed: 'Закрытая камера (турбо)', deviceNote: 'Газы {temp} °C · индекс ×{factor}',
-    overviewTab: 'Общий дашборд', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Клинический режим', emergencyTitle: 'Риски на сегодняшнюю ночь', emergencySubtitle: 'Районы отсортированы по максимальному погодному риску с 20:00 до 08:00.',
-    districtColumn: 'Район', scoreColumn: 'Балл', levelColumn: 'Уровень', confidenceColumn: 'Надёжность', ruleColumn: 'Правило', notificationServer: 'Сервер уведомлений', sendAlertTitle: 'Отправить подтверждённое предупреждение', alertRuleHelp: 'Оповещение разрешено только при красной ночи и не менее 60% красных сценариев.', serverAddress: 'Адрес сервера', alertToken: 'Токен оповещений', sendAlert: 'Send alert', secretNote: 'Токен хранится только в текущей сессии браузера и не попадает в Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% красных сценариев', unavailable: 'Недоступно', alertMissingConfig: 'Введите адрес сервера и токен.', alertNoEligible: 'Сейчас ни один район не проходит правило оповещения.', alertSending: 'Отправляем оповещение…', alertSent: 'Оповещение успешно отправлено.', alertFailed: 'Ошибка отправки: {message}',
+    overviewTab: 'Общий дашборд', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Оперативный режим ЧС', emergencyTitle: 'Риски на сегодняшнюю ночь', emergencySubtitle: 'Районы отсортированы по максимальному погодному риску с 20:00 до 08:00.',
+    districtColumn: 'Район', scoreColumn: 'Балл', levelColumn: 'Уровень', confidenceColumn: 'Надёжность', ruleColumn: 'Правило', notificationServer: 'Сервер уведомлений', sendAlertTitle: 'Отправить подтверждённое предупреждение', alertRuleHelp: 'Alert: YES — красная ночь и не менее 60% красных сценариев. Send alert в строке — ручная отправка диспетчером, работает всегда.', serverAddress: 'Адрес сервера', alertToken: 'Токен оповещений', sendAlert: 'Send alert', secretNote: 'Токен хранится только в текущей сессии браузера и не попадает в Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% красных сценариев', unavailable: 'Недоступно', alertMissingConfig: 'Введите адрес сервера и токен.', alertNoEligible: 'Сегодня ни один район не проходит правило. Ручная отправка доступна.', alertSending: 'Отправляем оповещение…', alertFailed: 'Ошибка отправки: {message}', redHoursColumn: 'Красные часы', alertSentCounts: 'Отправлено ({district}): Telegram {telegram}, push {push}, ошибок {errors}.', alertBadToken: 'Неверный токен оповещений.', alertNotConfigured: 'Сервер оповещений не настроен.', alertTokenPrompt: 'Токен оповещений (X-Alert-Token)',
     timelineLabel: 'Прогноз на 48 часов', timelineTitle: 'Риск по часам', driversLabel: 'Прозрачная модель', driversTitle: 'Из чего складывается оценка?',
     methodNoteTitle: 'Что означает этот прогноз', methodNote: 'CO‑Vision оценивает погодный риск ослабления тяги. Система не измеряет угарный газ и не заменяет сертифицированный датчик CO, обслуживание оборудования и инструкции экстренных служб.', sources: 'Источники',
     riskLow: 'Низкий риск', riskWatch: 'Внимание', riskHigh: 'Высокий риск', loading: 'Загрузка', districtSuffix: 'район',
@@ -65,8 +65,8 @@ const COPY = {
     mapLabel: 'Аудандар картасы', mapTitle: 'Алматыдағы қауіп', low: 'Төмен', watch: 'Назар аудару', high: 'Жоғары', mapLoading: 'Аудан шекаралары жүктелуде…', mapHint: 'Болжамды көру үшін ауданды таңдаңыз',
     selectedDistrict: 'Таңдалған аудан', forecastPeak: '48 сағаттағы шың', whatHeading: 'Не болып жатыр?', whenHeading: 'Қай кезде қауіпті болуы мүмкін?', reliabilityHeading: 'Қаншалықты сенімді?', actionHeading: 'Не істеу керек?',
     deviceLabel: 'Жылыту құрылғысы', deviceStove: 'Пеш', deviceOpen: 'Ашық камералы газ', deviceClosed: 'Жабық камера (турбо)', deviceNote: 'Газ температурасы {temp} °C · индекс ×{factor}',
-    overviewTab: 'Жалпы дашборд', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Клиникалық режим', emergencyTitle: 'Бүгінгі түнгі қауіп кезегі', emergencySubtitle: 'Аудандар 20:00–08:00 аралығындағы ең жоғары ауа райы қаупі бойынша реттелген.',
-    districtColumn: 'Аудан', scoreColumn: 'Балл', levelColumn: 'Деңгей', confidenceColumn: 'Сенімділік', ruleColumn: 'Ереже', notificationServer: 'Хабарлама сервері', sendAlertTitle: 'Расталған ескертуді жіберу', alertRuleHelp: 'Ескерту тек қызыл түн және қызыл сценарийлер кемінде 60% болғанда жіберіледі.', serverAddress: 'Сервер мекенжайы', alertToken: 'Ескерту токені', sendAlert: 'Send alert', secretNote: 'Токен тек осы браузер сессиясында сақталады және Git-ке түспейді.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% қызыл сценарий', unavailable: 'Қолжетімсіз', alertMissingConfig: 'Сервер мекенжайы мен токенді енгізіңіз.', alertNoEligible: 'Қазір бірде-бір аудан ескерту ережесіне сай емес.', alertSending: 'Ескерту жіберілуде…', alertSent: 'Ескерту сәтті жіберілді.', alertFailed: 'Жіберу қатесі: {message}',
+    overviewTab: 'Жалпы дашборд', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Төтенше жағдай режимі', emergencyTitle: 'Бүгінгі түнгі қауіп кезегі', emergencySubtitle: 'Аудандар 20:00–08:00 аралығындағы ең жоғары ауа райы қаупі бойынша реттелген.',
+    districtColumn: 'Аудан', scoreColumn: 'Балл', levelColumn: 'Деңгей', confidenceColumn: 'Сенімділік', ruleColumn: 'Ереже', notificationServer: 'Хабарлама сервері', sendAlertTitle: 'Расталған ескертуді жіберу', alertRuleHelp: 'Alert: YES — қызыл түн және кемінде 60% қызыл сценарий. Жолдағы Send alert — диспетчердің қолмен жіберуі, әрқашан жұмыс істейді.', serverAddress: 'Сервер мекенжайы', alertToken: 'Ескерту токені', sendAlert: 'Send alert', secretNote: 'Токен тек осы браузер сессиясында сақталады және Git-ке түспейді.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% қызыл сценарий', unavailable: 'Қолжетімсіз', alertMissingConfig: 'Сервер мекенжайы мен токенді енгізіңіз.', alertNoEligible: 'Бүгін бірде-бір аудан ережеге сай емес. Қолмен жіберу қолжетімді.', alertSending: 'Ескерту жіберілуде…', alertFailed: 'Жіберу қатесі: {message}', redHoursColumn: 'Қызыл сағаттар', alertSentCounts: 'Жіберілді ({district}): Telegram {telegram}, push {push}, қате {errors}.', alertBadToken: 'Ескерту токені қате.', alertNotConfigured: 'Ескерту сервері бапталмаған.', alertTokenPrompt: 'Ескерту токені (X-Alert-Token)',
     timelineLabel: '48 сағаттық болжам', timelineTitle: 'Сағаттық қауіп', driversLabel: 'Түсінікті модель', driversTitle: 'Баға неден құралады?',
     methodNoteTitle: 'Бұл болжам нені білдіреді', methodNote: 'CO‑Vision мұржа тартуының ауа райына байланысты әлсіреу қаупін бағалайды. Жүйе иіс газын өлшемейді және сертификатталған CO датчигін, жабдықты тексеруді немесе төтенше қызмет нұсқаулығын алмастырмайды.', sources: 'Дереккөздер',
     riskLow: 'Төмен қауіп', riskWatch: 'Назар аудару', riskHigh: 'Жоғары қауіп', loading: 'Жүктелуде', districtSuffix: 'ауданы',
@@ -305,35 +305,50 @@ function renderEmergency() {
   const ordered = [...state.forecasts.values()].sort((a, b) => b.nightPeak.score - a.nightPeak.score);
   $('emergency-list').innerHTML = ordered.map((result, index) => {
     const score = result.nightPeak.score, confidence = result.ensemble?.nightRedPercent, canAlert = score >= 60 && confidence >= 60;
-    return `<div class="emergency-row"><div class="emergency-rank"><b>${String(index + 1).padStart(2, '0')}</b><strong>${districtName(result.district)}</strong></div><strong class="emergency-score">${Math.round(score)}</strong><span class="risk-badge ${level(score)}">${levelLabel(score)}</span><span class="emergency-confidence">${Number.isFinite(confidence) ? tr('redAgreement', { value: Math.round(confidence) }) : tr('unavailable')}</span><span class="alert-rule ${canAlert ? 'yes' : 'no'}">${tr(canAlert ? 'alertYes' : 'alertNo')}</span></div>`;
+    const redHours = result.nightHours.filter((hour) => hour.score >= 60).length;
+    return `<div class="emergency-row"><div class="emergency-rank"><b>${String(index + 1).padStart(2, '0')}</b><strong>${districtName(result.district)}</strong></div><strong class="emergency-score">${Math.round(score)}</strong><span class="risk-badge ${level(score)}">${levelLabel(score)}</span><span class="emergency-red-hours">${redHours}</span><span class="emergency-confidence">${Number.isFinite(confidence) ? tr('redAgreement', { value: Math.round(confidence) }) : tr('unavailable')}</span><span class="alert-rule ${canAlert ? 'yes' : 'no'}">${tr(canAlert ? 'alertYes' : 'alertNo')}</span><button type="button" class="row-alert-button" data-alert-district="${result.district.id}"${state.alertSending ? ' disabled' : ''}>${tr('sendAlert')}</button></div>`;
   }).join('');
-  const server = $('alert-server').value.trim(), token = $('alert-token').value.trim(), eligible = eligibleAlerts();
-  $('send-alert-btn').disabled = state.alertSending || !server || !token || !eligible.length;
   const status = $('alert-send-status');
   if (state.alertStatusKey) status.textContent = tr(state.alertStatusKey, state.alertStatusVars);
-  else if (!eligible.length) status.textContent = tr('alertNoEligible');
-  else if (!server || !token) status.textContent = tr('alertMissingConfig');
+  else if (!alertServer()) status.textContent = tr('alertMissingConfig');
+  else if (!eligibleAlerts().length) status.textContent = tr('alertNoEligible');
   else status.textContent = '';
   status.className = `alert-send-status ${state.alertStatusClass}`;
+}
+// Served by FastAPI (D7): the alert API is on the same origin, so no address is needed.
+const sameOriginServer = /^https?:$/.test(browserLocation.protocol || '');
+function alertServer() {
+  return (typeof document !== 'undefined' && $('alert-server').value.trim()) || (sameOriginServer ? browserLocation.origin : '');
 }
 function alertEndpoint(serverAddress) {
   const url = new URL(serverAddress);
   if (!url.pathname.endsWith('/api/alert')) url.pathname = `${url.pathname.replace(/\/$/, '')}/api/alert`;
   return url.toString();
 }
-async function sendAlert() {
-  const server = $('alert-server').value.trim(), token = $('alert-token').value.trim(), eligible = eligibleAlerts();
-  if (!server || !token || !eligible.length || state.alertSending) { renderEmergency(); return; }
-  browserStorage.setItem('co-vision-alert-server', server); browserSession.setItem('co-vision-alert-token', token);
+// Contract (docs/CONTRACT.md › Alert API): one district per call; force:true is the manual dispatcher override.
+function alertPayload(districtId) { return { district: districtId, force: true }; }
+function alertResultStatus(httpStatus, report = {}) {
+  if (httpStatus === 401) return { key: 'alertBadToken', cls: 'error' };
+  if (httpStatus === 503) return { key: 'alertNotConfigured', cls: 'error' };
+  const sent = (report.telegram_sent || 0) + (report.push_sent || 0);
+  return { key: 'alertSentCounts', cls: sent && !report.errors ? 'success' : 'error', vars: { telegram: report.telegram_sent || 0, push: report.push_sent || 0, errors: report.errors || 0 } };
+}
+async function sendAlert(districtId) {
+  if (state.alertSending) return;
+  const server = alertServer();
+  let token = $('alert-token').value.trim();
+  if (server && !token) { token = (window.prompt(tr('alertTokenPrompt')) || '').trim(); $('alert-token').value = token; }
+  if (!server || !token) { state.alertStatusKey = 'alertMissingConfig'; state.alertStatusVars = {}; state.alertStatusClass = 'error'; renderEmergency(); return; }
+  if (!sameOriginServer) browserStorage.setItem('co-vision-alert-server', server);
+  browserSession.setItem('co-vision-alert-token', token);
+  const result = state.forecasts.get(districtId), name = result ? districtName(result.district) : districtId;
   state.alertSending = true; state.alertStatusKey = 'alertSending'; state.alertStatusVars = {}; state.alertStatusClass = ''; renderEmergency();
-  const payload = {
-    source: 'CO-Vision', generated_at: new Date().toISOString(), night: almatyDateString(), device: state.device,
-    districts: eligible.map((result) => ({ district: result.district.id, name: districtName(result.district), score: result.nightPeak.score, level: 'red', confidence: result.ensemble.nightRedPercent / 100, peak_time: result.nightPeak.time })),
-  };
   try {
-    const response = await fetch(alertEndpoint(server), { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Alert-Token': token }, body: JSON.stringify(payload) });
-    if (!response.ok) throw new Error(`HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''}`);
-    state.alertStatusKey = 'alertSent'; state.alertStatusClass = 'success';
+    const response = await fetch(alertEndpoint(server), { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Alert-Token': token }, body: JSON.stringify(alertPayload(districtId)) });
+    if (!response.ok && ![401, 503].includes(response.status)) throw new Error(`HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''}`);
+    const outcome = alertResultStatus(response.status, response.ok ? await response.json() : {});
+    if (response.status === 401) { $('alert-token').value = ''; browserSession.setItem('co-vision-alert-token', ''); }
+    state.alertStatusKey = outcome.key; state.alertStatusVars = { district: name, ...outcome.vars }; state.alertStatusClass = outcome.cls;
   } catch (error) {
     state.alertStatusKey = 'alertFailed'; state.alertStatusVars = { message: error.message }; state.alertStatusClass = 'error';
   } finally { state.alertSending = false; renderEmergency(); }
@@ -499,7 +514,8 @@ function init() {
   document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
   $('district-select').addEventListener('change', (event) => selectDistrict(event.target.value)); $('refresh-btn').addEventListener('click', () => loadForecasts());
   $('alert-server').value = browserStorage.getItem('co-vision-alert-server') || ''; $('alert-token').value = browserSession.getItem('co-vision-alert-token') || '';
-  $('alert-server').addEventListener('input', () => { state.alertStatusKey = null; renderEmergency(); }); $('alert-token').addEventListener('input', () => { state.alertStatusKey = null; renderEmergency(); }); $('send-alert-btn').addEventListener('click', sendAlert);
+  $('alert-server').addEventListener('input', () => { state.alertStatusKey = null; renderEmergency(); }); $('alert-token').addEventListener('input', () => { state.alertStatusKey = null; renderEmergency(); }); $('emergency-list').addEventListener('click', (event) => { const button = event.target.closest('[data-alert-district]'); if (button) sendAlert(button.dataset.alertDistrict); });
+  if (sameOriginServer) $('alert-server-row').style.display = 'none';
   applyTranslations(); initMap();
   state.countdownTimer = setInterval(updateCountdown, 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && state.nextRefreshAt && Date.now() >= state.nextRefreshAt.getTime()) loadForecasts({ silent: true }); });
@@ -507,4 +523,4 @@ function init() {
 }
 
 if (typeof document !== 'undefined') init();
-if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, DEVICES, draftPressure, scoreHour, frostRunForDate, alertEndpoint };
+if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, DEVICES, draftPressure, scoreHour, frostRunForDate, alertEndpoint, alertPayload, alertResultStatus };

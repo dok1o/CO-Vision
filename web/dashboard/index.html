@@ -144,21 +144,20 @@
 
     <section id="emergency-view" class="dashboard-view emergency-view" role="tabpanel" hidden>
       <div class="emergency-head">
-        <div><p class="section-label" data-i18n="emergencyLabel">Clinical operations</p><h2 data-i18n="emergencyTitle">Tonight risk queue</h2><p data-i18n="emergencySubtitle">Districts ranked by the highest weather-risk score from 20:00 to 08:00.</p></div>
+        <div><p class="section-label" data-i18n="emergencyLabel">Emergency operations</p><h2 data-i18n="emergencyTitle">Tonight risk queue</h2><p data-i18n="emergencySubtitle">Districts ranked by the highest weather-risk score from 20:00 to 08:00.</p></div>
         <span class="device-context" id="emergency-device">—</span>
       </div>
       <div class="emergency-layout">
         <article class="emergency-table-card">
-          <div class="emergency-table-head"><span data-i18n="districtColumn">District</span><span data-i18n="scoreColumn">Score</span><span data-i18n="levelColumn">Level</span><span data-i18n="confidenceColumn">Reliability</span><span data-i18n="ruleColumn">Alert rule</span></div>
+          <div class="emergency-table-head"><span data-i18n="districtColumn">District</span><span data-i18n="scoreColumn">Score</span><span data-i18n="levelColumn">Level</span><span data-i18n="redHoursColumn">Red hours</span><span data-i18n="confidenceColumn">Reliability</span><span data-i18n="ruleColumn">Alert rule</span><span></span></div>
           <div id="emergency-list" class="emergency-list"></div>
         </article>
         <aside class="alert-card">
           <p class="section-label" data-i18n="notificationServer">Notification server</p>
           <h2 data-i18n="sendAlertTitle">Send verified alert</h2>
-          <p class="alert-rule-copy" data-i18n="alertRuleHelp">An alert is allowed only for a red night with at least 60% red ensemble scenarios.</p>
-          <label><span data-i18n="serverAddress">Server address</span><input id="alert-server" type="url" autocomplete="url" placeholder="https://alerts.example.kz"></label>
+          <p class="alert-rule-copy" data-i18n="alertRuleHelp">Alert: YES means a red night with at least 60% red ensemble scenarios. Send alert on a row is a manual dispatcher override and always sends.</p>
+          <label id="alert-server-row"><span data-i18n="serverAddress">Server address</span><input id="alert-server" type="url" autocomplete="url" placeholder="https://alerts.example.kz"></label>
           <label><span data-i18n="alertToken">Alert token</span><input id="alert-token" type="password" autocomplete="off" placeholder="X-Alert-Token"></label>
-          <button id="send-alert-btn" class="send-alert-button" type="button"><span data-i18n="sendAlert">Send alert</span></button>
           <p id="alert-send-status" class="alert-send-status" role="status"></p>
           <p class="secret-note" data-i18n="secretNote">The token stays in this browser session and is never committed to Git.</p>
         </aside>
