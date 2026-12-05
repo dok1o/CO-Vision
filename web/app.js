@@ -226,7 +226,7 @@ function updateMap() {
   state.geoLayer.eachLayer((layer) => {
     const id = layer.feature.properties.id, result = state.forecasts.get(id), district = DISTRICTS.find((item) => item.id === id);
     layer.setStyle(mapStyle(layer.feature));
-    const tooltip = result ? `<strong>${districtName(district)}</strong><span>${result.peak.score}/100 · ${levelLabel(result.peak.score)}</span>` : `<strong>${districtName(district)}</strong>`;
+    const tooltip = result ? `<strong>${districtName(district)}</strong><span>${Math.round(result.peak.score)}/100 · ${levelLabel(result.peak.score)}</span>` : `<strong>${districtName(district)}</strong>`;
     layer.setTooltipContent(tooltip);
     if (id === state.selected) layer.bringToFront();
   });
@@ -303,7 +303,7 @@ function renderCitySummary() {
   const all = [...state.forecasts.values()]; if (!all.length) return;
   const top = all.reduce((best, item) => item.peak.score > best.peak.score ? item : best, all[0]);
   const topLevel = level(top.peak.score), elevated = all.filter((item) => item.peak.score >= 35).length;
-  $('city-risk-number').textContent = top.peak.score; $('city-risk-label').textContent = levelLabel(top.peak.score); $('city-status-dot').style.background = COLORS[topLevel];
+  $('city-risk-number').textContent = Math.round(top.peak.score); $('city-risk-label').textContent = levelLabel(top.peak.score); $('city-status-dot').style.background = COLORS[topLevel];
   $('city-risk-window').textContent = tr('peakAt', { district: districtName(top.district), time: formatHour(top.peak.time) }); $('peak-district').textContent = districtName(top.district); $('elevated-count').textContent = elevated;
 }
 function renderChart(result) {
