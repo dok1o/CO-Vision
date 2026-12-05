@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CO-Vision · CO alerts for Almaty</title>
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>CO-Vision</h1>
+    <p class="sub">Carbon monoxide early warning for Almaty. We alert you the evening before a night when the weather can push CO back into the house.</p>
+  </header>
+
+  <section class="card">
+    <h2>1. Whose home?</h2>
+    <label class="check"><input type="checkbox" id="relative"> A relative's home (for example, your parents')</label>
+    <input type="text" id="label" maxlength="20" placeholder="Who lives there? e.g. Mom" hidden>
+    <div class="row">
+      <button type="button" id="locate" class="secondary">📍 Use my location</button>
+      <select id="district" aria-label="District"></select>
+    </div>
+    <p id="locate-status" class="muted" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>2. What heats the home?</h2>
+    <div class="segmented" id="device" role="radiogroup" aria-label="Appliance">
+      <button type="button" data-device="stove" role="radio">Stove</button>
+      <button type="button" data-device="open_chamber" role="radio">Gas heater, open chamber</button>
+      <button type="button" data-device="closed_chamber" role="radio">Gas boiler, closed chamber</button>
+    </div>
+  </section>
+
+  <section class="card risk" id="risk" aria-live="polite">
+    <div class="risk-head">
+      <h2>Tonight</h2>
+      <span class="badge" id="risk-level">…</span>
+    </div>
+    <dl>
+      <dt>What is happening</dt><dd id="risk-what">…</dd>
+      <dt>When it turns dangerous</dt><dd id="risk-when">…</dd>
+      <dt>How reliable</dt><dd id="risk-conf">…</dd>
+      <dt>What to do</dt><dd id="risk-action">…</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>3. Alerts on this device</h2>
+    <div class="row">
+      <label for="lang">Alert language</label>
+      <select id="lang">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="kk">Қазақша</option>
+      </select>
+    </div>
+    <p id="ios-hint" class="hint" hidden>On iPhone: tap Share → <b>Add to Home Screen</b>, then open CO-Vision from the Home Screen to allow alerts.</p>
+    <div class="row">
+      <button type="button" id="subscribe">🔔 Enable alerts</button>
+      <button type="button" id="test" class="secondary" hidden>Send a test alert</button>
+      <button type="button" id="unsubscribe" class="link" hidden>Turn off</button>
+    </div>
+    <p id="push-status" class="muted" role="status"></p>
+  </section>
+
+  <footer class="muted">We alert only on red nights that most forecast scenarios agree on (≥ 60%). Keep a CO alarm at home: it is the last line of defence.</footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

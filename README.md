@@ -80,8 +80,14 @@ The source-linked registry contains 21 unique incident location-dates. Six have 
 | `data/` | Weather client (`weather.py`), district points (`districts.csv`), incident database (`incidents.csv`, `case_control.csv`), API cache |
 | `model/` | Risk index (`index.py`), backtest (`backtest.py`), results |
 | `app/` | Streamlit dashboard (`app.py`): district map, risk card, "why" chart, Emergency Dept view, replay, backtest |
-| `bot/` | Telegram bot: subscription by district, appliance and language (EN / RU / KZ) |
+| `bot/` | Telegram bot: subscription by district, appliance and language (EN / RU / KZ) — [README](bot/README.md) |
+| `web/` | Alert server (push PWA, `POST /api/alert`, 18:00 alerts) — [README](web/README.md); dashboard in `web/dashboard/`: district map, risk card, Emergency Dept view — [README](web/dashboard/README.md) |
+| `notify/` | Shared alert core: risk source, alert rule, message templates, subscriptions, dispatch |
+| `scripts/` | Reproducible boundary-data fetcher for the eight Almaty districts using OpenStreetMap/Nominatim |
 | `hardware/` | CO sensor prototype *(optional)* |
+| `docs/` | [Data contract](docs/CONTRACT.md), [alerts architecture](docs/notifications/ARCHITECTURE.md) |
+
+All components share one JSON contract per district and night ([full spec](docs/CONTRACT.md)):
 
 The complete [forecast snapshot](model/forecast.json) contains real cards for eight districts and two nights. Selected fields from the Nauryzbay card for the evening of 5 December 2026 are shown below.
 
@@ -111,13 +117,14 @@ python -m model.backtest
 
 The first command tests the model offline. The second refreshes two nights of forecast cards. The third reproduces the published pilot offline from the packaged ERA5 responses.
 
-## Run the dashboard and bot *(planned)*
+## Run the dashboard and alerts
 
 ```bash
 pip install -r requirements.txt
-streamlit run app/app.py      # dashboard
-python bot/bot.py             # Telegram bot (needs TELEGRAM_BOT_TOKEN in the environment)
+uvicorn web.server:app --port 8000
 ```
+
+Open http://localhost:8000 for the dashboard and http://localhost:8000/alerts for the push subscription page. The language can be switched in the header or with `?lang=en`, `?lang=ru` or `?lang=kk`. District polygons are stored in `web/dashboard/data/`; refresh them with `powershell -File scripts/fetch_districts.ps1`. `web/dashboard/preview.html` is a generated standalone build; rebuild it with `powershell -File scripts/build_preview.ps1`.
 
 The weather data comes from Open-Meteo, which is free and needs no API key. Every API response is cached, so the dashboard also works offline from the last forecast.
 

@@ -1,0 +1,70 @@
+{
+  "_comment": "MOCK DATA for development. Follows docs/CONTRACT.md. Coordinates are approximate. Bostandyk is red but below 60% confidence, so the alert rule skips it.",
+  "generated_at": "2026-12-05T17:00",
+  "districts": [
+    {
+      "district": "Nauryzbay", "lat": 43.19, "lon": 76.80, "device": "open_chamber",
+      "night_index": 72, "level": "red",
+      "window": ["2026-12-06T22:00", "2026-12-07T05:00"], "confidence": 0.76,
+      "factors": {"draft": 0.6, "thaw": 0.9, "inv": 0.8, "fog": 0, "gust": 0, "frost": 0},
+      "what": "Inversion + thaw of +9 °C in 24 h",
+      "action": "Don't close the stove damper, ventilate before sleep, test your CO alarm"
+    },
+    {
+      "district": "Bostandyk", "lat": 43.18, "lon": 76.90, "device": "open_chamber",
+      "night_index": 64, "level": "red",
+      "window": ["2026-12-06T23:00", "2026-12-07T04:00"], "confidence": 0.52,
+      "factors": {"draft": 0.5, "thaw": 0.7, "inv": 0.6, "fog": 1, "gust": 0, "frost": 0},
+      "what": "Fog and calm air + thaw of +6 °C in 24 h",
+      "action": "Don't close the stove damper, ventilate before sleep, test your CO alarm"
+    },
+    {
+      "district": "Medeu", "lat": 43.20, "lon": 76.98, "device": "open_chamber",
+      "night_index": 48, "level": "yellow",
+      "window": null, "confidence": 0.41,
+      "factors": {"draft": 0.4, "thaw": 0.5, "inv": 0.5, "fog": 0, "gust": 0.2, "frost": 0},
+      "what": "Weak inversion + mild thaw",
+      "action": "Ventilate before sleep, test your CO alarm"
+    },
+    {
+      "district": "Alatau", "lat": 43.28, "lon": 76.82, "device": "open_chamber",
+      "night_index": 41, "level": "yellow",
+      "window": null, "confidence": 0.33,
+      "factors": {"draft": 0.4, "thaw": 0.4, "inv": 0.4, "fog": 0, "gust": 0, "frost": 0},
+      "what": "Weak inversion",
+      "action": "Ventilate before sleep, test your CO alarm"
+    },
+    {
+      "district": "Turksib", "lat": 43.34, "lon": 76.95, "device": "open_chamber",
+      "night_index": 38, "level": "yellow",
+      "window": null, "confidence": 0.28,
+      "factors": {"draft": 0.3, "thaw": 0.3, "inv": 0.4, "fog": 0, "gust": 0.3, "frost": 0},
+      "what": "Gusty wind at night",
+      "action": "Ventilate before sleep, test your CO alarm"
+    },
+    {
+      "district": "Auezov", "lat": 43.22, "lon": 76.85, "device": "open_chamber",
+      "night_index": 30, "level": "green",
+      "window": null, "confidence": 0.12,
+      "factors": {"draft": 0.3, "thaw": 0.2, "inv": 0.3, "fog": 0, "gust": 0, "frost": 0},
+      "what": "Stable cold weather, good draft",
+      "action": "Keep your CO alarm on"
+    },
+    {
+      "district": "Zhetysu", "lat": 43.29, "lon": 76.94, "device": "open_chamber",
+      "night_index": 25, "level": "green",
+      "window": null, "confidence": 0.08,
+      "factors": {"draft": 0.2, "thaw": 0.2, "inv": 0.2, "fog": 0, "gust": 0, "frost": 0},
+      "what": "Stable cold weather, good draft",
+      "action": "Keep your CO alarm on"
+    },
+    {
+      "district": "Almaly", "lat": 43.25, "lon": 76.92, "device": "open_chamber",
+      "night_index": 22, "level": "green",
+      "window": null, "confidence": 0.05,
+      "factors": {"draft": 0.2, "thaw": 0.1, "inv": 0.2, "fog": 0, "gust": 0, "frost": 0},
+      "what": "Stable cold weather, good draft",
+      "action": "Keep your CO alarm on"
+    }
+  ]
+}
