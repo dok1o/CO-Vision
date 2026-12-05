@@ -63,7 +63,7 @@ Stack-effect draft (Pa), where `h` is the chimney height (default 5 m), `P` is t
 
 The weights and appliance coefficients are expert priors. They were fixed in a commit before the backtest was run, so they are not fitted to the answer. The next step is calibration on Emergency Department incident data.
 
-## Validation (backtest) *(planned)*
+## Validation (backtest)
 
 We use a case-crossover design on CO poisoning cases in Kazakhstan from 2021–2026, collected from public sources: Emergency Ministry press releases and news sites.
 
@@ -71,13 +71,53 @@ We use a case-crossover design on CO poisoning cases in Kazakhstan from 2021–2
 2. We compute the same night index from the ERA5 archive for case nights and control nights.
 3. We compare the mean index and the share of red nights. If the data allow, we add conditional logistic regression for the effect of each factor.
 
-Results will be saved to `model/backtest_results.json` and shown on the dashboard.
+Results are saved to `model/backtest_results.json` and shown on the dashboard. The five-case pilot in that file is a descriptive check, not a calibrated result; the 35-case table is the input for the next run, which should report the case–control difference with a confidence interval.
+
+### Incident dataset
+
+The curated table is [`data/incidents.csv`](data/incidents.csv). It follows the model contract used by `model/backtest.py`:
+
+`id, night_start, place, lat, lon, timezone, device, report_time_local, injured, deaths, reported_equipment_issue, source`
+
+The table passes the same checks that `model/backtest.py` applies before scoring: required columns are present, every source is an http(s) URL, coordinates are in range, `device` is a known category, `report_time_local` lies inside its assigned night, and there is no duplicate `(lat, lon, night_start)`. A line-by-line port of `read_cases` returns zero excluded rows, and the 116 control nights reproduce the `control_nights` rule (same settlement, month, year and weekday, excluding other known incident nights at that point) exactly.
+
+- **35 cases** from 2021 to 2026, across 14 regions and cities and four IANA time zones (`Asia/Almaty`, `Asia/Qostanay`, `Asia/Atyrau`, `Asia/Aqtau`), with **46 deaths** and **107 people injured**. Kazakhstan moved to UTC+5 nationwide in March 2024; storing the IANA zone lets the model apply the offset that was valid on each night.
+- Two extra columns, `region` and `notes`, support human review. The model ignores them.
+- `night_start` is the local evening on which the exposure night began. Reports between 00:00 and 08:59 belong to the previous calendar day; daytime discoveries belong to the previous evening; reports from 20:00 belong to the same day.
+- `report_time_local` is filled only when the source states the exact time and it falls between 20:00 and 08:59.
+- `device` is one of `stove`, `open_chamber`, `closed_chamber`. Most cases are solid-fuel stoves; seven are open-chamber gas appliances (gas-fired stoves and boilers). Where a report says only "gas equipment" without the chamber type, the case is recorded as `open_chamber`; there are no confirmed closed-chamber (turbo) cases.
+- Every row has a public `source` URL. No case is invented, and no row is a duplicate.
+
+The case-crossover controls are in [`data/case_control.csv`](data/case_control.csv): 116 control nights, 3–4 per case, matched on settlement, calendar month, year and weekday, excluding other known incident nights at the same point. [`data/make_case_control.py`](data/make_case_control.py) validates the incident table against the contract and regenerates the controls:
+
+```bash
+python data/make_case_control.py           # validate and rewrite controls
+python data/make_case_control.py --check   # validate only
+```
+
+**Inclusion rules.** A case is included only if a public report confirms carbon monoxide poisoning, the event falls in 2021–2026, and the settlement can be located. We exclude fires, transport incidents, intentional poisoning, natural-gas-only leaks, and cases with no CO confirmation. When a report names an equipment fault (blocked chimney, cracked stove, closed damper, missing draft), the case is kept and the fault is recorded in `reported_equipment_issue`; the backtest does not use this field.
+
+**Exclusions.** Examples of cases checked and rejected: a 2026 Shymkent death where the emergency service found no CO; a 2026 Aktobe case that remained an unconfirmed gas incident; a 2023 Ayagoz and a 2026 Karaganda fire; a 2025 train incident in Almaty; and cases before 2021.
+
+**Approximations.** Settlement coordinates come from OpenStreetMap Nominatim and are the settlement centre, not the exact house. A few nights are inferred when the report gives only a discovery date, a daytime discovery or says "the previous day"; these rows carry an explanatory note in the `notes` column (for example Turkestan 2021, Gorkoye 2021, Tomarly 2025 and Terenkol 2026). Where a report states an after-midnight discovery or admission time, the exposure night is placed on the preceding evening (Taraz 2023, Turkestan 2021); a report received the next morning is assigned to the previous night (Antonovka 2024). The Saryagash 2025 event is located in Akzhar village, Saryagash district, on the night of 24 November, following the Otyrar report of a morning incident. Two reports name only a district (Ulan 2024, Terenkol 2026); the district centre is used and the rows say so.
+
+### Replay cases
+
+The dashboard replay uses three illustrative nights with different regions, seasons and appliances:
+
+| Case | Night | Outcome | Why this case |
+|---|---|---|---|
+| Karaganda | 2021-02-28 → 2021-03-01 | 4 injured | Exact call time (01:45), solid-fuel stove, the pilot baseline case |
+| Shymkent, Yntymak-2 | 2023-10-26 → 2023-10-27 | 5 dead | Open-chamber gas boiler illegally reconnected, no chimney or ventilation |
+| Karynsaldy | 2024-11-16 → 2024-11-17 | 4 dead, 2 injured | Kostanay region, November, multi-person family event |
+
+Replay is descriptive: it shows the reconstructed night index and the factors behind it. It is not a forecast and does not claim that the model would have prevented the event.
 
 ## Project structure
 
 | Folder | Contents |
 |---|---|
-| `data/` | Weather client (`weather.py`), district points (`districts.csv`), incident database (`incidents.csv`, `case_control.csv`), API cache |
+| `data/` | Weather client (`weather.py`), district points (`districts.csv`), curated incident database (`incidents.csv`: 35 cases), case-crossover controls (`case_control.csv`: 116 nights), validator and control generator (`make_case_control.py`), API cache |
 | `model/` | Risk index (`index.py`), backtest (`backtest.py`), results |
 | `app/` | Streamlit dashboard (`app.py`): district map, risk card, "why" chart, Emergency Dept view, replay, backtest |
 | `bot/` | Telegram bot: subscription by district, appliance and language (EN / RU / KZ) |
@@ -112,7 +152,10 @@ The weather data comes from Open-Meteo, which is free and needs no API key. Ever
 
 ## Limitations
 
-- The incident sample is small and comes from the news, and the news does not report every case.
+- The incident sample has 35 cases from public reports, not a population-based registry. Mild cases and cases in remote settlements are under-reported, and fatal multi-person events are over-represented.
+- Reporting is uneven across regions and years, and several reports give only a discovery date. `night_start` is therefore approximate for some rows, as noted in the `notes` column.
+- Coordinates are settlement centres, so the weather grid point may be several kilometres from the house. This adds exposure misclassification but is unlikely to bias case and control nights in opposite directions.
+- The news does not report every case, and some reports conflict on the date or the number of victims; the dataset chooses the most specific verified report.
 - Weather comes from a model grid, not from the individual house.
 - Weights and appliance coefficients are expert assumptions until we calibrate them on official data.
 - If the historical archive has no 850 hPa temperature, the backtest replaces inversion with a "calm + high humidity" proxy.
@@ -129,11 +172,14 @@ The weather data comes from Open-Meteo, which is free and needs no API key. Ever
 - [Open-Meteo Forecast API](https://open-meteo.com/en/docs): hourly forecast
 - [Open-Meteo Ensemble API](https://open-meteo.com/en/docs/ensemble-api): forecast scenarios for confidence
 - [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api): ERA5 archive for the backtest
-- Kazakhstan Emergency Ministry and regional Emergency Departments (gov.kz), Tengrinews, Zakon.kz, NUR.KZ, Kazinform: incident reports
+- Kazakhstan Emergency Ministry and regional Emergency Departments (gov.kz), Tengrinews, Zakon.kz, NUR.KZ, Kazinform, Sputnik Kazakhstan, Kazakhstan Today, Informburo, Astana TV, Lada.kz, Azh.kz, Total.kz, Baribar.kz, Egemen.kz: incident reports
+- OpenStreetMap Nominatim: settlement coordinates for each incident (settlement centre, not the exact house)
 
 ## References
 
-<!-- TODO: add a link for every figure used in the pitch (AIH rule 5.7) -->
-- QazaqGaz: gas appliance incident statistics, gasification of Almaty
-- Kazakhstan Emergency Ministry / East Kazakhstan Emergency Department: incident case reports
-- Medical literature on delayed neurological effects of CO poisoning (NEJM, CDC)
+- Dataset: [`data/incidents.csv`](data/incidents.csv) (35 cases) and [`data/case_control.csv`](data/case_control.csv) (116 matched control nights). Every incident row links to its public source in the `source` column.
+- Kazakhstan Emergency Ministry and regional Emergency Departments: [gov.kz](https://www.gov.kz/memleket/entities/emer?lang=en) press releases. The 2023 incidents in Mankent, Zhylandy, Ust-Kamenogorsk, Petropavl, Astana, Novoishimskoye and Semey come from these releases.
+- News sources used for specific cases: [Tengrinews](https://tengrinews.kz), [Zakon.kz](https://www.zakon.kz), [NUR.KZ](https://www.nur.kz), [Kazinform](https://qazinform.com), [Sputnik Kazakhstan](https://ru.sputnik.kz), [Kazakhstan Today](https://www.kt.kz), [Informburo](https://informburo.kz), [Astana TV](https://astanatv.kz), [Lada.kz](https://www.lada.kz), [Azh.kz](https://azh.kz), [Total.kz](https://total.kz), [Baribar.kz](https://baribar.kz), [Egemen.kz](https://egemen.kz). The exact URL for each case is in `data/incidents.csv`.
+- Case-crossover method: Maclure M. *The case-crossover design: a method for studying transient effects on the risk of acute events.* American Journal of Epidemiology, 1991. [doi:10.1093/oxfordjournals.aje.a115853](https://doi.org/10.1093/oxfordjournals.aje.a115853)
+- Carbon monoxide health effects and prevention: [CDC CO poisoning](https://www.cdc.gov/co/), World Health Organization air-quality guidelines.
+- QazaqGaz: gas appliance incident statistics and gasification of Almaty.
