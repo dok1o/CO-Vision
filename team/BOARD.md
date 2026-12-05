@@ -111,7 +111,7 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
 - Handoff: —
 
 ### T05 · Emergency Dept view + Send alert button · P0
-- Status: CHANGES
+- Status: REVIEW (R1 must-fix 1–4 done on demo by Architect session; phone delivery still pending T07)
 - Owner: Elmir (coder) · Branch: elmir → demo · Est: 75 · Rubric: D, A
 - Files: `web/dashboard/app.js` (new `renderEmergency`, `sendAlert`), `web/dashboard/index.html` (new tab or section "Emergency Dept view"), `web/dashboard/styles.css`
 - Context: API in `docs/CONTRACT.md` › Alert API: `POST /api/alert`, header `X-Alert-Token`, body `{"district": "...", "force": true}`.
@@ -125,7 +125,7 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
   - [ ] Errors are readable.
 - Verify: click Send alert while the server runs with `.env` set; `git grep -n ALERT_API_TOKEN` shows only server and config code.
 - Review: R1 CHANGES → team/reviews/T05.md
-- Handoff: —
+- Handoff: Per-row Send alert posts {district, force:true}; server = same origin (field hidden); token prompted once, kept in sessionStorage. 401/503 mapped to readable text; success shows "N Telegram, M push". Red hours column added; label "Emergency operations". Browser-checked: payload, 401 path, counts. Not checked: real phone delivery (T07).
 
 ### T06 · Offline: cache the last real forecast · P0
 - Status: DONE (49cc809, already on demo) · manual check before the stage: DevTools offline + reload
