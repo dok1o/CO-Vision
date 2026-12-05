@@ -1,39 +1,113 @@
 const DISTRICTS = [
-  { id: 'alatau', name: 'Alatau', lat: 43.296, lon: 76.797, x: 190, y: 190 },
-  { id: 'almaly', name: 'Almaly', lat: 43.253, lon: 76.928, x: 386, y: 238 },
-  { id: 'auezov', name: 'Auezov', lat: 43.238, lon: 76.833, x: 250, y: 278 },
-  { id: 'bostandyk', name: 'Bostandyk', lat: 43.191, lon: 76.895, x: 355, y: 356 },
-  { id: 'zhetysu', name: 'Zhetysu', lat: 43.301, lon: 76.934, x: 430, y: 158 },
-  { id: 'medeu', name: 'Medeu', lat: 43.219, lon: 76.995, x: 514, y: 298 },
-  { id: 'nauryzbay', name: 'Nauryzbay', lat: 43.204, lon: 76.774, x: 160, y: 346 },
-  { id: 'turksib', name: 'Turksib', lat: 43.319, lon: 77.009, x: 548, y: 118 },
+  { id: 'alatau', lat: 43.296, lon: 76.797, names: { en: 'Alatau', ru: 'Алатауский', kk: 'Алатау' } },
+  { id: 'almaly', lat: 43.253, lon: 76.928, names: { en: 'Almaly', ru: 'Алмалинский', kk: 'Алмалы' } },
+  { id: 'auezov', lat: 43.238, lon: 76.833, names: { en: 'Auezov', ru: 'Ауэзовский', kk: 'Әуезов' } },
+  { id: 'bostandyk', lat: 43.191, lon: 76.895, names: { en: 'Bostandyk', ru: 'Бостандыкский', kk: 'Бостандық' } },
+  { id: 'zhetysu', lat: 43.301, lon: 76.934, names: { en: 'Zhetysu', ru: 'Жетысуский', kk: 'Жетісу' } },
+  { id: 'medeu', lat: 43.219, lon: 76.995, names: { en: 'Medeu', ru: 'Медеуский', kk: 'Медеу' } },
+  { id: 'nauryzbay', lat: 43.204, lon: 76.774, names: { en: 'Nauryzbay', ru: 'Наурызбайский', kk: 'Наурызбай' } },
+  { id: 'turksib', lat: 43.319, lon: 77.009, names: { en: 'Turksib', ru: 'Турксибский', kk: 'Түрксіб' } },
 ];
 
-const COLORS = { low: '#78e0a0', medium: '#efc75e', high: '#ff7a61' };
-const FACTOR_LABELS = { draft: 'Weak draft', thaw: 'Rapid thaw', inversion: 'Inversion', fog: 'Fog / humidity', gust: 'Wind gusts' };
+const COPY = {
+  en: {
+    prototype: 'Prototype', navOverview: 'Overview', navMethod: 'How it works', navSources: 'Data sources', liveStatus: 'Live · 30 min',
+    location: 'Almaty · Early warning', pageTitle: 'Carbon monoxide weather risk', pageSubtitle: 'A 48-hour outlook for weather conditions that can weaken chimney draft in private homes.', refresh: 'Refresh data',
+    cityStatus: 'City status', peakRisk: 'Peak risk', elevatedDistricts: 'Elevated districts', nextUpdate: 'Next update', checkingDistricts: 'Checking all districts', watchOrHigh: 'Watch or high level',
+    mapLabel: 'District map', mapTitle: 'Risk across Almaty', low: 'Low', watch: 'Watch', high: 'High', mapLoading: 'Loading district boundaries…', mapHint: 'Select a district to view its forecast',
+    selectedDistrict: 'Selected district', forecastPeak: '48-hour peak', whatHeading: 'What is happening?', whenHeading: 'When could it be dangerous?', reliabilityHeading: 'How reliable?', actionHeading: 'What should I do?',
+    timelineLabel: '48-hour outlook', timelineTitle: 'Risk by hour', driversLabel: 'Transparent model', driversTitle: 'Why this score?',
+    methodNoteTitle: 'What this forecast means', methodNote: 'CO‑Vision estimates weather-related chimney-draft risk. It does not detect carbon monoxide and does not replace a certified CO alarm, appliance maintenance, or emergency guidance.', sources: 'Sources',
+    riskLow: 'Low risk', riskWatch: 'Watch', riskHigh: 'High risk', loading: 'Loading', districtSuffix: 'District',
+    updated: 'Updated {time}', peakAt: '{district} peaks {time}', noElevated: 'No elevated weather-risk window is expected in the next 48 hours.', dangerWindow: '{level} window: {start}–{end}. Peak at {peak}.',
+    noStrongDriver: 'No strong weather driver is present. Chimney draft should remain comparatively stable.',
+    confidence: '{count} ECMWF scenarios: {elevated}% reach watch or high risk; {high}% reach high risk.', confidenceUnavailable: 'The ensemble feed is unavailable. No confidence percentage is claimed.',
+    ensembleWarning: 'The live forecast loaded, but the 51-member ensemble feed is unavailable. Confidence percentages are hidden.', demoWarning: 'Live weather is unavailable. Demonstration data is shown and must not be treated as a live forecast.',
+    mapUnavailable: 'The interactive map could not load. Check the connection and refresh the page.',
+    actionLow: 'Keep your certified CO alarm active and maintain normal ventilation. Continue routine chimney and appliance checks.',
+    actionWatch: 'Check the chimney and CO alarm, ventilate the room, and never close the damper while fuel is still burning.',
+    actionHigh: 'Ventilate before sleep, keep the damper open while fuel is burning, and test your CO alarm. If an alarm sounds or anyone feels unwell, leave immediately and call 112.',
+    factors: { draft: 'Weak draft', thaw: 'Rapid thaw', inversion: 'Inversion', fog: 'Fog / humidity', gust: 'Wind gusts' },
+    factorPhrases: { draft: 'warmer outdoor air is weakening chimney draft', thaw: 'a rapid thaw is reducing the temperature difference', inversion: 'warmer air above the city may trap emissions', fog: 'calm, humid or foggy air is limiting dispersion', gust: 'wind gusts may disturb chimney flow' },
+    joiner: ' and ',
+  },
+  ru: {
+    prototype: 'Прототип', navOverview: 'Обзор', navMethod: 'Как это работает', navSources: 'Источники', liveStatus: 'Онлайн · 30 мин',
+    location: 'Алматы · Раннее предупреждение', pageTitle: 'Погодный риск угарного газа', pageSubtitle: 'Прогноз на 48 часов для погодных условий, которые могут ослабить тягу дымохода в частных домах.', refresh: 'Обновить данные',
+    cityStatus: 'Статус города', peakRisk: 'Пиковый риск', elevatedDistricts: 'Районы с риском', nextUpdate: 'Следующее обновление', checkingDistricts: 'Проверяем все районы', watchOrHigh: 'Жёлтый или красный уровень',
+    mapLabel: 'Карта районов', mapTitle: 'Риск по Алматы', low: 'Низкий', watch: 'Внимание', high: 'Высокий', mapLoading: 'Загружаем границы районов…', mapHint: 'Выберите район, чтобы посмотреть прогноз',
+    selectedDistrict: 'Выбранный район', forecastPeak: 'Пик за 48 часов', whatHeading: 'Что происходит?', whenHeading: 'Когда может быть опасно?', reliabilityHeading: 'Насколько надёжно?', actionHeading: 'Что делать?',
+    timelineLabel: 'Прогноз на 48 часов', timelineTitle: 'Риск по часам', driversLabel: 'Прозрачная модель', driversTitle: 'Из чего складывается оценка?',
+    methodNoteTitle: 'Что означает этот прогноз', methodNote: 'CO‑Vision оценивает погодный риск ослабления тяги. Система не измеряет угарный газ и не заменяет сертифицированный датчик CO, обслуживание оборудования и инструкции экстренных служб.', sources: 'Источники',
+    riskLow: 'Низкий риск', riskWatch: 'Внимание', riskHigh: 'Высокий риск', loading: 'Загрузка', districtSuffix: 'район',
+    updated: 'Обновлено в {time}', peakAt: 'Пик: {district}, {time}', noElevated: 'В ближайшие 48 часов повышенного погодного риска не ожидается.', dangerWindow: 'Период «{level}»: {start}–{end}. Пик в {peak}.',
+    noStrongDriver: 'Сильных погодных факторов нет. Тяга дымохода должна оставаться относительно стабильной.',
+    confidence: '51 сценарий ECMWF: {elevated}% достигают жёлтого или красного уровня; {high}% — красного.', confidenceUnavailable: 'Ансамблевый прогноз недоступен. Процент уверенности не рассчитывается.',
+    ensembleWarning: 'Основной прогноз загружен, но ансамбль из 51 сценария недоступен. Проценты уверенности скрыты.', demoWarning: 'Живые погодные данные недоступны. Показаны демонстрационные данные — их нельзя считать реальным прогнозом.',
+    mapUnavailable: 'Интерактивная карта не загрузилась. Проверьте подключение и обновите страницу.',
+    actionLow: 'Держите сертифицированный датчик CO включённым и поддерживайте обычную вентиляцию. Регулярно проверяйте дымоход и оборудование.',
+    actionWatch: 'Проверьте дымоход и датчик CO, проветрите помещение и не закрывайте заслонку, пока топливо продолжает гореть.',
+    actionHigh: 'Проветрите помещение перед сном, не закрывайте заслонку во время горения и проверьте датчик CO. При тревоге или плохом самочувствии немедленно выйдите и позвоните 112.',
+    factors: { draft: 'Ослабление тяги', thaw: 'Резкая оттепель', inversion: 'Инверсия', fog: 'Туман / влажность', gust: 'Порывы ветра' },
+    factorPhrases: { draft: 'потепление ослабляет тягу дымохода', thaw: 'резкая оттепель уменьшает разницу температур', inversion: 'тёплый слой над городом может удерживать выбросы', fog: 'штиль, высокая влажность или туман мешают рассеиванию', gust: 'порывы ветра могут нарушить тягу' },
+    joiner: ' и ',
+  },
+  kk: {
+    prototype: 'Прототип', navOverview: 'Шолу', navMethod: 'Қалай жұмыс істейді', navSources: 'Дереккөздер', liveStatus: 'Нақты уақыт · 30 мин',
+    location: 'Алматы · Ерте ескерту', pageTitle: 'Иіс газының ауа райына байланысты қаупі', pageSubtitle: 'Жеке үйлердегі мұржа тартуын әлсіретуі мүмкін ауа райының 48 сағаттық болжамы.', refresh: 'Деректерді жаңарту',
+    cityStatus: 'Қала жағдайы', peakRisk: 'Ең жоғары қауіп', elevatedDistricts: 'Қауіпті аудандар', nextUpdate: 'Келесі жаңарту', checkingDistricts: 'Барлық аудандар тексерілуде', watchOrHigh: 'Сары немесе қызыл деңгей',
+    mapLabel: 'Аудандар картасы', mapTitle: 'Алматыдағы қауіп', low: 'Төмен', watch: 'Назар аудару', high: 'Жоғары', mapLoading: 'Аудан шекаралары жүктелуде…', mapHint: 'Болжамды көру үшін ауданды таңдаңыз',
+    selectedDistrict: 'Таңдалған аудан', forecastPeak: '48 сағаттағы шың', whatHeading: 'Не болып жатыр?', whenHeading: 'Қай кезде қауіпті болуы мүмкін?', reliabilityHeading: 'Қаншалықты сенімді?', actionHeading: 'Не істеу керек?',
+    timelineLabel: '48 сағаттық болжам', timelineTitle: 'Сағаттық қауіп', driversLabel: 'Түсінікті модель', driversTitle: 'Баға неден құралады?',
+    methodNoteTitle: 'Бұл болжам нені білдіреді', methodNote: 'CO‑Vision мұржа тартуының ауа райына байланысты әлсіреу қаупін бағалайды. Жүйе иіс газын өлшемейді және сертификатталған CO датчигін, жабдықты тексеруді немесе төтенше қызмет нұсқаулығын алмастырмайды.', sources: 'Дереккөздер',
+    riskLow: 'Төмен қауіп', riskWatch: 'Назар аудару', riskHigh: 'Жоғары қауіп', loading: 'Жүктелуде', districtSuffix: 'ауданы',
+    updated: '{time} жаңартылды', peakAt: 'Шың: {district}, {time}', noElevated: 'Келесі 48 сағатта жоғары ауа райы қаупі күтілмейді.', dangerWindow: '«{level}» кезеңі: {start}–{end}. Шың уақыты: {peak}.',
+    noStrongDriver: 'Күшті ауа райы факторы жоқ. Мұржа тартуы салыстырмалы түрде тұрақты болуы тиіс.',
+    confidence: 'ECMWF-тің 51 сценарийі: {elevated}% сары немесе қызыл деңгейге, {high}% қызыл деңгейге жетеді.', confidenceUnavailable: 'Ансамбль болжамы қолжетімсіз. Сенімділік пайызы есептелмейді.',
+    ensembleWarning: 'Негізгі болжам жүктелді, бірақ 51 сценарийлік ансамбль қолжетімсіз. Сенімділік пайызы жасырылды.', demoWarning: 'Нақты ауа райы деректері қолжетімсіз. Демонстрациялық деректер көрсетілді — оларды нақты болжам деп қабылдамаңыз.',
+    mapUnavailable: 'Интерактивті карта жүктелмеді. Байланысты тексеріп, бетті жаңартыңыз.',
+    actionLow: 'Сертификатталған CO датчигін қосулы ұстаңыз және қалыпты желдетуді сақтаңыз. Мұржа мен жабдықты тұрақты тексеріңіз.',
+    actionWatch: 'Мұржа мен CO датчигін тексеріңіз, бөлмені желдетіңіз және отын жанып жатқанда жапқышты жаппаңыз.',
+    actionHigh: 'Ұйқы алдында бөлмені желдетіңіз, жану кезінде жапқышты жаппаңыз және CO датчигін тексеріңіз. Дабыл берілсе немесе біреу өзін жайсыз сезінсе, дереу шығып, 112-ге қоңырау шалыңыз.',
+    factors: { draft: 'Тартудың әлсіреуі', thaw: 'Күрт жылыну', inversion: 'Инверсия', fog: 'Тұман / ылғал', gust: 'Жел екпіні' },
+    factorPhrases: { draft: 'күннің жылынуы мұржа тартуын әлсіретеді', thaw: 'күрт жылыну температура айырмасын азайтады', inversion: 'қала үстіндегі жылы қабат шығарындыларды ұстап қалуы мүмкін', fog: 'тынық, ылғалды немесе тұманды ауа таралуды шектейді', gust: 'жел екпіні мұржа тартуын бұзуы мүмкін' },
+    joiner: ' және ',
+  },
+};
+
+const COLORS = { low: '#17824f', medium: '#d89b00', high: '#c9413a', empty: '#9aa49d' };
 const FORECAST_FIELDS = ['temperature_2m', 'temperature_850hPa', 'relative_humidity_2m', 'wind_speed_10m', 'wind_gusts_10m', 'weather_code'];
 const ENSEMBLE_MODEL = 'ecmwf_ifs025';
 const ENSEMBLE_MEMBER_SUFFIXES = ['', ...Array.from({ length: 50 }, (_, index) => `_member${String(index + 1).padStart(2, '0')}`)];
-const state = { forecasts: new Map(), selected: 'bostandyk', demo: false };
+const REFRESH_INTERVAL_MS = 30 * 60 * 1000;
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+const state = {
+  forecasts: new Map(), selected: 'bostandyk', language: COPY[requestedLanguage] ? requestedLanguage : (localStorage.getItem('co-vision-language') || 'en'), demo: false,
+  loading: false, lastUpdated: null, nextRefreshAt: null, refreshTimer: null, countdownTimer: null,
+  map: null, geoLayer: null, districtLayers: new Map(), bannerKey: null,
+};
 const $ = (id) => document.getElementById(id);
 
+function tr(key, vars = {}) {
+  const value = COPY[state.language][key] ?? COPY.en[key] ?? key;
+  if (typeof value !== 'string') return value;
+  return value.replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? `{${name}}`);
+}
+function districtName(district) { return district.names[state.language] || district.names.en; }
+function locale() { return state.language === 'ru' ? 'ru-RU' : state.language === 'kk' ? 'kk-KZ' : 'en-GB'; }
 function clamp(value, min = 0, max = 1) { return Math.max(min, Math.min(max, value)); }
 function level(score) { return score >= 60 ? 'high' : score >= 35 ? 'medium' : 'low'; }
-function levelLabel(score) { return score >= 60 ? 'HIGH RISK' : score >= 35 ? 'WATCH' : 'LOW RISK'; }
-function formatHour(iso) { return new Intl.DateTimeFormat('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso)); }
-function formatShortHour(iso) { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso)); }
+function levelLabel(score) { return tr(score >= 60 ? 'riskHigh' : score >= 35 ? 'riskWatch' : 'riskLow'); }
+function formatHour(iso) { return new Intl.DateTimeFormat(locale(), { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso)); }
+function formatShortHour(iso) { return new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso)); }
+function formatClock(date) { return new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit', hour12: false }).format(date); }
 
 function draftPressure(tempC, flueC = 120, height = 5, pressure = 92000) {
   return 0.0342 * pressure * height * (1 / (tempC + 273.15) - 1 / (flueC + 273.15));
 }
-
 function scoreHour(row, temp24hAgo) {
-  const temp = Number(row.temperature_2m);
-  const t850 = Number(row.temperature_850hPa);
-  const rh = Number(row.relative_humidity_2m);
-  const wind = Number(row.wind_speed_10m);
-  const gust = Number(row.wind_gusts_10m);
-  const code = Number(row.weather_code);
+  const temp = Number(row.temperature_2m), t850 = Number(row.temperature_850hPa), rh = Number(row.relative_humidity_2m);
+  const wind = Number(row.wind_speed_10m), gust = Number(row.wind_gusts_10m), code = Number(row.weather_code);
   const factors = {
     draft: clamp(1 - draftPressure(temp) / draftPressure(-10)),
     thaw: clamp((temp - temp24hAgo) / 8),
@@ -42,243 +116,213 @@ function scoreHour(row, temp24hAgo) {
     gust: clamp((gust - 10) / 10),
   };
   const weights = { draft: .32, thaw: .21, inversion: .22, fog: .13, gust: .12 };
-  const raw = Object.keys(weights).reduce((sum, key) => sum + weights[key] * factors[key], 0);
-  return { score: Math.round(100 * raw), factors };
+  return { score: Math.round(100 * Object.keys(weights).reduce((sum, key) => sum + weights[key] * factors[key], 0)), factors };
 }
-
 function rowsFromHourly(hourly, memberSuffix = '') {
-  return hourly.time.map((time, index) => Object.fromEntries([
-    ['time', time],
-    ...FORECAST_FIELDS.map((key) => [key, hourly[`${key}${memberSuffix}`]?.[index] ?? null]),
-  ]));
+  return hourly.time.map((time, index) => Object.fromEntries([['time', time], ...FORECAST_FIELDS.map((key) => [key, hourly[`${key}${memberSuffix}`]?.[index] ?? null])]));
 }
-
 function analyseForecast(district, rows) {
   const now = Date.now();
-  const futureStart = Math.max(0, rows.findIndex((row) => new Date(row.time).getTime() >= now - 60 * 60 * 1000));
+  const match = rows.findIndex((row) => new Date(row.time).getTime() >= now - 60 * 60 * 1000);
+  const futureStart = match < 0 ? Math.min(24, rows.length - 1) : match;
   const future = rows.slice(futureStart, futureStart + 48).map((row, idx) => {
-    const historyIndex = futureStart + idx - 24;
-    const ago = rows[Math.max(0, historyIndex)]?.temperature_2m ?? row.temperature_2m;
+    const ago = rows[Math.max(0, futureStart + idx - 24)]?.temperature_2m ?? row.temperature_2m;
     return { ...row, ...scoreHour(row, ago) };
   });
   if (!future.length) throw new Error('No future forecast hours returned');
   const peak = future.reduce((best, row) => row.score > best.score ? row : best, future[0]);
-  const highHours = future.filter((row) => row.score >= 60);
-  const watchHours = future.filter((row) => row.score >= 35);
-  return { district, hours: future, peak, highHours, watchHours };
+  return { district, hours: future, peak, highHours: future.filter((row) => row.score >= 60), watchHours: future.filter((row) => row.score >= 35) };
 }
-
 function summarizeEnsemble(memberResults, model = 'ECMWF IFS 0.25°') {
-  const counts = memberResults.reduce((total, result) => {
-    total[level(result.peak.score)] += 1;
-    return total;
-  }, { low: 0, medium: 0, high: 0 });
+  const counts = memberResults.reduce((total, result) => { total[level(result.peak.score)] += 1; return total; }, { low: 0, medium: 0, high: 0 });
   const memberCount = memberResults.length;
   const percentages = Object.fromEntries(Object.entries(counts).map(([key, count]) => [key, count / memberCount * 100]));
-  return {
-    model,
-    memberCount,
-    counts,
-    percentages,
-    elevatedPercent: percentages.medium + percentages.high,
-    highPercent: percentages.high,
-  };
+  return { model, memberCount, counts, percentages, elevatedPercent: percentages.medium + percentages.high, highPercent: percentages.high };
 }
-
 function analyseEnsemble(district, hourly) {
-  const members = ENSEMBLE_MEMBER_SUFFIXES
-    .map((suffix) => analyseForecast(district, rowsFromHourly(hourly, suffix)));
-  return summarizeEnsemble(members);
+  return summarizeEnsemble(ENSEMBLE_MEMBER_SUFFIXES.map((suffix) => analyseForecast(district, rowsFromHourly(hourly, suffix))));
 }
 
-function demoRows(district, districtIndex, memberIndex = 0) {
-  const rows = [];
-  const start = new Date(); start.setMinutes(0, 0, 0); start.setHours(start.getHours() - 24);
+function demoRows(districtIndex, memberIndex = 0) {
+  const rows = [], start = new Date(); start.setMinutes(0, 0, 0); start.setHours(start.getHours() - 24);
   for (let i = 0; i < 72; i++) {
-    const date = new Date(start.getTime() + i * 3600000);
-    const localHour = date.getHours();
-    const night = Math.cos((localHour - 4) / 24 * Math.PI * 2);
-    const wave = Math.sin((i + districtIndex * 2) / 8);
+    const date = new Date(start.getTime() + i * 3600000), localHour = date.getHours();
+    const night = Math.cos((localHour - 4) / 24 * Math.PI * 2), wave = Math.sin((i + districtIndex * 2) / 8);
     const perturbation = memberIndex ? Math.sin((i + memberIndex * 1.7) / 6) * 1.2 + (memberIndex - 25) * .035 : 0;
     const temp = -3 + 5 * night + i * .075 + districtIndex * .12 + perturbation;
-    rows.push({
-      time: date.toISOString(), temperature_2m: temp, temperature_850hPa: temp + 1.6 + Math.max(0, wave * 2.2),
-      relative_humidity_2m: clamp(76 + Math.max(0, night) * 19 + perturbation * 2, 35, 100),
-      wind_speed_10m: Math.max(.2, 1.2 + Math.abs(wave) * 3 + perturbation * .2),
-      wind_gusts_10m: Math.max(1, 7 + Math.abs(wave) * 9 + perturbation),
-      weather_code: localHour > 1 && localHour < 7 && (districtIndex + memberIndex) % 3 === 0 ? 45 : 3,
-    });
+    rows.push({ time: date.toISOString(), temperature_2m: temp, temperature_850hPa: temp + 1.6 + Math.max(0, wave * 2.2), relative_humidity_2m: clamp(76 + Math.max(0, night) * 19 + perturbation * 2, 35, 100), wind_speed_10m: Math.max(.2, 1.2 + Math.abs(wave) * 3 + perturbation * .2), wind_gusts_10m: Math.max(1, 7 + Math.abs(wave) * 9 + perturbation), weather_code: localHour > 1 && localHour < 7 && (districtIndex + memberIndex) % 3 === 0 ? 45 : 3 });
   }
   return rows;
 }
 
 function multiLocationParams(extra = {}) {
-  return new URLSearchParams({
-    latitude: DISTRICTS.map((district) => district.lat).join(','),
-    longitude: DISTRICTS.map((district) => district.lon).join(','),
-    hourly: FORECAST_FIELDS.join(','),
-    wind_speed_unit: 'ms',
-    timezone: 'Asia/Almaty',
-    past_hours: '24',
-    forecast_hours: '48',
-    ...extra,
-  });
+  return new URLSearchParams({ latitude: DISTRICTS.map((d) => d.lat).join(','), longitude: DISTRICTS.map((d) => d.lon).join(','), hourly: FORECAST_FIELDS.join(','), wind_speed_unit: 'ms', timezone: 'Asia/Almaty', past_hours: '24', forecast_hours: '48', ...extra });
 }
-
-async function fetchJson(url, label) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${label} returned ${response.status}`);
-  return response.json();
-}
-
+async function fetchJson(url, label) { const response = await fetch(url); if (!response.ok) throw new Error(`${label} returned ${response.status}`); return response.json(); }
 async function fetchDeterministicForecasts() {
-  const params = multiLocationParams();
-  const data = await fetchJson(`https://api.open-meteo.com/v1/forecast?${params}`, 'Weather API');
+  const data = await fetchJson(`https://api.open-meteo.com/v1/forecast?${multiLocationParams()}`, 'Weather API');
   const locations = Array.isArray(data) ? data : [data];
-  if (locations.length !== DISTRICTS.length) throw new Error('Weather API returned an unexpected location count');
+  if (locations.length !== DISTRICTS.length) throw new Error('Unexpected location count');
   return locations.map((location, index) => analyseForecast(DISTRICTS[index], rowsFromHourly(location.hourly)));
 }
-
 async function fetchEnsembleForecasts() {
-  const params = new URLSearchParams({
-    ...Object.fromEntries(multiLocationParams({ models: ENSEMBLE_MODEL })),
-  });
-  const data = await fetchJson(`https://ensemble-api.open-meteo.com/v1/ensemble?${params}`, 'Ensemble API');
+  const data = await fetchJson(`https://ensemble-api.open-meteo.com/v1/ensemble?${multiLocationParams({ models: ENSEMBLE_MODEL })}`, 'Ensemble API');
   const locations = Array.isArray(data) ? data : [data];
-  if (locations.length !== DISTRICTS.length) throw new Error('Ensemble API returned an unexpected location count');
+  if (locations.length !== DISTRICTS.length) throw new Error('Unexpected ensemble location count');
   return locations.map((location, index) => analyseEnsemble(DISTRICTS[index], location.hourly));
 }
 
-function strongestFactors(factors) {
-  return Object.entries(factors).sort((a, b) => b[1] - a[1]).filter(([, value]) => value > .18).slice(0, 2);
+function applyTranslations() {
+  document.documentElement.lang = state.language;
+  document.querySelectorAll('[data-i18n]').forEach((node) => { node.textContent = tr(node.dataset.i18n); });
+  document.querySelectorAll('[data-lang]').forEach((button) => button.classList.toggle('active', button.dataset.lang === state.language));
+  document.title = `CO‑Vision · ${tr('mapTitle')}`;
+  populateDistrictSelect();
+  renderAll();
+  renderBanner();
+}
+function setLanguage(language) {
+  if (!COPY[language]) return;
+  state.language = language; localStorage.setItem('co-vision-language', language); applyTranslations();
+}
+function populateDistrictSelect() {
+  const select = $('district-select');
+  select.innerHTML = DISTRICTS.map((district) => `<option value="${district.id}">${districtName(district)} ${tr('districtSuffix')}</option>`).join('');
+  select.value = state.selected;
 }
 
-function whatText(result) {
-  const names = {
-    draft: 'warmer outdoor air is weakening chimney draft', thaw: 'a rapid thaw is reducing the temperature difference',
-    inversion: 'warmer air above the city may trap emissions', fog: 'calm, humid or foggy air is limiting dispersion',
-    gust: 'wind gusts may disturb the chimney flow',
-  };
-  const strongest = strongestFactors(result.peak.factors);
-  if (!strongest.length) return 'No strong weather driver is present. Chimney draft should remain comparatively stable.';
-  return strongest.map(([key]) => names[key]).join(' and ').replace(/^./, (s) => s.toUpperCase()) + '.';
+function mapStyle(feature) {
+  const result = state.forecasts.get(feature.properties.id), risk = result ? level(result.peak.score) : 'empty';
+  const selected = feature.properties.id === state.selected;
+  return { color: selected ? '#17201b' : '#ffffff', weight: selected ? 3.5 : 2, opacity: 1, fillColor: COLORS[risk], fillOpacity: result ? .68 : .28 };
 }
-
-function whenText(result) {
-  const hours = result.highHours.length ? result.highHours : result.watchHours;
-  if (!hours.length) return 'No elevated weather-risk window is expected in the next 48 hours.';
-  const kind = result.highHours.length ? 'highest-risk' : 'watch';
-  return `The ${kind} window is ${formatHour(hours[0].time)}–${formatShortHour(hours[hours.length - 1].time)}; peak at ${formatHour(result.peak.time)}.`;
-}
-
-function actionText(score) {
-  if (score >= 60) return 'Ventilate before sleep, keep the damper open while fuel is burning, and test your CO alarm. If an alarm sounds or anyone feels unwell, leave immediately and call 112.';
-  if (score >= 35) return 'Check the chimney and CO alarm, ventilate the room, and never close the damper while fuel is still burning.';
-  return 'Keep your certified CO alarm active and maintain normal ventilation. Continue routine chimney and appliance checks.';
-}
-
-function renderMap() {
-  const group = $('map-markers'); group.textContent = '';
-  DISTRICTS.forEach((district) => {
-    const result = state.forecasts.get(district.id); if (!result) return;
-    const risk = level(result.peak.score); const color = COLORS[risk];
-    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.classList.add('district-marker'); if (district.id === state.selected) g.classList.add('selected');
-    g.setAttribute('transform', `translate(${district.x} ${district.y})`); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
-    g.setAttribute('aria-label', `${district.name}: risk ${result.peak.score} out of 100`);
-    g.innerHTML = `<circle class="marker-halo" r="27" fill="${color}" filter="url(#glow)"/><circle class="marker-core" r="17" fill="${color}"/><text class="marker-score" y="1">${result.peak.score}</text><text class="marker-label" x="25" y="5">${district.name}</text>`;
-    const select = () => { state.selected = district.id; $('district-select').value = district.id; renderAll(); };
-    g.addEventListener('click', select); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') select(); });
-    group.appendChild(g);
+function updateMap() {
+  if (!state.geoLayer) return;
+  state.geoLayer.eachLayer((layer) => {
+    const id = layer.feature.properties.id, result = state.forecasts.get(id), district = DISTRICTS.find((item) => item.id === id);
+    layer.setStyle(mapStyle(layer.feature));
+    const tooltip = result ? `<strong>${districtName(district)}</strong><span>${result.peak.score}/100 · ${levelLabel(result.peak.score)}</span>` : `<strong>${districtName(district)}</strong>`;
+    layer.setTooltipContent(tooltip);
+    if (id === state.selected) layer.bringToFront();
   });
 }
+function initMap() {
+  const container = $('district-map');
+  if (!window.L || !window.ALMATY_DISTRICTS) { container.innerHTML = `<div class="map-loading">${tr('mapUnavailable')}</div>`; return; }
+  container.innerHTML = '';
+  state.map = L.map(container, { zoomControl: false, attributionControl: false, minZoom: 9, maxZoom: 15 });
+  L.control.zoom({ position: 'topright' }).addTo(state.map);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(state.map);
+  state.geoLayer = L.geoJSON(window.ALMATY_DISTRICTS, {
+    style: mapStyle,
+    onEachFeature: (feature, layer) => {
+      state.districtLayers.set(feature.properties.id, layer);
+      layer.bindTooltip('', { permanent: true, className: 'district-map-label', direction: 'center' });
+      layer.on({
+        click: () => selectDistrict(feature.properties.id),
+        mouseover: () => layer.setStyle({ weight: 3.5, color: '#17201b', fillOpacity: .8 }),
+        mouseout: () => layer.setStyle(mapStyle(feature)),
+      });
+    },
+  }).addTo(state.map);
+  state.map.fitBounds(state.geoLayer.getBounds(), { padding: [20, 20] });
+  updateMap();
+}
+function selectDistrict(id) {
+  state.selected = id; $('district-select').value = id; renderAll();
+}
+
+function strongestFactors(factors) { return Object.entries(factors).sort((a, b) => b[1] - a[1]).filter(([, value]) => value > .18).slice(0, 2); }
+function whatText(result) {
+  const strongest = strongestFactors(result.peak.factors);
+  if (!strongest.length) return tr('noStrongDriver');
+  const text = strongest.map(([key]) => COPY[state.language].factorPhrases[key]).join(COPY[state.language].joiner);
+  return text.charAt(0).toUpperCase() + text.slice(1) + '.';
+}
+function whenText(result) {
+  const hours = result.highHours.length ? result.highHours : result.watchHours;
+  if (!hours.length) return tr('noElevated');
+  return tr('dangerWindow', { level: result.highHours.length ? tr('high') : tr('watch'), start: formatHour(hours[0].time), end: formatShortHour(hours[hours.length - 1].time), peak: formatHour(result.peak.time) });
+}
+function actionText(score) { return tr(score >= 60 ? 'actionHigh' : score >= 35 ? 'actionWatch' : 'actionLow'); }
 
 function renderDetails(result) {
-  const score = result.peak.score; const risk = level(score); const color = COLORS[risk];
+  const score = result.peak.score, risk = level(score);
   $('risk-score').textContent = score; $('risk-badge').textContent = levelLabel(score); $('risk-badge').className = `risk-badge ${risk}`;
-  $('risk-meter-fill').style.width = `${score}%`; $('risk-meter-fill').style.background = color;
-  $('what-text').textContent = whatText(result); $('when-text').textContent = whenText(result);
+  $('peak-time').textContent = formatHour(result.peak.time); $('what-text').textContent = whatText(result); $('when-text').textContent = whenText(result); $('action-text').textContent = actionText(score);
   if (result.ensemble) {
     const { memberCount, percentages, elevatedPercent, highPercent } = result.ensemble;
-    $('confidence-text').textContent = `${memberCount} ECMWF scenarios: ${Math.round(elevatedPercent)}% reach watch or high risk; ${Math.round(highPercent)}% reach high risk.`;
-    $('ensemble-low').style.width = `${percentages.low}%`;
-    $('ensemble-watch').style.width = `${percentages.medium}%`;
-    $('ensemble-high').style.width = `${percentages.high}%`;
-    $('ensemble-low-label').textContent = `${Math.round(percentages.low)}%`;
-    $('ensemble-watch-label').textContent = `${Math.round(percentages.medium)}%`;
-    $('ensemble-high-label').textContent = `${Math.round(percentages.high)}%`;
-    $('ensemble-bar').setAttribute('aria-label', `${Math.round(percentages.low)} percent low, ${Math.round(percentages.medium)} percent watch, ${Math.round(percentages.high)} percent high across ${memberCount} scenarios`);
+    $('confidence-text').textContent = tr('confidence', { count: memberCount, elevated: Math.round(elevatedPercent), high: Math.round(highPercent) });
+    $('ensemble-low').style.width = `${percentages.low}%`; $('ensemble-watch').style.width = `${percentages.medium}%`; $('ensemble-high').style.width = `${percentages.high}%`;
+    $('ensemble-low-label').textContent = `${Math.round(percentages.low)}%`; $('ensemble-watch-label').textContent = `${Math.round(percentages.medium)}%`; $('ensemble-high-label').textContent = `${Math.round(percentages.high)}%`;
   } else {
-    $('confidence-text').textContent = 'The ensemble feed is unavailable. No confidence percentage is claimed from the deterministic forecast alone.';
+    $('confidence-text').textContent = tr('confidenceUnavailable');
     ['ensemble-low', 'ensemble-watch', 'ensemble-high'].forEach((id) => { $(id).style.width = '0'; });
     ['ensemble-low-label', 'ensemble-watch-label', 'ensemble-high-label'].forEach((id) => { $(id).textContent = '--'; });
   }
-  $('action-text').textContent = actionText(score);
 }
-
-function renderChart(result) {
-  const width = 1000, height = 210, padX = 28, padY = 18;
-  const x = (i) => padX + i * (width - padX * 2) / (result.hours.length - 1);
-  const y = (score) => height - padY - score * (height - padY * 2) / 100;
-  const points = result.hours.map((h, i) => `${x(i)},${y(h.score)}`).join(' ');
-  const area = `${padX},${height - padY} ${points} ${x(result.hours.length - 1)},${height - padY}`;
-  const peakIndex = result.hours.indexOf(result.peak);
-  const labels = [0, 12, 24, 36, 47].map((i) => `<text class="chart-label" x="${x(i)}" y="205" text-anchor="middle">${formatHour(result.hours[i].time)}</text>`).join('');
-  $('timeline-chart').innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"><defs><linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7ff68" stop-opacity=".22"/><stop offset="1" stop-color="#c7ff68" stop-opacity="0"/></linearGradient></defs>${[25,50,75].map(v=>`<line class="chart-grid" x1="${padX}" x2="${width-padX}" y1="${y(v)}" y2="${y(v)}"/>`).join('')}<line class="chart-threshold" x1="${padX}" x2="${width-padX}" y1="${y(60)}" y2="${y(60)}"/><polygon class="chart-area" points="${area}"/><polyline class="chart-line" points="${points}"/><circle class="chart-dot" cx="${x(peakIndex)}" cy="${y(result.peak.score)}" r="6"/>${labels}</svg>`;
-  $('peak-time').textContent = `${result.peak.score}/100 · ${formatHour(result.peak.time)}`;
-}
-
-function renderFactors(result) {
-  const contributions = Object.entries(result.peak.factors).sort((a,b) => b[1]-a[1]);
-  $('factor-bars').innerHTML = contributions.map(([key, value]) => `<div class="factor"><div class="factor-top"><span>${FACTOR_LABELS[key]}</span><strong>${Math.round(value * 100)}%</strong></div><div class="factor-track"><i style="width:${Math.round(value * 100)}%"></i></div></div>`).join('');
-}
-
 function renderCitySummary() {
   const all = [...state.forecasts.values()]; if (!all.length) return;
   const top = all.reduce((best, item) => item.peak.score > best.peak.score ? item : best, all[0]);
-  $('city-risk-number').textContent = top.peak.score; $('city-risk-label').textContent = levelLabel(top.peak.score);
-  $('city-risk-window').textContent = `${top.district.name} peaks ${formatHour(top.peak.time)}`;
-  $('summary-ring').style.borderColor = `${COLORS[level(top.peak.score)]}70`;
+  const topLevel = level(top.peak.score), elevated = all.filter((item) => item.peak.score >= 35).length;
+  $('city-risk-number').textContent = top.peak.score; $('city-risk-label').textContent = levelLabel(top.peak.score); $('city-status-dot').style.background = COLORS[topLevel];
+  $('city-risk-window').textContent = tr('peakAt', { district: districtName(top.district), time: formatHour(top.peak.time) }); $('peak-district').textContent = districtName(top.district); $('elevated-count').textContent = elevated;
 }
-
+function renderChart(result) {
+  const width = 900, height = 210, padX = 34, padY = 18;
+  const x = (i) => padX + i * (width - padX * 2) / (result.hours.length - 1), y = (score) => height - padY - score * (height - padY * 2) / 100;
+  const points = result.hours.map((h, i) => `${x(i)},${y(h.score)}`).join(' '), area = `${padX},${height - padY} ${points} ${x(result.hours.length - 1)},${height - padY}`;
+  const peakIndex = result.hours.indexOf(result.peak), labels = [0, 12, 24, 36, 47].map((i) => `<text class="chart-label" x="${x(i)}" y="205" text-anchor="middle">${formatHour(result.hours[i].time)}</text>`).join('');
+  $('timeline-chart').innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"><defs><linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17824f" stop-opacity=".16"/><stop offset="1" stop-color="#17824f" stop-opacity="0"/></linearGradient></defs>${[25,50,75].map(v=>`<line class="chart-grid" x1="${padX}" x2="${width-padX}" y1="${y(v)}" y2="${y(v)}"/>`).join('')}<line class="chart-threshold" x1="${padX}" x2="${width-padX}" y1="${y(60)}" y2="${y(60)}"/><polygon class="chart-area" points="${area}"/><polyline class="chart-line" points="${points}"/><circle class="chart-dot" cx="${x(peakIndex)}" cy="${y(result.peak.score)}" r="5"/>${labels}</svg>`;
+}
+function renderFactors(result) {
+  const labels = COPY[state.language].factors;
+  $('factor-bars').innerHTML = Object.entries(result.peak.factors).sort((a,b) => b[1]-a[1]).map(([key, value]) => `<div class="factor"><div class="factor-top"><span>${labels[key]}</span><strong>${Math.round(value * 100)}%</strong></div><div class="factor-track"><i style="width:${Math.round(value * 100)}%"></i></div></div>`).join('');
+}
 function renderAll() {
-  renderMap(); renderCitySummary(); const result = state.forecasts.get(state.selected); if (!result) return;
+  updateMap(); renderCitySummary();
+  const result = state.forecasts.get(state.selected); if (!result) return;
   renderDetails(result); renderChart(result); renderFactors(result);
+  if (state.lastUpdated) $('updated-at').textContent = tr('updated', { time: formatClock(state.lastUpdated) });
+}
+function renderBanner() {
+  const banner = $('status-banner');
+  if (!state.bannerKey) { banner.hidden = true; return; }
+  banner.textContent = tr(state.bannerKey); banner.hidden = false;
+}
+function updateCountdown() {
+  if (!state.nextRefreshAt) { $('countdown').textContent = '30:00'; return; }
+  const remaining = Math.max(0, state.nextRefreshAt.getTime() - Date.now()), minutes = Math.floor(remaining / 60000), seconds = Math.floor((remaining % 60000) / 1000);
+  $('countdown').textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  if (remaining === 0 && !state.loading) loadForecasts({ silent: true });
+}
+function scheduleRefresh() {
+  clearTimeout(state.refreshTimer); state.nextRefreshAt = new Date(Date.now() + REFRESH_INTERVAL_MS);
+  state.refreshTimer = setTimeout(() => loadForecasts({ silent: true }), REFRESH_INTERVAL_MS); updateCountdown();
 }
 
-async function loadForecasts() {
-  $('refresh-btn').classList.add('spinning'); $('status-banner').hidden = true;
+async function loadForecasts({ silent = false } = {}) {
+  if (state.loading) return;
+  state.loading = true; $('refresh-btn').classList.add('loading'); if (!silent) { state.bannerKey = null; renderBanner(); }
   try {
-    const results = await fetchDeterministicForecasts();
-    let ensembleWarning = '';
-    try {
-      const ensembles = await fetchEnsembleForecasts();
-      results.forEach((result, index) => { result.ensemble = ensembles[index]; });
-    } catch (ensembleError) {
-      console.warn('Ensemble forecast unavailable.', ensembleError);
-      ensembleWarning = 'The live forecast loaded, but the 51-member ensemble feed is unavailable. Confidence percentages are hidden rather than replaced with a heuristic.';
-    }
-    results.forEach((result) => state.forecasts.set(result.district.id, result)); state.demo = false;
-    $('updated-at').textContent = `Updated ${new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(new Date())}`;
-    if (ensembleWarning) { $('status-banner').textContent = ensembleWarning; $('status-banner').hidden = false; }
+    const results = await fetchDeterministicForecasts(); state.bannerKey = null;
+    try { const ensembles = await fetchEnsembleForecasts(); results.forEach((result, index) => { result.ensemble = ensembles[index]; }); }
+    catch (error) { console.warn('Ensemble unavailable', error); state.bannerKey = 'ensembleWarning'; }
+    state.forecasts.clear(); results.forEach((result) => state.forecasts.set(result.district.id, result)); state.demo = false;
   } catch (error) {
-    console.warn('Live forecast unavailable; using demo data.', error); state.demo = true;
-    DISTRICTS.forEach((district, districtIndex) => {
-      const result = analyseForecast(district, demoRows(district, districtIndex));
-      const demoMembers = ENSEMBLE_MEMBER_SUFFIXES.map((_, memberIndex) => analyseForecast(district, demoRows(district, districtIndex, memberIndex)));
-      result.ensemble = summarizeEnsemble(demoMembers, 'Demonstration ensemble');
-      state.forecasts.set(district.id, result);
-    });
-    $('status-banner').textContent = 'Live weather is unavailable. Showing a clearly marked demonstration ensemble so the interface remains testable; these percentages are not a live forecast.';
-    $('status-banner').hidden = false; $('updated-at').textContent = 'Demo forecast';
-  } finally { $('refresh-btn').classList.remove('spinning'); renderAll(); }
+    console.warn('Live data unavailable', error); state.demo = true; state.bannerKey = 'demoWarning'; state.forecasts.clear();
+    DISTRICTS.forEach((district, districtIndex) => { const result = analyseForecast(district, demoRows(districtIndex)); result.ensemble = summarizeEnsemble(ENSEMBLE_MEMBER_SUFFIXES.map((_, memberIndex) => analyseForecast(district, demoRows(districtIndex, memberIndex))), 'Demonstration ensemble'); state.forecasts.set(district.id, result); });
+  } finally {
+    state.lastUpdated = new Date(); state.loading = false; $('refresh-btn').classList.remove('loading'); renderBanner(); renderAll(); scheduleRefresh();
+  }
 }
 
 function init() {
-  $('district-select').innerHTML = DISTRICTS.map((d) => `<option value="${d.id}">${d.name} District</option>`).join('');
-  $('district-select').value = state.selected;
-  $('district-select').addEventListener('change', (event) => { state.selected = event.target.value; renderAll(); });
-  $('refresh-btn').addEventListener('click', loadForecasts);
+  document.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+  $('district-select').addEventListener('change', (event) => selectDistrict(event.target.value)); $('refresh-btn').addEventListener('click', () => loadForecasts());
+  applyTranslations(); initMap();
+  state.countdownTimer = setInterval(updateCountdown, 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && state.nextRefreshAt && Date.now() >= state.nextRefreshAt.getTime()) loadForecasts({ silent: true }); });
   loadForecasts();
 }
 

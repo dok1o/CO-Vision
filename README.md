@@ -4,7 +4,7 @@
 
 Built for AIH 2026, "Carbon Monoxide" case.
 
-> Status: the web dashboard and 51-member ensemble confidence are implemented in `web/`. Sections marked *(planned)* describe work assigned to the remaining components.
+> Status: the map-first web dashboard, 51-member ensemble confidence, 30-minute live refresh and EN/RU/KZ interface are implemented in `web/`. Sections marked *(planned)* describe work assigned to the remaining components.
 
 ## The problem
 
@@ -80,7 +80,8 @@ Results will be saved to `model/backtest_results.json` and shown on the dashboar
 | `data/` | Weather client (`weather.py`), district points (`districts.csv`), incident database (`incidents.csv`, `case_control.csv`), API cache |
 | `model/` | Risk index (`index.py`), backtest (`backtest.py`), results |
 | `app/` | Streamlit dashboard (`app.py`): district map, risk card, "why" chart, Emergency Dept view, replay, backtest |
-| `web/` | **Implemented foundation:** responsive district dashboard, live 48-hour forecast, 51-member ECMWF ensemble distribution, transparent factors and safety actions |
+| `web/` | **Implemented foundation:** real Almaty district map, live 48-hour forecast with 30-minute refresh, 51-member ECMWF ensemble distribution, EN/RU/KZ interface, transparent factors and safety actions |
+| `scripts/` | Reproducible boundary-data fetcher for the eight Almaty districts using OpenStreetMap/Nominatim |
 | `bot/` | Telegram bot: subscription by district, appliance and language (EN / RU / KZ) |
 | `hardware/` | CO sensor prototype *(optional)* |
 
@@ -103,11 +104,13 @@ All components share one JSON contract per district and night:
 
 ## Getting started
 
-The implemented foundation is dependency-free. Open `web/index.html` directly or serve the repository locally:
+The implemented foundation needs no build step. Open `web/index.html` directly or serve the repository locally:
 
 ```bash
 npx --yes serve .
 ```
+
+The language can be switched in the header or selected directly with `?lang=en`, `?lang=ru`, or `?lang=kk`. District polygons are stored locally in `web/data/`; refresh them with `powershell -File scripts/fetch_districts.ps1` while respecting the OpenStreetMap/Nominatim usage policy.
 
 The remaining Python services are planned:
 

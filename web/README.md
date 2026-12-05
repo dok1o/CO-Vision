@@ -1,6 +1,6 @@
 # CO-Vision — Almaty CO risk dashboard
 
-A dependency-free prototype that turns a live 48-hour Open-Meteo forecast into an explainable weather-related chimney-draft risk outlook for eight Almaty districts.
+A no-build prototype that turns a live 48-hour Open-Meteo forecast into an explainable weather-related chimney-draft risk outlook for eight Almaty districts.
 
 ## Run
 
@@ -15,10 +15,13 @@ Then open the local URL printed in the terminal.
 ## What is included
 
 - Live forecast for eight Almaty district reference points.
-- Schematic district risk map with low/watch/high levels.
+- Interactive Leaflet/OpenStreetMap map with the real administrative polygons of all eight Almaty districts.
+- Green, yellow and red district fills driven by each district's 48-hour peak risk.
 - Four-part risk card: what, when, real ensemble probability, and recommended action.
 - Three-way distribution across 51 ECMWF IFS scenarios: low, watch, and high.
 - 48-hour risk timeline and transparent factor contributions.
+- Automatic live refresh every 30 minutes, plus a manual refresh control and countdown.
+- Complete English, Russian and Kazakh interface; the selected language is saved locally.
 - Automatic demonstration fallback if the weather API is unavailable.
 - Responsive layout for a laptop, tablet, or phone.
 
@@ -29,3 +32,9 @@ The prototype combines five transparent weather factors: weakened chimney draft,
 The ensemble probability measures weather-model uncertainty. It is not incident-forecast accuracy: the expert weights still need calibration and backtesting against real poisoning records. The dashboard does not measure carbon monoxide and does not replace a certified CO alarm.
 
 Forecast data is supplied by [Open-Meteo](https://open-meteo.com/).
+
+Map tiles and district boundary data are based on [OpenStreetMap](https://www.openstreetmap.org/copyright). The committed boundary files can be regenerated from the repository root with:
+
+```powershell
+powershell -File scripts/fetch_districts.ps1
+```
