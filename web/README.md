@@ -21,6 +21,7 @@ Then open the local URL printed in the terminal.
 - Emergency Dept view ranks all eight districts for the local 20:00–08:00 night and exposes the alert rule: deterministic red risk plus at least 60% red ensemble scenarios.
 - Configurable notification POST to `/api/alert` with `X-Alert-Token`; the server address is stored locally and the token only for the browser session, so credentials are never committed.
 - Replay mode reconstructs three documented Kazakhstan CO incidents from the Open-Meteo ERA5 archive and links to each public incident source. It uses the same frozen formula and the archive inversion proxy used by the Python backtest.
+- Backtest view reads the frozen Nura `model/backtest_results.json`, compares the five incident-night scores with 18 matched control nights, and shows every case with its controls and source.
 - Four-part risk card: what, when, real ensemble probability, and recommended action.
 - Three-way distribution across 51 ECMWF IFS scenarios: low, watch, and high.
 - 48-hour risk timeline and transparent factor contributions.

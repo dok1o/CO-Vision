@@ -75,6 +75,7 @@
       <button type="button" role="tab" data-view="overview" data-i18n="overviewTab">Public dashboard</button>
       <button type="button" role="tab" data-view="emergency" data-i18n="emergencyTab">Emergency Dept view</button>
       <button type="button" role="tab" data-view="replay" data-i18n="replayTab">Replay</button>
+      <button type="button" role="tab" data-view="backtest" data-i18n="backtestTab">Backtest</button>
     </div>
 
     <div id="overview-view" class="dashboard-view" role="tabpanel">
@@ -186,10 +187,26 @@
         </aside>
       </div>
     </section>
+
+    <section id="backtest-view" class="dashboard-view backtest-view" role="tabpanel" hidden>
+      <div class="backtest-head"><div><p class="section-label" data-i18n="backtestLabel">Retrospective validation</p><h2 data-i18n="backtestTitle">Incident nights vs matched controls</h2></div><span class="backtest-source" data-i18n="backtestSource">Frozen pilot · Nura model</span></div>
+      <div id="backtest-status" class="replay-status" role="status" data-i18n="backtestLoading">Loading backtest results…</div>
+      <div id="backtest-content" hidden>
+        <article class="backtest-hero">
+          <div><p data-i18n="poisoningNights">Poisoning nights</p><strong id="backtest-case-mean">—</strong><span data-i18n="meanIndex">mean index</span></div>
+          <div class="backtest-versus">vs</div>
+          <div><p data-i18n="controlNights">Control nights</p><strong id="backtest-control-mean">—</strong><span data-i18n="meanIndex">mean index</span></div>
+          <p id="backtest-summary" class="backtest-summary">—</p>
+        </article>
+        <div id="backtest-cases" class="backtest-cases"></div>
+        <div class="backtest-caveat"><strong data-i18n="importantContext">Important context</strong><p data-i18n="backtestCaveat">Small sample from news reports; next step — calibration on Emergency Dept data.</p></div>
+      </div>
+    </section>
   </main>
 
   <script src="vendor/leaflet.js"></script>
   <script src="data/almaty-districts.js"></script>
+  <script>window.BACKTEST_RESULTS = null;</script>
   <script src="app.js"></script>
 </body>
 </html>
