@@ -9,6 +9,12 @@ const DISTRICTS = [
   { id: 'turksib', lat: 43.319, lon: 77.009, names: { en: 'Turksib', ru: 'Турксибский', kk: 'Түрксіб' } },
 ];
 
+const REPLAY_CASES = [
+  { id: 'karaganda-2021', night: '2021-02-28', lat: 49.80, lon: 73.10, injured: 4, device: 'stove', names: { en: 'Karaganda', ru: 'Караганда', kk: 'Қарағанды' }, equipment: { en: 'Solid-fuel stove operation violation', ru: 'Нарушение эксплуатации твердотопливной печи', kk: 'Қатты отынды пешті пайдалану ережесінің бұзылуы' }, source: 'https://www.inform.kz/ru/chetyre-cheloveka-otravilis-ugarnym-gazom-v-karagande_a3760179' },
+  { id: 'petropavl-2023', night: '2023-01-23', lat: 54.87, lon: 69.15, injured: 2, device: 'stove', names: { en: 'Petropavl', ru: 'Петропавловск', kk: 'Петропавл' }, equipment: { en: 'Early damper closure and cracks', ru: 'Раннее закрытие заслонки и трещины', kk: 'Жапқышты ерте жабу және жарықтар' }, source: 'https://www.gov.kz/memleket/entities/emer/press/news/details/493833?lang=ru' },
+  { id: 'novoishimskoye-2023', night: '2023-03-07', lat: 53.203, lon: 66.826, injured: 2, device: 'stove', names: { en: 'Novoishimskoye', ru: 'Новоишимское', kk: 'Новоишимское' }, equipment: { en: 'Soot blockage and cracks', ru: 'Засор сажей и трещины', kk: 'Күйе бітелуі және жарықтар' }, source: 'https://www.gov.kz/memleket/entities/emer/press/news/details/518788?lang=ru' },
+];
+
 const COPY = {
   en: {
     prototype: 'Prototype', navOverview: 'Overview', navMethod: 'How it works', navSources: 'Data sources', liveStatus: 'Live · 30 min',
@@ -19,10 +25,12 @@ const COPY = {
     deviceLabel: 'Heating appliance', deviceStove: 'Stove', deviceOpen: 'Open-chamber gas', deviceClosed: 'Closed-chamber (turbo)', deviceNote: '{temp} °C flue gas · ×{factor} index',
     overviewTab: 'Public dashboard', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Emergency operations', emergencyTitle: 'Tonight risk queue', emergencySubtitle: 'Districts ranked by the highest weather-risk score from 20:00 to 08:00.',
     districtColumn: 'District', scoreColumn: 'Score', levelColumn: 'Level', confidenceColumn: 'Reliability', ruleColumn: 'Alert rule', notificationServer: 'Notification server', sendAlertTitle: 'Send verified alert', alertRuleHelp: 'Alert: YES means a red night with at least 60% red ensemble scenarios. Send alert on a row is a manual dispatcher override and always sends.', serverAddress: 'Server address', alertToken: 'Alert token', sendAlert: 'Send alert', secretNote: 'The token stays in this browser session and is never committed to Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% red scenarios', unavailable: 'Unavailable', alertMissingConfig: 'Enter the server address and token.', alertNoEligible: 'No district meets the alert rule tonight. Manual send is still available.', alertSending: 'Sending alert…', alertFailed: 'Send failed: {message}', redHoursColumn: 'Red hours', alertSentCounts: 'Sent for {district}: {telegram} Telegram, {push} push, {errors} failed.', alertBadToken: 'Wrong alert token.', alertNotConfigured: 'Alert server not configured.', alertTokenPrompt: 'Alert token (X-Alert-Token)',
+    replayTab: 'Replay', replayLabel: 'Historical case replay', replayTitle: 'Reconstruct an incident night', replayCaseLabel: 'Documented case', openSource: 'Open source ↗', selectReplay: 'Select a case to load historical weather.', replayLoading: 'Loading ERA5 historical weather…', replayFailed: 'Historical weather could not be loaded: {message}', incidentNight: 'Incident night', archiveNote: 'ERA5 archive · inversion proxy: humidity >95% and wind <2 m/s', nightPeak: 'Night peak', peakTime: 'Peak time', peoplePoisoned: '{count} people poisoned', replayBanner: 'Replay: {place}, {date} — {people}',
+    backtestTab: 'Backtest', backtestLabel: 'Retrospective validation', backtestTitle: 'Incident nights vs matched controls', backtestSource: 'Frozen pilot · Nura model', backtestLoading: 'Loading backtest results…', backtestFailed: 'Backtest results could not be loaded.', poisoningNights: 'Poisoning nights', controlNights: 'Control nights', meanIndex: 'mean index', backtestSummary: 'Poisoning nights: mean index {cases} vs {controls} on control nights, n = {n}', incidentValue: 'Incident night', controlsValue: 'Control nights', importantContext: 'Important context', backtestCaveat: 'Small sample from news reports; next step — calibration on Emergency Dept data.',
     timelineLabel: '48-hour outlook', timelineTitle: 'Risk by hour', driversLabel: 'Transparent model', driversTitle: 'Why this score?',
     methodNoteTitle: 'What this forecast means', methodNote: 'CO‑Vision estimates weather-related chimney-draft risk. It does not detect carbon monoxide and does not replace a certified CO alarm, appliance maintenance, or emergency guidance.', sources: 'Sources',
     riskLow: 'Low risk', riskWatch: 'Watch', riskHigh: 'High risk', loading: 'Loading', districtSuffix: 'District',
-    updated: 'Updated {time}', peakAt: '{district} peaks {time}', noElevated: 'No elevated weather-risk window is expected in the next 48 hours.', dangerWindow: '{level} window: {start}–{end}. Peak at {peak}.',
+    updated: 'Updated {time}', peakAt: '{district} peaks {time}', noElevated: 'No elevated weather-risk window is expected tonight from 20:00 to 08:00.', dangerWindow: '{level} night window: {start}–{end}. Night peak at {peak}.',
     noStrongDriver: 'No strong weather driver is present. Chimney draft should remain comparatively stable.',
     confidence: '{count} ECMWF scenarios: {elevated}% reach watch or high risk; {high}% reach high risk.', confidenceUnavailable: 'The ensemble feed is unavailable. No confidence percentage is claimed.',
     ensembleWarning: 'The live forecast loaded, but the 51-member ensemble feed is unavailable. Confidence percentages are hidden.', offlineWarning: 'Offline — last updated {time}', demoWarning: 'No saved forecast is available. Demonstration data is shown and must not be treated as a live forecast.',
@@ -43,10 +51,12 @@ const COPY = {
     deviceLabel: 'Тип отопительного прибора', deviceStove: 'Печь', deviceOpen: 'Газовая открытая камера', deviceClosed: 'Закрытая камера (турбо)', deviceNote: 'Газы {temp} °C · индекс ×{factor}',
     overviewTab: 'Общий дашборд', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Оперативный режим ЧС', emergencyTitle: 'Риски на сегодняшнюю ночь', emergencySubtitle: 'Районы отсортированы по максимальному погодному риску с 20:00 до 08:00.',
     districtColumn: 'Район', scoreColumn: 'Балл', levelColumn: 'Уровень', confidenceColumn: 'Надёжность', ruleColumn: 'Правило', notificationServer: 'Сервер уведомлений', sendAlertTitle: 'Отправить подтверждённое предупреждение', alertRuleHelp: 'Alert: YES — красная ночь и не менее 60% красных сценариев. Send alert в строке — ручная отправка диспетчером, работает всегда.', serverAddress: 'Адрес сервера', alertToken: 'Токен оповещений', sendAlert: 'Send alert', secretNote: 'Токен хранится только в текущей сессии браузера и не попадает в Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% красных сценариев', unavailable: 'Недоступно', alertMissingConfig: 'Введите адрес сервера и токен.', alertNoEligible: 'Сегодня ни один район не проходит правило. Ручная отправка доступна.', alertSending: 'Отправляем оповещение…', alertFailed: 'Ошибка отправки: {message}', redHoursColumn: 'Красные часы', alertSentCounts: 'Отправлено ({district}): Telegram {telegram}, push {push}, ошибок {errors}.', alertBadToken: 'Неверный токен оповещений.', alertNotConfigured: 'Сервер оповещений не настроен.', alertTokenPrompt: 'Токен оповещений (X-Alert-Token)',
+    replayTab: 'Replay', replayLabel: 'Повтор исторического случая', replayTitle: 'Восстановить ночь происшествия', replayCaseLabel: 'Подтверждённый случай', openSource: 'Открыть источник ↗', selectReplay: 'Выберите случай для загрузки архивной погоды.', replayLoading: 'Загружаем историческую погоду ERA5…', replayFailed: 'Не удалось загрузить архивную погоду: {message}', incidentNight: 'Ночь происшествия', archiveNote: 'Архив ERA5 · прокси инверсии: влажность >95% и ветер <2 м/с', nightPeak: 'Пик за ночь', peakTime: 'Время пика', peoplePoisoned: '{count} человека отравились', replayBanner: 'Replay: {place}, {date} — {people}',
+    backtestTab: 'Бэктест', backtestLabel: 'Ретроспективная проверка', backtestTitle: 'Ночи отравлений и контрольные ночи', backtestSource: 'Зафиксированный пилот · модель Нуры', backtestLoading: 'Загружаем результаты бэктеста…', backtestFailed: 'Не удалось загрузить результаты бэктеста.', poisoningNights: 'Ночи отравлений', controlNights: 'Контрольные ночи', meanIndex: 'средний индекс', backtestSummary: 'Ночи отравлений: средний индекс {cases} против {controls} в контрольные ночи, n = {n}', incidentValue: 'Ночь отравления', controlsValue: 'Контрольные ночи', importantContext: 'Важное ограничение', backtestCaveat: 'Малая выборка из новостных сообщений; следующий шаг — калибровка на данных приёмных отделений.',
     timelineLabel: 'Прогноз на 48 часов', timelineTitle: 'Риск по часам', driversLabel: 'Прозрачная модель', driversTitle: 'Из чего складывается оценка?',
     methodNoteTitle: 'Что означает этот прогноз', methodNote: 'CO‑Vision оценивает погодный риск ослабления тяги. Система не измеряет угарный газ и не заменяет сертифицированный датчик CO, обслуживание оборудования и инструкции экстренных служб.', sources: 'Источники',
     riskLow: 'Низкий риск', riskWatch: 'Внимание', riskHigh: 'Высокий риск', loading: 'Загрузка', districtSuffix: 'район',
-    updated: 'Обновлено в {time}', peakAt: 'Пик: {district}, {time}', noElevated: 'В ближайшие 48 часов повышенного погодного риска не ожидается.', dangerWindow: 'Период «{level}»: {start}–{end}. Пик в {peak}.',
+    updated: 'Обновлено в {time}', peakAt: 'Пик: {district}, {time}', noElevated: 'Сегодня ночью с 20:00 до 08:00 повышенного погодного риска не ожидается.', dangerWindow: 'Ночной период «{level}»: {start}–{end}. Ночной пик в {peak}.',
     noStrongDriver: 'Сильных погодных факторов нет. Тяга дымохода должна оставаться относительно стабильной.',
     confidence: '51 сценарий ECMWF: {elevated}% достигают жёлтого или красного уровня; {high}% — красного.', confidenceUnavailable: 'Ансамблевый прогноз недоступен. Процент уверенности не рассчитывается.',
     ensembleWarning: 'Основной прогноз загружен, но ансамбль из 51 сценария недоступен. Проценты уверенности скрыты.', offlineWarning: 'Офлайн — последние данные на {time}', demoWarning: 'Сохранённого прогноза нет. Показаны демонстрационные данные — их нельзя считать реальным прогнозом.',
@@ -67,10 +77,12 @@ const COPY = {
     deviceLabel: 'Жылыту құрылғысы', deviceStove: 'Пеш', deviceOpen: 'Ашық камералы газ', deviceClosed: 'Жабық камера (турбо)', deviceNote: 'Газ температурасы {temp} °C · индекс ×{factor}',
     overviewTab: 'Жалпы дашборд', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Төтенше жағдай режимі', emergencyTitle: 'Бүгінгі түнгі қауіп кезегі', emergencySubtitle: 'Аудандар 20:00–08:00 аралығындағы ең жоғары ауа райы қаупі бойынша реттелген.',
     districtColumn: 'Аудан', scoreColumn: 'Балл', levelColumn: 'Деңгей', confidenceColumn: 'Сенімділік', ruleColumn: 'Ереже', notificationServer: 'Хабарлама сервері', sendAlertTitle: 'Расталған ескертуді жіберу', alertRuleHelp: 'Alert: YES — қызыл түн және кемінде 60% қызыл сценарий. Жолдағы Send alert — диспетчердің қолмен жіберуі, әрқашан жұмыс істейді.', serverAddress: 'Сервер мекенжайы', alertToken: 'Ескерту токені', sendAlert: 'Send alert', secretNote: 'Токен тек осы браузер сессиясында сақталады және Git-ке түспейді.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% қызыл сценарий', unavailable: 'Қолжетімсіз', alertMissingConfig: 'Сервер мекенжайы мен токенді енгізіңіз.', alertNoEligible: 'Бүгін бірде-бір аудан ережеге сай емес. Қолмен жіберу қолжетімді.', alertSending: 'Ескерту жіберілуде…', alertFailed: 'Жіберу қатесі: {message}', redHoursColumn: 'Қызыл сағаттар', alertSentCounts: 'Жіберілді ({district}): Telegram {telegram}, push {push}, қате {errors}.', alertBadToken: 'Ескерту токені қате.', alertNotConfigured: 'Ескерту сервері бапталмаған.', alertTokenPrompt: 'Ескерту токені (X-Alert-Token)',
+    replayTab: 'Replay', replayLabel: 'Тарихи жағдайды қайталау', replayTitle: 'Оқиға түнін қалпына келтіру', replayCaseLabel: 'Расталған жағдай', openSource: 'Дереккөзді ашу ↗', selectReplay: 'Архивтік ауа райын жүктеу үшін жағдайды таңдаңыз.', replayLoading: 'ERA5 тарихи ауа райы жүктелуде…', replayFailed: 'Архивтік ауа райын жүктеу мүмкін болмады: {message}', incidentNight: 'Оқиға түні', archiveNote: 'ERA5 архиві · инверсия проксиі: ылғал >95% және жел <2 м/с', nightPeak: 'Түнгі шың', peakTime: 'Шың уақыты', peoplePoisoned: '{count} адам зардап шекті', replayBanner: 'Replay: {place}, {date} — {people}',
+    backtestTab: 'Бэктест', backtestLabel: 'Ретроспективті тексеру', backtestTitle: 'Улану түндері және бақылау түндері', backtestSource: 'Бекітілген пилот · Нұра моделі', backtestLoading: 'Бэктест нәтижелері жүктелуде…', backtestFailed: 'Бэктест нәтижелерін жүктеу мүмкін болмады.', poisoningNights: 'Улану түндері', controlNights: 'Бақылау түндері', meanIndex: 'орташа индекс', backtestSummary: 'Улану түндері: орташа индекс {cases}, бақылау түндерінде {controls}, n = {n}', incidentValue: 'Улану түні', controlsValue: 'Бақылау түндері', importantContext: 'Маңызды шектеу', backtestCaveat: 'Жаңалықтардан алынған шағын іріктеме; келесі қадам — қабылдау бөлімдерінің деректерімен калибрлеу.',
     timelineLabel: '48 сағаттық болжам', timelineTitle: 'Сағаттық қауіп', driversLabel: 'Түсінікті модель', driversTitle: 'Баға неден құралады?',
     methodNoteTitle: 'Бұл болжам нені білдіреді', methodNote: 'CO‑Vision мұржа тартуының ауа райына байланысты әлсіреу қаупін бағалайды. Жүйе иіс газын өлшемейді және сертификатталған CO датчигін, жабдықты тексеруді немесе төтенше қызмет нұсқаулығын алмастырмайды.', sources: 'Дереккөздер',
     riskLow: 'Төмен қауіп', riskWatch: 'Назар аудару', riskHigh: 'Жоғары қауіп', loading: 'Жүктелуде', districtSuffix: 'ауданы',
-    updated: '{time} жаңартылды', peakAt: 'Шың: {district}, {time}', noElevated: 'Келесі 48 сағатта жоғары ауа райы қаупі күтілмейді.', dangerWindow: '«{level}» кезеңі: {start}–{end}. Шың уақыты: {peak}.',
+    updated: '{time} жаңартылды', peakAt: 'Шың: {district}, {time}', noElevated: 'Бүгін түнде 20:00–08:00 аралығында жоғары ауа райы қаупі күтілмейді.', dangerWindow: '«{level}» түнгі кезеңі: {start}–{end}. Түнгі шың: {peak}.',
     noStrongDriver: 'Күшті ауа райы факторы жоқ. Мұржа тартуы салыстырмалы түрде тұрақты болуы тиіс.',
     confidence: 'ECMWF-тің 51 сценарийі: {elevated}% сары немесе қызыл деңгейге, {high}% қызыл деңгейге жетеді.', confidenceUnavailable: 'Ансамбль болжамы қолжетімсіз. Сенімділік пайызы есептелмейді.',
     ensembleWarning: 'Негізгі болжам жүктелді, бірақ 51 сценарийлік ансамбль қолжетімсіз. Сенімділік пайызы жасырылды.', offlineWarning: 'Офлайн — соңғы деректер {time}', demoWarning: 'Сақталған болжам жоқ. Демонстрациялық деректер көрсетілді — оларды нақты болжам деп қабылдамаңыз.',
@@ -101,8 +113,10 @@ const browserStorage = typeof localStorage === 'undefined' ? { getItem: () => nu
 const browserSession = typeof sessionStorage === 'undefined' ? { getItem: () => null, setItem: () => {} } : sessionStorage;
 const query = new URLSearchParams(browserLocation.search), requestedLanguage = query.get('lang'), requestedView = query.get('view');
 const state = {
-  forecasts: new Map(), selected: 'bostandyk', device: 'open_chamber', activeView: requestedView === 'emergency' ? 'emergency' : 'overview', language: COPY[requestedLanguage] ? requestedLanguage : (browserStorage.getItem('co-vision-language') || 'en'), demo: false,
+  forecasts: new Map(), selected: 'bostandyk', device: 'open_chamber', activeView: ['emergency', 'replay', 'backtest'].includes(requestedView) ? requestedView : 'overview', language: COPY[requestedLanguage] ? requestedLanguage : (browserStorage.getItem('co-vision-language') || 'en'), demo: false,
   deterministicRows: [], ensembleRows: [], cachedEnsembles: {},
+  replaySelected: 'karaganda-2021', replayResult: null, replayLoading: false, replayError: null,
+  backtestData: null, backtestLoading: false, backtestError: null,
   alertSending: false, alertStatusKey: null, alertStatusVars: {}, alertStatusClass: '',
   loading: false, lastUpdated: null, nextRefreshAt: null, refreshTimer: null, countdownTimer: null,
   map: null, geoLayer: null, districtLayers: new Map(), bannerKey: null, bannerVars: {},
@@ -131,16 +145,17 @@ function almatyDateString(date = new Date()) {
 function draftPressure(tempC, flueC = 120, height = 5, pressure = 92000) {
   return 0.0342 * pressure * height * (1 / (tempC + 273.15) - 1 / (flueC + 273.15));
 }
-function scoreHour(row, temp24hAgo, frostDays = 0, device = 'open_chamber') {
+function scoreHour(row, temp24hAgo, frostDays = 0, device = 'open_chamber', archiveProxy = false) {
   const deviceConfig = DEVICES[device];
   if (!deviceConfig) throw new Error(`Unknown device: ${device}`);
   const temp = Number(row.temperature_2m), t850 = Number(row.temperature_850hPa), rh = Number(row.relative_humidity_2m);
   const wind = Number(row.wind_speed_10m), gust = Number(row.wind_gusts_10m), code = Number(row.weather_code);
+  const calmHumid = rh > 95 && wind < 2;
   const factors = {
     draft: clamp(1 - draftPressure(temp, deviceConfig.flueTemperature) / draftPressure(-10, deviceConfig.flueTemperature)),
     thaw: clamp((temp - temp24hAgo) / 8),
-    inversion: Number.isFinite(t850) ? clamp((t850 - temp) / 5) : 0,
-    fog: (code === 45 || code === 48 || (rh > 95 && wind < 2)) ? 1 : 0,
+    inversion: archiveProxy ? Number(calmHumid) : Number.isFinite(t850) ? clamp((t850 - temp) / 5) : 0,
+    fog: (code === 45 || code === 48 || calmHumid) ? 1 : 0,
     gust: clamp((gust - 10) / 10),
     frost: clamp(frostDays / 3),
   };
@@ -287,14 +302,105 @@ function setDevice(device) {
 function deviceLabel(device = state.device) {
   return tr(device === 'stove' ? 'deviceStove' : device === 'closed_chamber' ? 'deviceClosed' : 'deviceOpen');
 }
+function replayCaseName(item) { return item.names[state.language] || item.names.en; }
+function formatReplayDate(dateString) { return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${dateString}T12:00:00Z`)); }
 function setView(view) {
-  if (!['overview', 'emergency'].includes(view)) return;
+  if (!['overview', 'emergency', 'replay', 'backtest'].includes(view)) return;
   state.activeView = view;
   document.querySelectorAll('[data-view]').forEach((button) => {
     const active = button.dataset.view === view; button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active));
   });
-  $('overview-view').hidden = view !== 'overview'; $('emergency-view').hidden = view !== 'emergency';
+  $('overview-view').hidden = view !== 'overview'; $('emergency-view').hidden = view !== 'emergency'; $('replay-view').hidden = view !== 'replay'; $('backtest-view').hidden = view !== 'backtest';
   if (view === 'emergency') renderEmergency();
+  if (view === 'replay') { renderReplay(); if (!state.replayResult && !state.replayLoading) loadReplay(state.replaySelected); }
+  if (view === 'backtest') { renderBacktest(); if (!state.backtestData && !state.backtestLoading) loadBacktest(); }
+}
+function populateReplaySelect() {
+  const select = $('replay-select');
+  select.innerHTML = REPLAY_CASES.map((item) => `<option value="${item.id}">${replayCaseName(item)} · ${formatReplayDate(item.night)}</option>`).join('');
+  select.value = state.replaySelected;
+}
+function archiveParams(item) {
+  return new URLSearchParams({ latitude: item.lat, longitude: item.lon, start_date: shiftDate(item.night, -4), end_date: shiftDate(item.night, 1), hourly: ['temperature_2m', 'relative_humidity_2m', 'wind_speed_10m', 'wind_gusts_10m', 'weather_code'].join(','), models: 'era5', timezone: 'Asia/Almaty', wind_speed_unit: 'ms' });
+}
+function replayCacheKey(id) { return `co-vision-replay-${id}-v1`; }
+function loadReplayCache(id) {
+  try { const cached = JSON.parse(browserStorage.getItem(replayCacheKey(id))); return Array.isArray(cached?.rows) ? cached.rows : null; }
+  catch (error) { console.warn('Replay cache could not be read', error); return null; }
+}
+function saveReplayCache(id, rows) {
+  try { browserStorage.setItem(replayCacheKey(id), JSON.stringify({ savedAt: new Date().toISOString(), rows })); }
+  catch (error) { console.warn('Replay cache could not be saved', error); }
+}
+function analyseReplay(item, rows) {
+  const start = `${item.night}T20:00`, end = `${shiftDate(item.night, 1)}T08:00`;
+  const hours = rows.map((row, index) => ({ row, index })).filter(({ row }) => row.time >= start && row.time <= end).map(({ row, index }) => {
+    const previous = rows[Math.max(0, index - 24)]?.temperature_2m ?? row.temperature_2m, frostDays = frostRunForDate(rows, row.time.slice(0, 10));
+    return { ...row, ...scoreHour(row, previous, frostDays, item.device, true) };
+  });
+  if (!hours.length) throw new Error('No archive hours returned for the incident night');
+  return { item, hours, peak: hours.reduce((best, row) => row.score > best.score ? row : best, hours[0]) };
+}
+async function loadReplay(id) {
+  const item = REPLAY_CASES.find((entry) => entry.id === id); if (!item || state.replayLoading) return;
+  state.replaySelected = id; state.replayLoading = true; state.replayError = null; state.replayResult = null; renderReplay();
+  try {
+    let rows;
+    try {
+      const data = await fetchJson(`https://archive-api.open-meteo.com/v1/archive?${archiveParams(item)}`, 'Archive API'); rows = rowsFromHourly(data.hourly); saveReplayCache(id, rows);
+    } catch (error) { rows = loadReplayCache(id); if (!rows) throw error; }
+    state.replayResult = analyseReplay(item, rows);
+  } catch (error) { state.replayError = error.message; }
+  finally { state.replayLoading = false; renderReplay(); }
+}
+function renderReplayChart(result) {
+  const width = 900, height = 250, padX = 40, padY = 24, last = result.hours.length - 1;
+  const x = (i) => padX + i * (width - padX * 2) / Math.max(1, last), y = (score) => height - padY - score * (height - padY * 2) / 100;
+  const points = result.hours.map((hour, index) => `${x(index)},${y(hour.score)}`).join(' '), area = `${padX},${height - padY} ${points} ${x(last)},${height - padY}`;
+  const peakIndex = result.hours.indexOf(result.peak), labelIndexes = [...new Set([0, 3, 6, 9, last].filter((index) => index <= last))];
+  $('replay-chart').innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"><defs><linearGradient id="replayGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d89b00" stop-opacity=".2"/><stop offset="1" stop-color="#d89b00" stop-opacity="0"/></linearGradient></defs>${[25,50,75].map((value) => `<line class="chart-grid" x1="${padX}" x2="${width-padX}" y1="${y(value)}" y2="${y(value)}"/>`).join('')}<line class="chart-threshold" x1="${padX}" x2="${width-padX}" y1="${y(60)}" y2="${y(60)}"/><polygon class="chart-area" style="fill:url(#replayGradient)" points="${area}"/><polyline class="chart-line" style="stroke:#d89b00" points="${points}"/><circle class="chart-dot" style="fill:#d89b00" cx="${x(peakIndex)}" cy="${y(result.peak.score)}" r="5"/>${labelIndexes.map((index) => `<text class="chart-label" x="${x(index)}" y="247" text-anchor="middle">${formatShortHour(result.hours[index].time)}</text>`).join('')}</svg>`;
+}
+function renderReplay() {
+  populateReplaySelect();
+  const item = REPLAY_CASES.find((entry) => entry.id === state.replaySelected), status = $('replay-status'), content = $('replay-content'), banner = $('replay-banner');
+  if (!item) return;
+  $('replay-banner-text').textContent = tr('replayBanner', { place: replayCaseName(item), date: formatReplayDate(item.night), people: tr('peoplePoisoned', { count: item.injured }) }); $('replay-source').href = item.source; banner.hidden = false;
+  if (state.replayLoading) { status.textContent = tr('replayLoading'); status.className = 'replay-status'; status.hidden = false; content.hidden = true; return; }
+  if (state.replayError) { status.textContent = tr('replayFailed', { message: state.replayError }); status.className = 'replay-status error'; status.hidden = false; content.hidden = true; return; }
+  if (!state.replayResult || state.replayResult.item.id !== item.id) { status.textContent = tr('selectReplay'); status.className = 'replay-status'; status.hidden = false; content.hidden = true; return; }
+  const result = state.replayResult, score = result.peak.score, risk = level(score); status.hidden = true; content.hidden = false;
+  $('replay-chart-title').textContent = `${replayCaseName(item)} · ${formatReplayDate(item.night)}`; $('replay-device').textContent = deviceLabel(item.device); $('replay-equipment').textContent = item.equipment[state.language] || item.equipment.en;
+  $('replay-score').textContent = Math.round(score); $('replay-risk-badge').textContent = levelLabel(score); $('replay-risk-badge').className = `risk-badge ${risk}`; $('replay-peak-time').textContent = formatShortHour(result.peak.time);
+  const labels = COPY[state.language].factors; $('replay-factors').innerHTML = Object.entries(result.peak.factors).sort((a,b) => b[1]-a[1]).map(([key, value]) => `<div class="factor"><div class="factor-top"><span>${labels[key]}</span><strong>${Math.round(value * 100)}%</strong></div><div class="factor-track"><i style="width:${Math.round(value * 100)}%"></i></div></div>`).join('');
+  renderReplayChart(result);
+}
+async function loadBacktest() {
+  state.backtestLoading = true; state.backtestError = null; renderBacktest();
+  try {
+    if (window.BACKTEST_RESULTS) state.backtestData = window.BACKTEST_RESULTS;
+    else state.backtestData = await fetchJson('https://raw.githubusercontent.com/dok1o/CO-Vision/Nura/model/backtest_results.json', 'Backtest data');
+  } catch (error) { state.backtestError = error.message; }
+  finally { state.backtestLoading = false; renderBacktest(); }
+}
+function backtestPlace(study) {
+  const known = REPLAY_CASES.find((item) => item.id === study.id); if (known) return replayCaseName(known);
+  if (study.place === 'Semey') return state.language === 'ru' ? 'Семей' : state.language === 'kk' ? 'Семей' : 'Semey';
+  return study.place;
+}
+function caseMiniChart(study) {
+  const values = [{ value: study.index, incident: true, label: formatReplayDate(study.night) }, ...study.controls.map((control) => ({ value: control.index, incident: false, label: formatReplayDate(control.night) }))];
+  const width = 360, height = 120, top = 16, base = 94, gap = 12, barWidth = Math.min(42, (width - gap * (values.length + 1)) / values.length), total = values.length * barWidth + (values.length - 1) * gap, start = (width - total) / 2;
+  const y = (value) => base - Math.min(value, 60) / 60 * (base - top);
+  return `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"><line x1="8" x2="${width-8}" y1="${base}" y2="${base}" stroke="#dfe4df"/><line x1="8" x2="${width-8}" y1="${y(35)}" y2="${y(35)}" stroke="#d89b00" stroke-dasharray="3 5" opacity=".45"/>${values.map((entry, index) => { const x = start + index * (barWidth + gap), barY = y(entry.value); return `<g><title>${entry.label}: ${entry.value.toFixed(1)}</title><rect x="${x}" y="${barY}" width="${barWidth}" height="${base-barY}" rx="3" fill="${entry.incident ? '#d89b00' : '#c9d0cb'}"/><text x="${x+barWidth/2}" y="${Math.max(10, barY-4)}" text-anchor="middle" fill="#17201b" font-size="9">${Math.round(entry.value)}</text><text x="${x+barWidth/2}" y="108" text-anchor="middle" fill="#68736c" font-size="7">${entry.incident ? 'CASE' : `C${index}`}</text></g>`; }).join('')}</svg>`;
+}
+function renderBacktest() {
+  const status = $('backtest-status'), content = $('backtest-content');
+  if (state.backtestLoading) { status.textContent = tr('backtestLoading'); status.className = 'replay-status'; status.hidden = false; content.hidden = true; return; }
+  if (state.backtestError) { status.textContent = `${tr('backtestFailed')} ${state.backtestError}`; status.className = 'replay-status error'; status.hidden = false; content.hidden = true; return; }
+  if (!state.backtestData) { status.textContent = tr('backtestLoading'); status.className = 'replay-status'; status.hidden = false; content.hidden = true; return; }
+  const data = state.backtestData, caseMean = data.cases.mean_index.toFixed(1), controlMean = data.controls.mean_index.toFixed(1); status.hidden = true; content.hidden = false;
+  $('backtest-case-mean').textContent = caseMean; $('backtest-control-mean').textContent = controlMean; $('backtest-summary').textContent = tr('backtestSummary', { cases: caseMean, controls: controlMean, n: data.cases.n });
+  $('backtest-cases').innerHTML = data.studies.map((study) => `<article class="case-chart-card"><h3>${backtestPlace(study)}</h3><div class="case-chart-meta"><span>${formatReplayDate(study.night)}</span><a href="${study.source}" target="_blank" rel="noreferrer">${tr('openSource')}</a></div><div class="case-mini-chart">${caseMiniChart(study)}</div><div class="case-chart-legend"><span><i></i>${tr('incidentValue')}: ${study.index.toFixed(1)}</span><span><i></i>${tr('controlsValue')}: ${study.controls.length}</span></div></article>`).join('');
 }
 function eligibleAlerts() {
   return [...state.forecasts.values()].filter((result) => result.nightPeak.score >= 60 && result.ensemble?.nightRedPercent >= 60);
@@ -421,9 +527,9 @@ function whatText(result) {
   return text.charAt(0).toUpperCase() + text.slice(1) + '.';
 }
 function whenText(result) {
-  const hours = result.highHours.length ? result.highHours : result.watchHours;
+  const highHours = result.nightHours.filter((row) => row.score >= 60), watchHours = result.nightHours.filter((row) => row.score >= 35), hours = highHours.length ? highHours : watchHours;
   if (!hours.length) return tr('noElevated');
-  return tr('dangerWindow', { level: result.highHours.length ? tr('high') : tr('watch'), start: formatHour(hours[0].time), end: formatShortHour(hours[hours.length - 1].time), peak: formatHour(result.peak.time) });
+  return tr('dangerWindow', { level: highHours.length ? tr('high') : tr('watch'), start: formatHour(hours[0].time), end: formatShortHour(hours[hours.length - 1].time), peak: formatHour(result.nightPeak.time) });
 }
 function actionText(score) { return tr(score >= 60 ? 'actionHigh' : score >= 35 ? 'actionWatch' : 'actionLow'); }
 
@@ -513,6 +619,7 @@ function init() {
   document.querySelectorAll('[data-device]').forEach((button) => button.addEventListener('click', () => setDevice(button.dataset.device)));
   document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
   $('district-select').addEventListener('change', (event) => selectDistrict(event.target.value)); $('refresh-btn').addEventListener('click', () => loadForecasts());
+  $('replay-select').addEventListener('change', (event) => loadReplay(event.target.value));
   $('alert-server').value = browserStorage.getItem('co-vision-alert-server') || ''; $('alert-token').value = browserSession.getItem('co-vision-alert-token') || '';
   $('alert-server').addEventListener('input', () => { state.alertStatusKey = null; renderEmergency(); }); $('alert-token').addEventListener('input', () => { state.alertStatusKey = null; renderEmergency(); }); $('emergency-list').addEventListener('click', (event) => { const button = event.target.closest('[data-alert-district]'); if (button) sendAlert(button.dataset.alertDistrict); });
   if (sameOriginServer) $('alert-server-row').style.display = 'none';
@@ -523,4 +630,4 @@ function init() {
 }
 
 if (typeof document !== 'undefined') init();
-if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, DEVICES, draftPressure, scoreHour, frostRunForDate, alertEndpoint, alertPayload, alertResultStatus };
+if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, DEVICES, REPLAY_CASES, draftPressure, scoreHour, frostRunForDate, alertEndpoint, alertPayload, alertResultStatus, archiveParams, rowsFromHourly, analyseReplay };
