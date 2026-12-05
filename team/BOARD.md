@@ -1,6 +1,6 @@
 # CO-Vision · Board
 
-Updated **2026-12-05 19:55** by Architect (T02 to review, T04/T05 changes, T06 done) · Next sync **22:00** · Freeze **06:30 features / 08:30 code**
+Updated **2026-12-05 20:05** by Architect (T02 merged) · Next sync **22:00** · Freeze **06:30 features / 08:30 code**
 Only the Architect edits sections 1–3 and creates cards. Coders and the Reviewer edit only the `Status`, `Review` and `Handoff` lines of their card.
 
 ## 1. Score status (evidence the jury will see)
@@ -60,7 +60,7 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
 - Handoff: demo = main + feature/notifications + Nura + elmir (49cc809). Dashboard moved to `web/dashboard/` (Elmir: run `git merge origin/demo` into `elmir` before any new commit). `/` = dashboard (StaticFiles mounted last), `/alerts` = push page, `/sw.js` and `/manifest.webmanifest` stay at the root; manifest `start_url`, the SW click fallback and `notify/dispatch.py` push links now point to `/alerts` (D8). Script paths fixed (`build_preview.ps1`, `check_model_parity.cjs`, `fetch_districts.ps1`); parity check OK. `pytest -q`: 101 passed. Smoke: `/` 200 (Leaflet map), `/alerts` 200, `/api/risk?district=Bostandyk&device=stove` 200 JSON but from the mock (T02), `POST /api/alert` without token → 401 (dry-run Send alert not run: no token in this session). Conflicts: root README model facts kept from Nura (GFS 31, D3), repo table and run section merged; `web/README.md` = alert server, Elmir's README moved to `web/dashboard/README.md`; `.gitignore` union. Follow-ups: root README still mentions Streamlit `app/` and the ECMWF dashboard text lives in `web/dashboard/README.md` → T13 and T03.
 
 ### T02 · Stop the silent fall back to the mock (`window: []`) · P0
-- Status: REVIEW
+- Status: DONE (merged into demo d16a58d; live check Medeu/stove → source=model, 19.9 green)
 - Owner: Aisar (coder) · Branch: feature/notifications → demo · Est: 30 · Rubric: A, E
 - Files: `notify/risk.py` (`validate` ~L21, `get_risk`), `tests/test_core.py`
 - Context: CONTEXT §7.2. The model returns `window: []` when there is no red hour; `validate` raises; `get_risk` catches it and serves the mock.
@@ -72,7 +72,7 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
   - [ ] New test passes.
   - [ ] With `RISK_SOURCE=auto` and network on, `/api/risk` returns `"source": "model"` for all 8 districts tonight.
 - Verify: `python -m pytest -q`, then `curl "localhost:8000/api/risk?district=Medeu"`; the response contains `"source":"model"`.
-- Review: —
+- Review: R1 APPROVED → team/reviews/T02.md
 - Handoff: df322c8 on origin/feature/notifications · changed: notify/risk.py, tests/test_core.py · verified: pytest 102 passed; get_risk(...,'stove').source == 'model' for all 8 districts (auto, live) · notes: `source` also set in mock mode
 
 ### T03 · Dashboard uses model v0 (`/api/risk`) with a mirrored JS fallback · P0
