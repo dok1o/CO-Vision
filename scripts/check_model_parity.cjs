@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { RISK_WEIGHTS, DEVICES, REPLAY_CASES, scoreHour, frostRunForDate, alertEndpoint, archiveParams } = require('../web/app.js');
+const { RISK_WEIGHTS, DEVICES, REPLAY_CASES, scoreHour, frostRunForDate, alertEndpoint, alertPayload, archiveParams } = require('../web/app.js');
 
 assert.deepEqual(RISK_WEIGHTS, {
   draft: 0.30,
@@ -43,6 +43,7 @@ assert.equal(frostRunForDate(rows, '2026-01-04'), 0, 'A day with a −15 °C min
 assert.equal(frostRunForDate(rows, '2026-01-05'), 1);
 assert.equal(alertEndpoint('https://alerts.example.kz'), 'https://alerts.example.kz/api/alert');
 assert.equal(alertEndpoint('https://alerts.example.kz/api/alert'), 'https://alerts.example.kz/api/alert');
+assert.deepEqual(alertPayload({ district: { names: { en: 'Nauryzbay' } } }), { district: 'Nauryzbay', force: true });
 assert.equal(REPLAY_CASES.length, 3);
 assert.equal(archiveParams(REPLAY_CASES[0]).get('start_date'), '2021-02-24');
 assert.equal(archiveParams(REPLAY_CASES[0]).get('end_date'), '2021-03-01');
