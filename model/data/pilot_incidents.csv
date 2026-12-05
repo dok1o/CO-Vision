@@ -1,0 +1,6 @@
+id,night_start,place,lat,lon,timezone,device,report_time_local,injured,deaths,reported_equipment_issue,source
+karaganda-2021,2021-02-28,Karaganda,49.80,73.10,Asia/Almaty,stove,2021-03-01T01:45,4,0,Solid-fuel stove operation violation,https://www.inform.kz/ru/chetyre-cheloveka-otravilis-ugarnym-gazom-v-karagande_a3760179
+petropavl-2023,2023-01-23,Petropavl,54.87,69.15,Asia/Almaty,stove,2023-01-23T20:30,2,0,Early damper closure and cracks,https://www.gov.kz/memleket/entities/emer/press/news/details/493833?lang=ru
+novoishimskoye-2023,2023-03-07,Novoishimskoye,53.203,66.826,Asia/Almaty,stove,2023-03-08T02:52,2,0,Soot blockage and cracks,https://www.gov.kz/memleket/entities/emer/press/news/details/518788?lang=ru
+semey-march-2023,2023-03-08,Semey,50.41,80.23,Asia/Almaty,stove,2023-03-08T23:07,4,0,Chimney had no draft,https://www.gov.kz/memleket/entities/emer/press/news/details/518788?lang=ru
+semey-dec-2023,2023-12-10,Semey,50.41,80.23,Asia/Almaty,stove,2023-12-11T03:00,2,0,Stove malfunction; report time approximate,https://astanatv.kz/ru/news/99791/
