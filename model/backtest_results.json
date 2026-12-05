@@ -1,0 +1,636 @@
+{
+  "cases": {
+    "n": 5,
+    "mean_index": 13.788,
+    "red_nights": 0,
+    "red_fraction": 0.0
+  },
+  "controls": {
+    "n": 18,
+    "mean_index": 15.101,
+    "red_nights": 0,
+    "red_fraction": 0.0
+  },
+  "mean_within_case_difference": -1.514,
+  "studies": [
+    {
+      "id": "karaganda-2021",
+      "place": "Karaganda",
+      "night": "2021-02-28",
+      "source": "https://www.inform.kz/ru/chetyre-cheloveka-otravilis-ugarnym-gazom-v-karagande_a3760179",
+      "device": "stove",
+      "lat": 49.8,
+      "lon": 73.1,
+      "index": 39.9458360794,
+      "controls": [
+        {
+          "night": "2021-02-07",
+          "index": 26.306623826,
+          "red": false
+        },
+        {
+          "night": "2021-02-14",
+          "index": 1.57697042,
+          "red": false
+        },
+        {
+          "night": "2021-02-21",
+          "index": 30.6,
+          "red": false
+        }
+      ],
+      "timeline": [
+        {
+          "night": "2021-02-21",
+          "index": 30.6,
+          "red": false
+        },
+        {
+          "night": "2021-02-22",
+          "index": 11.75,
+          "red": false
+        },
+        {
+          "night": "2021-02-23",
+          "index": 40.3973433584,
+          "red": false
+        },
+        {
+          "night": "2021-02-24",
+          "index": 17.6,
+          "red": false
+        },
+        {
+          "night": "2021-02-25",
+          "index": 16.4,
+          "red": false
+        },
+        {
+          "night": "2021-02-26",
+          "index": 10.5,
+          "red": false
+        },
+        {
+          "night": "2021-02-27",
+          "index": 33.9513330983,
+          "red": false
+        },
+        {
+          "night": "2021-02-28",
+          "index": 39.9458360794,
+          "red": false
+        },
+        {
+          "night": "2021-03-01",
+          "index": 12.675797542,
+          "red": false
+        },
+        {
+          "night": "2021-03-02",
+          "index": 2.3,
+          "red": false
+        },
+        {
+          "night": "2021-03-03",
+          "index": 22.6869966465,
+          "red": false
+        },
+        {
+          "night": "2021-03-04",
+          "index": 16.925797542,
+          "red": false
+        },
+        {
+          "night": "2021-03-05",
+          "index": 10.711895816,
+          "red": false
+        },
+        {
+          "night": "2021-03-06",
+          "index": 11.0597926482,
+          "red": false
+        },
+        {
+          "night": "2021-03-07",
+          "index": 10.0501426722,
+          "red": false
+        }
+      ]
+    },
+    {
+      "id": "petropavl-2023",
+      "place": "Petropavl",
+      "night": "2023-01-23",
+      "source": "https://www.gov.kz/memleket/entities/emer/press/news/details/493833?lang=ru",
+      "device": "stove",
+      "lat": 54.87,
+      "lon": 69.15,
+      "index": 0.5856604687,
+      "controls": [
+        {
+          "night": "2023-01-02",
+          "index": 35.475797542,
+          "red": false
+        },
+        {
+          "night": "2023-01-09",
+          "index": 6.6666666667,
+          "red": false
+        },
+        {
+          "night": "2023-01-16",
+          "index": 0.7598461787,
+          "red": false
+        },
+        {
+          "night": "2023-01-30",
+          "index": 3.3333333333,
+          "red": false
+        }
+      ],
+      "timeline": [
+        {
+          "night": "2023-01-16",
+          "index": 0.7598461787,
+          "red": false
+        },
+        {
+          "night": "2023-01-17",
+          "index": 3.3333333333,
+          "red": false
+        },
+        {
+          "night": "2023-01-18",
+          "index": 13.9166666667,
+          "red": false
+        },
+        {
+          "night": "2023-01-19",
+          "index": 20.5,
+          "red": false
+        },
+        {
+          "night": "2023-01-20",
+          "index": 12.5,
+          "red": false
+        },
+        {
+          "night": "2023-01-21",
+          "index": 20.8333333333,
+          "red": false
+        },
+        {
+          "night": "2023-01-22",
+          "index": 14.0704598746,
+          "red": false
+        },
+        {
+          "night": "2023-01-23",
+          "index": 0.5856604687,
+          "red": false
+        },
+        {
+          "night": "2023-01-24",
+          "index": 1.5,
+          "red": false
+        },
+        {
+          "night": "2023-01-25",
+          "index": 2.25,
+          "red": false
+        },
+        {
+          "night": "2023-01-26",
+          "index": 10.2833333333,
+          "red": false
+        },
+        {
+          "night": "2023-01-27",
+          "index": 13.8137198943,
+          "red": false
+        },
+        {
+          "night": "2023-01-28",
+          "index": 7.3608938322,
+          "red": false
+        },
+        {
+          "night": "2023-01-29",
+          "index": 0.0,
+          "red": false
+        },
+        {
+          "night": "2023-01-30",
+          "index": 3.3333333333,
+          "red": false
+        }
+      ]
+    },
+    {
+      "id": "novoishimskoye-2023",
+      "place": "Novoishimskoye",
+      "night": "2023-03-07",
+      "source": "https://www.gov.kz/memleket/entities/emer/press/news/details/518788?lang=ru",
+      "device": "stove",
+      "lat": 53.203,
+      "lon": 66.826,
+      "index": 8.8770531912,
+      "controls": [
+        {
+          "night": "2023-03-14",
+          "index": 17.0417398968,
+          "red": false
+        },
+        {
+          "night": "2023-03-21",
+          "index": 21.1146849715,
+          "red": false
+        },
+        {
+          "night": "2023-03-28",
+          "index": 6.0068893636,
+          "red": false
+        }
+      ],
+      "timeline": [
+        {
+          "night": "2023-02-28",
+          "index": 15.0460099783,
+          "red": false
+        },
+        {
+          "night": "2023-03-01",
+          "index": 5.9908856564,
+          "red": false
+        },
+        {
+          "night": "2023-03-02",
+          "index": 0.3577017577,
+          "red": false
+        },
+        {
+          "night": "2023-03-03",
+          "index": 21.7372065633,
+          "red": false
+        },
+        {
+          "night": "2023-03-04",
+          "index": 15.9526539306,
+          "red": false
+        },
+        {
+          "night": "2023-03-05",
+          "index": 16.259302112,
+          "red": false
+        },
+        {
+          "night": "2023-03-06",
+          "index": 3.7684410797,
+          "red": false
+        },
+        {
+          "night": "2023-03-07",
+          "index": 8.8770531912,
+          "red": false
+        },
+        {
+          "night": "2023-03-08",
+          "index": 18.7822444049,
+          "red": false
+        },
+        {
+          "night": "2023-03-09",
+          "index": 14.5026539306,
+          "red": false
+        },
+        {
+          "night": "2023-03-10",
+          "index": 22.2832909334,
+          "red": false
+        },
+        {
+          "night": "2023-03-11",
+          "index": 10.7593949335,
+          "red": false
+        },
+        {
+          "night": "2023-03-12",
+          "index": 1.6782365865,
+          "red": false
+        },
+        {
+          "night": "2023-03-13",
+          "index": 22.3072621451,
+          "red": false
+        },
+        {
+          "night": "2023-03-14",
+          "index": 17.0417398968,
+          "red": false
+        }
+      ]
+    },
+    {
+      "id": "semey-march-2023",
+      "place": "Semey",
+      "night": "2023-03-08",
+      "source": "https://www.gov.kz/memleket/entities/emer/press/news/details/518788?lang=ru",
+      "device": "stove",
+      "lat": 50.41,
+      "lon": 80.23,
+      "index": 4.0312157664,
+      "controls": [
+        {
+          "night": "2023-03-01",
+          "index": 19.9243955644,
+          "red": false
+        },
+        {
+          "night": "2023-03-15",
+          "index": 19.6448515184,
+          "red": false
+        },
+        {
+          "night": "2023-03-22",
+          "index": 9.4364800236,
+          "red": false
+        },
+        {
+          "night": "2023-03-29",
+          "index": 14.3017075517,
+          "red": false
+        }
+      ],
+      "timeline": [
+        {
+          "night": "2023-03-01",
+          "index": 19.9243955644,
+          "red": false
+        },
+        {
+          "night": "2023-03-02",
+          "index": 13.1375447636,
+          "red": false
+        },
+        {
+          "night": "2023-03-03",
+          "index": 7.5538011386,
+          "red": false
+        },
+        {
+          "night": "2023-03-04",
+          "index": 0.7367761162,
+          "red": false
+        },
+        {
+          "night": "2023-03-05",
+          "index": 24.3417398968,
+          "red": false
+        },
+        {
+          "night": "2023-03-06",
+          "index": 5.7352956615,
+          "red": false
+        },
+        {
+          "night": "2023-03-07",
+          "index": 27.5013758415,
+          "red": false
+        },
+        {
+          "night": "2023-03-08",
+          "index": 4.0312157664,
+          "red": false
+        },
+        {
+          "night": "2023-03-09",
+          "index": 1.8001426722,
+          "red": false
+        },
+        {
+          "night": "2023-03-10",
+          "index": 17.2290703156,
+          "red": false
+        },
+        {
+          "night": "2023-03-11",
+          "index": 22.903035875,
+          "red": false
+        },
+        {
+          "night": "2023-03-12",
+          "index": 2.5697887563,
+          "red": false
+        },
+        {
+          "night": "2023-03-13",
+          "index": 2.259302112,
+          "red": false
+        },
+        {
+          "night": "2023-03-14",
+          "index": 5.9131703408,
+          "red": false
+        },
+        {
+          "night": "2023-03-15",
+          "index": 19.6448515184,
+          "red": false
+        }
+      ]
+    },
+    {
+      "id": "semey-dec-2023",
+      "place": "Semey",
+      "night": "2023-12-10",
+      "source": "https://astanatv.kz/ru/news/99791/",
+      "device": "stove",
+      "lat": 50.41,
+      "lon": 80.23,
+      "index": 15.5,
+      "controls": [
+        {
+          "night": "2023-12-03",
+          "index": 19.218111924,
+          "red": false
+        },
+        {
+          "night": "2023-12-17",
+          "index": 18.25,
+          "red": false
+        },
+        {
+          "night": "2023-12-24",
+          "index": 16.6051518168,
+          "red": false
+        },
+        {
+          "night": "2023-12-31",
+          "index": 5.5572621451,
+          "red": false
+        }
+      ],
+      "timeline": [
+        {
+          "night": "2023-12-03",
+          "index": 19.218111924,
+          "red": false
+        },
+        {
+          "night": "2023-12-04",
+          "index": 14.0908856564,
+          "red": false
+        },
+        {
+          "night": "2023-12-05",
+          "index": 22.9713844557,
+          "red": false
+        },
+        {
+          "night": "2023-12-06",
+          "index": 4.1120585011,
+          "red": false
+        },
+        {
+          "night": "2023-12-07",
+          "index": 3.3333333333,
+          "red": false
+        },
+        {
+          "night": "2023-12-08",
+          "index": 6.6666666667,
+          "red": false
+        },
+        {
+          "night": "2023-12-09",
+          "index": 13.0,
+          "red": false
+        },
+        {
+          "night": "2023-12-10",
+          "index": 15.5,
+          "red": false
+        },
+        {
+          "night": "2023-12-11",
+          "index": 17.25,
+          "red": false
+        },
+        {
+          "night": "2023-12-12",
+          "index": 10.0,
+          "red": false
+        },
+        {
+          "night": "2023-12-13",
+          "index": 12.25,
+          "red": false
+        },
+        {
+          "night": "2023-12-14",
+          "index": 16.0,
+          "red": false
+        },
+        {
+          "night": "2023-12-15",
+          "index": 11.25,
+          "red": false
+        },
+        {
+          "night": "2023-12-16",
+          "index": 18.5,
+          "red": false
+        },
+        {
+          "night": "2023-12-17",
+          "index": 18.25,
+          "red": false
+        }
+      ]
+    }
+  ],
+  "winter": {
+    "start": "2025-12-01",
+    "end": "2026-02-28",
+    "nights": 90,
+    "device": "open_chamber",
+    "city_rule": "any district red",
+    "city_red_nights": 0,
+    "city_red_dates": [],
+    "districts": {
+      "Alatau": {
+        "nights": 90,
+        "red_nights": 0,
+        "dates": []
+      },
+      "Almaly": {
+        "nights": 90,
+        "red_nights": 0,
+        "dates": []
+      },
+      "Auezov": {
+        "nights": 90,
+        "red_nights": 0,
+        "dates": []
+      },
+      "Bostandyk": {
+        "nights": 90,
+        "red_nights": 0,
+        "dates": []
+      },
+      "Medeu": {
+        "nights": 90,
+        "red_nights": 0,
+        "dates": []
+      },
+      "Nauryzbay": {
+        "nights": 90,
+        "red_nights": 0,
+        "dates": []
+      },
+      "Turksib": {
+        "nights": 90,
+        "red_nights": 0,
+        "dates": []
+      },
+      "Zhetysu": {
+        "nights": 90,
+        "red_nights": 0,
+        "dates": []
+      }
+    },
+    "verified_city_incident_coverage": null,
+    "coverage_note": "A population-based Almaty incident series is unavailable."
+  },
+  "model_freeze": "a23c514fa167189aa0550b05dc1baf956bbce3b0",
+  "weights": {
+    "draft": 0.3,
+    "thaw": 0.2,
+    "inv": 0.2,
+    "fog": 0.1,
+    "gust": 0.1,
+    "frost": 0.1
+  },
+  "red_threshold": 60,
+  "incident_input": "pilot_incidents.csv",
+  "excluded": [],
+  "design": "Same point, weekday, month and year of local evening. Other known incident nights at the point excluded.",
+  "interpretation": "Retrospective weather reconstruction. A full-night peak can occur after an incident. Red nights estimate weather flags only. Historical ensemble alert delivery was not evaluated.",
+  "inversion": "All archive hours use RH >95% and wind <2 m/s as an inversion proxy. It overlaps the fog factor. Forecast cards use 850 hPa temperatures.",
+  "conditional_logit": "Not estimated in this descriptive pilot.",
+  "weather_urls": [
+    "https://archive-api.open-meteo.com/v1/archive?latitude=49.8&longitude=73.1&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2021-02-03&end_date=2021-03-08&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=54.87&longitude=69.15&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2022-12-29&end_date=2023-01-31&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=53.203&longitude=66.826&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2023-02-24&end_date=2023-03-29&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=50.41&longitude=80.23&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2023-02-25&end_date=2023-03-30&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=50.41&longitude=80.23&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2023-11-29&end_date=2024-01-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=43.305&longitude=76.814&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=43.252&longitude=76.92&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=43.224&longitude=76.851&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=43.177&longitude=76.908&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=43.255&longitude=76.972&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=43.193&longitude=76.8&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=43.338&longitude=76.982&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+    "https://archive-api.open-meteo.com/v1/archive?latitude=43.289&longitude=76.933&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=era5&start_date=2025-11-27&end_date=2026-03-01&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+  ]
+}

@@ -1,18 +1,18 @@
 # CO-Vision — carbon monoxide early warning for Almaty
 
-**CO-Vision forecasts nights when weather is likely to reverse chimney draft in private homes, and warns residents and the Emergency Department before carbon monoxide (CO) builds up.**
+**CO-Vision estimates weather conditions that could weaken chimney draft in Almaty. The prototype supplies nightly risk cards to the dashboard and alerts team. A household CO alarm is essential for detecting gas indoors.**
 
 Built for AIH 2026, "Carbon Monoxide" case.
 
-> Status: in development. Sections marked *(planned)* describe work that is not built yet.
+> The model runs on this branch. See the [analyst handoff](model/README.md) for the forecast contract, historical results, evidence and English defence notes.
 
 ## The problem
 
-Carbon monoxide has no colour and no smell. People can die in their sleep before they notice any symptoms. Many poisonings in private houses happen even when the stove or boiler works and the chimney is clean. The trigger is the weather: a sudden thaw, a temperature inversion, fog, calm air or strong gusts can weaken or reverse the chimney draft, and the exhaust gases go back into the room.
+Carbon monoxide has no colour or smell. Fuel-burning appliances can allow CO to build up indoors. CO-Vision explores whether weather associated with weakened draft could provide an additional warning in homes that use stoves or boilers. Equipment faults and ventilation also matter. [CO safety information](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center)
 
 Almaty is especially exposed. The city has many private houses that heat with gas. Winter air is often calm, with frequent inversions and fog, and at night cold air flows down from the mountains into the foothill districts. Sources for all figures are listed in [References](#references).
 
-CO alarms are essential, but they react only once gas is already in the room. CO-Vision adds a warning about a day earlier.
+The model looks two nights ahead. Its ability to give advance warning of actual poisonings still requires prospective validation.
 
 ## What the system answers
 
@@ -22,8 +22,8 @@ For every district and every night, the system answers the four questions of the
 |---|---|
 | **What is happening** | Warm air above cold air (inversion) + thaw of +9 °C in 24 h |
 | **When it turns dangerous** | Tonight 22:00–06:00 |
-| **How reliable** | 38 of 50 forecast scenarios agree → 76% confidence |
-| **What to do** | Don't close the stove damper, ventilate before sleep, test your CO alarm |
+| **How reliable** | For example, 19 of 31 weather scenarios reach the red threshold |
+| **What to do** | Check that your CO alarm works. If it sounds or you suspect exposure, get outside immediately and call 112 from outside. |
 
 ## How it works
 
@@ -57,13 +57,13 @@ Stack-effect draft (Pa), where `h` is the chimney height (default 5 m), `P` is t
 - **Hourly index** = 100 × Σ(weight × factor) × appliance coefficient.
 - **Appliance coefficient**: stove or open-chamber gas appliance = 1.0; closed-chamber (turbo) boiler = 0.4.
 - **Night index** = the maximum over 20:00–08:00. Levels: 0–34 green, 35–59 yellow, 60+ red.
-- **Danger window** = the first and last hour with an index above 60.
+- **Danger window** = the first and last sampled hour at or above 60. The card also lists the individual red hours.
 - **Confidence** = the share of ensemble scenarios in which the night is also red.
 - **Alert rule**: an alert is sent only if the night is red **and** confidence is at least 60%. This keeps alert fatigue low.
 
 The weights and appliance coefficients are expert priors. They were fixed in a commit before the backtest was run, so they are not fitted to the answer. The next step is calibration on Emergency Department incident data.
 
-## Validation (backtest) *(planned)*
+## Validation pilot
 
 We use a case-crossover design on CO poisoning cases in Kazakhstan from 2021–2026, collected from public sources: Emergency Ministry press releases and news sites.
 
@@ -71,7 +71,7 @@ We use a case-crossover design on CO poisoning cases in Kazakhstan from 2021–2
 2. We compute the same night index from the ERA5 archive for case nights and control nights.
 3. We compare the mean index and the share of red nights. If the data allow, we add conditional logistic regression for the effect of each factor.
 
-Results will be saved to `model/backtest_results.json` and shown on the dashboard.
+In five documented incident nights and 18 matched controls, the model flagged zero red nights in either group. Mean scores were 13.8 and 15.1. These five cases support a descriptive case study. The [results](model/backtest_results.json) include the matched dates, two-week case timelines and weather sources.
 
 ## Project structure
 
@@ -83,24 +83,35 @@ Results will be saved to `model/backtest_results.json` and shown on the dashboar
 | `bot/` | Telegram bot: subscription by district, appliance and language (EN / RU / KZ) |
 | `hardware/` | CO sensor prototype *(optional)* |
 
-All components share one JSON contract per district and night:
+The complete [forecast snapshot](model/forecast.json) contains real cards for eight districts and two nights. Selected fields from the Nauryzbay card for the evening of 5 December 2026 are shown below.
 
 ```json
 {
   "district": "Nauryzbay",
-  "lat": 43.19, "lon": 76.80,
+  "lat": 43.193, "lon": 76.80,
   "device": "open_chamber",
-  "night_index": 72,
-  "level": "red",
-  "window": ["2026-12-06T22:00", "2026-12-07T05:00"],
-  "confidence": 0.76,
-  "factors": {"draft": 0.6, "thaw": 0.9, "inv": 0.8, "fog": 0, "gust": 0, "frost": 0},
-  "what": "Inversion + thaw of +9 °C in 24 h",
-  "action": "Don't close the stove damper, ventilate before sleep, test your CO alarm"
+  "night": "2026-12-05",
+  "night_index": 13.7092647997,
+  "level": "green",
+  "window": [],
+  "confidence": 0.0,
+  "should_alert": false
 }
 ```
 
-## Getting started *(planned)*
+## Run the model
+
+Use Python 3.10 or newer. On systems without an IANA time zone database, including Windows, install `tzdata` with `python -m pip install tzdata`.
+
+```bash
+python -m unittest discover -v
+python -m model.weather
+python -m model.backtest
+```
+
+The first command tests the model offline. The second refreshes two nights of forecast cards. The third reproduces the published pilot offline from the packaged ERA5 responses.
+
+## Run the dashboard and bot *(planned)*
 
 ```bash
 pip install -r requirements.txt

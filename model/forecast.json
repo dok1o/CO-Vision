@@ -1,0 +1,1602 @@
+[
+  {
+    "district": "Alatau",
+    "lat": 43.305,
+    "lon": 76.814,
+    "device": "open_chamber",
+    "night": "2026-12-05",
+    "timezone": "Asia/Almaty",
+    "night_index": 26.3063510293,
+    "level": "green",
+    "peak_time": "2026-12-06T08:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.03521170097508164,
+      "thaw": 0.4624999999999999,
+      "inv": 0.8,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 1.0564,
+      "thaw": 9.25,
+      "inv": 16.0,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Warmer air aloft and Rapid warming over 24 hours",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-05T20:00+05:00",
+        "index": 17.2118490928
+      },
+      {
+        "time": "2026-12-05T21:00+05:00",
+        "index": 17.2460011344
+      },
+      {
+        "time": "2026-12-05T22:00+05:00",
+        "index": 18.56422779
+      },
+      {
+        "time": "2026-12-05T23:00+05:00",
+        "index": 21.46422779
+      },
+      {
+        "time": "2026-12-06T00:00+05:00",
+        "index": 22.21422779
+      },
+      {
+        "time": "2026-12-06T01:00+05:00",
+        "index": 22.46422779
+      },
+      {
+        "time": "2026-12-06T02:00+05:00",
+        "index": 21.2163746425
+      },
+      {
+        "time": "2026-12-06T03:00+05:00",
+        "index": 21.2343441303
+      },
+      {
+        "time": "2026-12-06T04:00+05:00",
+        "index": 20.0682904372
+      },
+      {
+        "time": "2026-12-06T05:00+05:00",
+        "index": 20.603820093
+      },
+      {
+        "time": "2026-12-06T06:00+05:00",
+        "index": 21.5714319816
+      },
+      {
+        "time": "2026-12-06T07:00+05:00",
+        "index": 23.7389422173
+      },
+      {
+        "time": "2026-12-06T08:00+05:00",
+        "index": 26.3063510293
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:51+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:51+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.305&longitude=76.814&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.305&longitude=76.814&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Alatau",
+    "lat": 43.305,
+    "lon": 76.814,
+    "device": "open_chamber",
+    "night": "2026-12-06",
+    "timezone": "Asia/Almaty",
+    "night_index": 24.3054660381,
+    "level": "green",
+    "peak_time": "2026-12-06T20:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.06851553460467152,
+      "thaw": 0.6125,
+      "inv": 0.0,
+      "fog": 1.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 2.0555,
+      "thaw": 12.25,
+      "inv": 0.0,
+      "fog": 10.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Fog or very humid calm air",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-06T20:00+05:00",
+        "index": 24.3054660381
+      },
+      {
+        "time": "2026-12-06T21:00+05:00",
+        "index": 23.489551556
+      },
+      {
+        "time": "2026-12-06T22:00+05:00",
+        "index": 22.4235390052
+      },
+      {
+        "time": "2026-12-06T23:00+05:00",
+        "index": 23.1249107463
+      },
+      {
+        "time": "2026-12-07T00:00+05:00",
+        "index": 23.9919975302
+      },
+      {
+        "time": "2026-12-07T01:00+05:00",
+        "index": 24.1087071752
+      },
+      {
+        "time": "2026-12-07T02:00+05:00",
+        "index": 22.8419975302
+      },
+      {
+        "time": "2026-12-07T03:00+05:00",
+        "index": 22.0086867423
+      },
+      {
+        "time": "2026-12-07T04:00+05:00",
+        "index": 21.0087071752
+      },
+      {
+        "time": "2026-12-07T05:00+05:00",
+        "index": 19.0249107463
+      },
+      {
+        "time": "2026-12-07T06:00+05:00",
+        "index": 19.1404958855
+      },
+      {
+        "time": "2026-12-07T07:00+05:00",
+        "index": 18.9235390052
+      },
+      {
+        "time": "2026-12-07T08:00+05:00",
+        "index": 19.5554660381
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:51+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:51+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.305&longitude=76.814&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.305&longitude=76.814&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Almaly",
+    "lat": 43.252,
+    "lon": 76.92,
+    "device": "open_chamber",
+    "night": "2026-12-05",
+    "timezone": "Asia/Almaty",
+    "night_index": 20.5074281665,
+    "level": "green",
+    "peak_time": "2026-12-06T08:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.06191427221577961,
+      "thaw": 0.6125,
+      "inv": 0.32,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 1.8574,
+      "thaw": 12.25,
+      "inv": 6.4,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Warmer air aloft",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-05T20:00+05:00",
+        "index": 12.372659287
+      },
+      {
+        "time": "2026-12-05T21:00+05:00",
+        "index": 13.3889422173
+      },
+      {
+        "time": "2026-12-05T22:00+05:00",
+        "index": 15.0551997917
+      },
+      {
+        "time": "2026-12-05T23:00+05:00",
+        "index": 16.0714319816
+      },
+      {
+        "time": "2026-12-06T00:00+05:00",
+        "index": 17.3563510293
+      },
+      {
+        "time": "2026-12-06T01:00+05:00",
+        "index": 18.2572745769
+      },
+      {
+        "time": "2026-12-06T02:00+05:00",
+        "index": 17.0249765961
+      },
+      {
+        "time": "2026-12-06T03:00+05:00",
+        "index": 15.1584416706
+      },
+      {
+        "time": "2026-12-06T04:00+05:00",
+        "index": 15.1084416706
+      },
+      {
+        "time": "2026-12-06T05:00+05:00",
+        "index": 15.6420518092
+      },
+      {
+        "time": "2026-12-06T06:00+05:00",
+        "index": 16.3587071752
+      },
+      {
+        "time": "2026-12-06T07:00+05:00",
+        "index": 18.0417196173
+      },
+      {
+        "time": "2026-12-06T08:00+05:00",
+        "index": 20.5074281665
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:52+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:52+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.252&longitude=76.92&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.252&longitude=76.92&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Almaly",
+    "lat": 43.252,
+    "lon": 76.92,
+    "device": "open_chamber",
+    "night": "2026-12-06",
+    "timezone": "Asia/Almaty",
+    "night_index": 23.7967206478,
+    "level": "green",
+    "peak_time": "2026-12-07T00:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.08489068825910973,
+      "thaw": 0.5625,
+      "inv": 0.0,
+      "fog": 1.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 2.5467,
+      "thaw": 11.25,
+      "inv": 0.0,
+      "fog": 10.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Fog or very humid calm air",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-06T20:00+05:00",
+        "index": 17.1535285296
+      },
+      {
+        "time": "2026-12-06T21:00+05:00",
+        "index": 17.4035285296
+      },
+      {
+        "time": "2026-12-06T22:00+05:00",
+        "index": 16.5241147966
+      },
+      {
+        "time": "2026-12-06T23:00+05:00",
+        "index": 15.6443191009
+      },
+      {
+        "time": "2026-12-07T00:00+05:00",
+        "index": 23.7967206478
+      },
+      {
+        "time": "2026-12-07T01:00+05:00",
+        "index": 23.3292774882
+      },
+      {
+        "time": "2026-12-07T02:00+05:00",
+        "index": 23.4917017477
+      },
+      {
+        "time": "2026-12-07T03:00+05:00",
+        "index": 10.9815347654
+      },
+      {
+        "time": "2026-12-07T04:00+05:00",
+        "index": 10.4162524363
+      },
+      {
+        "time": "2026-12-07T05:00+05:00",
+        "index": 9.9815347654
+      },
+      {
+        "time": "2026-12-07T06:00+05:00",
+        "index": 10.8943191009
+      },
+      {
+        "time": "2026-12-07T07:00+05:00",
+        "index": 10.1768039263
+      },
+      {
+        "time": "2026-12-07T08:00+05:00",
+        "index": 10.0565039729
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:52+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:52+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.252&longitude=76.92&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.252&longitude=76.92&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Auezov",
+    "lat": 43.224,
+    "lon": 76.851,
+    "device": "open_chamber",
+    "night": "2026-12-05",
+    "timezone": "Asia/Almaty",
+    "night_index": 13.7417017477,
+    "level": "green",
+    "peak_time": "2026-12-06T08:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.09139005825572988,
+      "thaw": 0.55,
+      "inv": 0.0,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 2.7417,
+      "thaw": 11.0,
+      "inv": 0.0,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Weaker stack draft",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-05T20:00+05:00",
+        "index": 6.772521042
+      },
+      {
+        "time": "2026-12-05T21:00+05:00",
+        "index": 7.022521042
+      },
+      {
+        "time": "2026-12-05T22:00+05:00",
+        "index": 6.4235390052
+      },
+      {
+        "time": "2026-12-05T23:00+05:00",
+        "index": 5.8235390052
+      },
+      {
+        "time": "2026-12-06T00:00+05:00",
+        "index": 7.5883865717
+      },
+      {
+        "time": "2026-12-06T01:00+05:00",
+        "index": 9.0554660381
+      },
+      {
+        "time": "2026-12-06T02:00+05:00",
+        "index": 9.1541543598
+      },
+      {
+        "time": "2026-12-06T03:00+05:00",
+        "index": 7.9698246239
+      },
+      {
+        "time": "2026-12-06T04:00+05:00",
+        "index": 9.5026232522
+      },
+      {
+        "time": "2026-12-06T05:00+05:00",
+        "index": 11.8508734464
+      },
+      {
+        "time": "2026-12-06T06:00+05:00",
+        "index": 11.9815347654
+      },
+      {
+        "time": "2026-12-06T07:00+05:00",
+        "index": 13.5467206478
+      },
+      {
+        "time": "2026-12-06T08:00+05:00",
+        "index": 13.7417017477
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:53+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:53+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.224&longitude=76.851&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.224&longitude=76.851&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Auezov",
+    "lat": 43.224,
+    "lon": 76.851,
+    "device": "open_chamber",
+    "night": "2026-12-06",
+    "timezone": "Asia/Almaty",
+    "night_index": 10.7825619835,
+    "level": "green",
+    "peak_time": "2026-12-06T20:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.10108539944903616,
+      "thaw": 0.3875,
+      "inv": 0.0,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 3.0326,
+      "thaw": 7.75,
+      "inv": 0.0,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Weaker stack draft",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-06T20:00+05:00",
+        "index": 10.7825619835
+      },
+      {
+        "time": "2026-12-06T21:00+05:00",
+        "index": 10.5003391795
+      },
+      {
+        "time": "2026-12-06T22:00+05:00",
+        "index": 10.4035285296
+      },
+      {
+        "time": "2026-12-06T23:00+05:00",
+        "index": 8.9917017477
+      },
+      {
+        "time": "2026-12-07T00:00+05:00",
+        "index": 7.1768039263
+      },
+      {
+        "time": "2026-12-07T01:00+05:00",
+        "index": 8.5565039729
+      },
+      {
+        "time": "2026-12-07T02:00+05:00",
+        "index": 8.6535285296
+      },
+      {
+        "time": "2026-12-07T03:00+05:00",
+        "index": 7.3065039729
+      },
+      {
+        "time": "2026-12-07T04:00+05:00",
+        "index": 6.4917017477
+      },
+      {
+        "time": "2026-12-07T05:00+05:00",
+        "index": 6.0241147966
+      },
+      {
+        "time": "2026-12-07T06:00+05:00",
+        "index": 5.8712108131
+      },
+      {
+        "time": "2026-12-07T07:00+05:00",
+        "index": 5.6535285296
+      },
+      {
+        "time": "2026-12-07T08:00+05:00",
+        "index": 4.7180926866
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:53+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:53+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.224&longitude=76.851&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.224&longitude=76.851&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Bostandyk",
+    "lat": 43.177,
+    "lon": 76.908,
+    "device": "open_chamber",
+    "night": "2026-12-05",
+    "timezone": "Asia/Almaty",
+    "night_index": 15.6198246239,
+    "level": "green",
+    "peak_time": "2026-12-06T08:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.07399415413131849,
+      "thaw": 0.55,
+      "inv": 0.12000000000000002,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 2.2198,
+      "thaw": 11.0,
+      "inv": 2.4,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Warmer air aloft",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-05T20:00+05:00",
+        "index": 11.9920518092
+      },
+      {
+        "time": "2026-12-05T21:00+05:00",
+        "index": 11.8420518092
+      },
+      {
+        "time": "2026-12-05T22:00+05:00",
+        "index": 13.5252967156
+      },
+      {
+        "time": "2026-12-05T23:00+05:00",
+        "index": 13.5752967156
+      },
+      {
+        "time": "2026-12-06T00:00+05:00",
+        "index": 14.2587071752
+      },
+      {
+        "time": "2026-12-06T01:00+05:00",
+        "index": 15.4753919441
+      },
+      {
+        "time": "2026-12-06T02:00+05:00",
+        "index": 13.4585037235
+      },
+      {
+        "time": "2026-12-06T03:00+05:00",
+        "index": 10.9249107463
+      },
+      {
+        "time": "2026-12-06T04:00+05:00",
+        "index": 11.6580771381
+      },
+      {
+        "time": "2026-12-06T05:00+05:00",
+        "index": 12.6743358206
+      },
+      {
+        "time": "2026-12-06T06:00+05:00",
+        "index": 12.0065575529
+      },
+      {
+        "time": "2026-12-06T07:00+05:00",
+        "index": 15.0554660381
+      },
+      {
+        "time": "2026-12-06T08:00+05:00",
+        "index": 15.6198246239
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:54+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:54+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.177&longitude=76.908&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.177&longitude=76.908&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Bostandyk",
+    "lat": 43.177,
+    "lon": 76.908,
+    "device": "open_chamber",
+    "night": "2026-12-06",
+    "timezone": "Asia/Almaty",
+    "night_index": 10.5467206478,
+    "level": "green",
+    "peak_time": "2026-12-06T20:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.08489068825910973,
+      "thaw": 0.39999999999999997,
+      "inv": 0.0,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 2.5467,
+      "thaw": 8.0,
+      "inv": 0.0,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Weaker stack draft",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-06T20:00+05:00",
+        "index": 10.5467206478
+      },
+      {
+        "time": "2026-12-06T21:00+05:00",
+        "index": 9.9815347654
+      },
+      {
+        "time": "2026-12-06T22:00+05:00",
+        "index": 9.6335750374
+      },
+      {
+        "time": "2026-12-06T23:00+05:00",
+        "index": 8.5026232522
+      },
+      {
+        "time": "2026-12-07T00:00+05:00",
+        "index": 6.9370016688
+      },
+      {
+        "time": "2026-12-07T01:00+05:00",
+        "index": 8.3181476365
+      },
+      {
+        "time": "2026-12-07T02:00+05:00",
+        "index": 8.1662524363
+      },
+      {
+        "time": "2026-12-07T03:00+05:00",
+        "index": 6.5353975807
+      },
+      {
+        "time": "2026-12-07T04:00+05:00",
+        "index": 6.0026232522
+      },
+      {
+        "time": "2026-12-07T05:00+05:00",
+        "index": 5.5026232522
+      },
+      {
+        "time": "2026-12-07T06:00+05:00",
+        "index": 5.6335750374
+      },
+      {
+        "time": "2026-12-07T07:00+05:00",
+        "index": 5.1662524363
+      },
+      {
+        "time": "2026-12-07T08:00+05:00",
+        "index": 4.4815347654
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:54+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:54+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.177&longitude=76.908&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.177&longitude=76.908&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Medeu",
+    "lat": 43.255,
+    "lon": 76.972,
+    "device": "open_chamber",
+    "night": "2026-12-05",
+    "timezone": "Asia/Almaty",
+    "night_index": 20.9074281665,
+    "level": "green",
+    "peak_time": "2026-12-06T08:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.06191427221577961,
+      "thaw": 0.6125,
+      "inv": 0.34,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 1.8574,
+      "thaw": 12.25,
+      "inv": 6.8,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Warmer air aloft",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-05T20:00+05:00",
+        "index": 14.372659287
+      },
+      {
+        "time": "2026-12-05T21:00+05:00",
+        "index": 14.5889422173
+      },
+      {
+        "time": "2026-12-05T22:00+05:00",
+        "index": 16.6551997917
+      },
+      {
+        "time": "2026-12-05T23:00+05:00",
+        "index": 18.0714319816
+      },
+      {
+        "time": "2026-12-06T00:00+05:00",
+        "index": 19.7563510293
+      },
+      {
+        "time": "2026-12-06T01:00+05:00",
+        "index": 20.2572745769
+      },
+      {
+        "time": "2026-12-06T02:00+05:00",
+        "index": 18.6249765961
+      },
+      {
+        "time": "2026-12-06T03:00+05:00",
+        "index": 15.9584416706
+      },
+      {
+        "time": "2026-12-06T04:00+05:00",
+        "index": 16.3084416706
+      },
+      {
+        "time": "2026-12-06T05:00+05:00",
+        "index": 16.8420518092
+      },
+      {
+        "time": "2026-12-06T06:00+05:00",
+        "index": 17.1587071752
+      },
+      {
+        "time": "2026-12-06T07:00+05:00",
+        "index": 18.8417196173
+      },
+      {
+        "time": "2026-12-06T08:00+05:00",
+        "index": 20.9074281665
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:55+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:56+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.255&longitude=76.972&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.255&longitude=76.972&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Medeu",
+    "lat": 43.255,
+    "lon": 76.972,
+    "device": "open_chamber",
+    "night": "2026-12-06",
+    "timezone": "Asia/Almaty",
+    "night_index": 23.7967206478,
+    "level": "green",
+    "peak_time": "2026-12-07T00:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.08489068825910973,
+      "thaw": 0.5625,
+      "inv": 0.0,
+      "fog": 1.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 2.5467,
+      "thaw": 11.25,
+      "inv": 0.0,
+      "fog": 10.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Fog or very humid calm air",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-06T20:00+05:00",
+        "index": 17.1535285296
+      },
+      {
+        "time": "2026-12-06T21:00+05:00",
+        "index": 17.4035285296
+      },
+      {
+        "time": "2026-12-06T22:00+05:00",
+        "index": 16.5241147966
+      },
+      {
+        "time": "2026-12-06T23:00+05:00",
+        "index": 15.6443191009
+      },
+      {
+        "time": "2026-12-07T00:00+05:00",
+        "index": 23.7967206478
+      },
+      {
+        "time": "2026-12-07T01:00+05:00",
+        "index": 23.3292774882
+      },
+      {
+        "time": "2026-12-07T02:00+05:00",
+        "index": 23.4917017477
+      },
+      {
+        "time": "2026-12-07T03:00+05:00",
+        "index": 10.9815347654
+      },
+      {
+        "time": "2026-12-07T04:00+05:00",
+        "index": 10.4162524363
+      },
+      {
+        "time": "2026-12-07T05:00+05:00",
+        "index": 9.9815347654
+      },
+      {
+        "time": "2026-12-07T06:00+05:00",
+        "index": 10.8943191009
+      },
+      {
+        "time": "2026-12-07T07:00+05:00",
+        "index": 10.1768039263
+      },
+      {
+        "time": "2026-12-07T08:00+05:00",
+        "index": 10.0565039729
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:55+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:56+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.255&longitude=76.972&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.255&longitude=76.972&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Nauryzbay",
+    "lat": 43.193,
+    "lon": 76.8,
+    "device": "open_chamber",
+    "night": "2026-12-05",
+    "timezone": "Asia/Almaty",
+    "night_index": 13.7092647997,
+    "level": "green",
+    "peak_time": "2026-12-06T08:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.09030882665721418,
+      "thaw": 0.55,
+      "inv": 0.0,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 2.7093,
+      "thaw": 11.0,
+      "inv": 0.0,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Weaker stack draft",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-05T20:00+05:00",
+        "index": 6.739551556
+      },
+      {
+        "time": "2026-12-05T21:00+05:00",
+        "index": 6.989551556
+      },
+      {
+        "time": "2026-12-05T22:00+05:00",
+        "index": 7.9904958855
+      },
+      {
+        "time": "2026-12-05T23:00+05:00",
+        "index": 6.5904958855
+      },
+      {
+        "time": "2026-12-06T00:00+05:00",
+        "index": 7.5554660381
+      },
+      {
+        "time": "2026-12-06T01:00+05:00",
+        "index": 9.022521042
+      },
+      {
+        "time": "2026-12-06T02:00+05:00",
+        "index": 9.1212826698
+      },
+      {
+        "time": "2026-12-06T03:00+05:00",
+        "index": 7.9370016688
+      },
+      {
+        "time": "2026-12-06T04:00+05:00",
+        "index": 9.4698246239
+      },
+      {
+        "time": "2026-12-06T05:00+05:00",
+        "index": 11.8181476365
+      },
+      {
+        "time": "2026-12-06T06:00+05:00",
+        "index": 11.94890567
+      },
+      {
+        "time": "2026-12-06T07:00+05:00",
+        "index": 13.514139749
+      },
+      {
+        "time": "2026-12-06T08:00+05:00",
+        "index": 13.7092647997
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:56+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:57+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.193&longitude=76.8&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.193&longitude=76.8&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Nauryzbay",
+    "lat": 43.193,
+    "lon": 76.8,
+    "device": "open_chamber",
+    "night": "2026-12-06",
+    "timezone": "Asia/Almaty",
+    "night_index": 10.7503391795,
+    "level": "green",
+    "peak_time": "2026-12-06T20:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.10001130598227803,
+      "thaw": 0.38749999999999996,
+      "inv": 0.0,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 3.0003,
+      "thaw": 7.75,
+      "inv": 0.0,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Weaker stack draft",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-06T20:00+05:00",
+        "index": 10.7503391795
+      },
+      {
+        "time": "2026-12-06T21:00+05:00",
+        "index": 10.4680926866
+      },
+      {
+        "time": "2026-12-06T22:00+05:00",
+        "index": 10.3712108131
+      },
+      {
+        "time": "2026-12-06T23:00+05:00",
+        "index": 8.9592647997
+      },
+      {
+        "time": "2026-12-07T00:00+05:00",
+        "index": 7.1443191009
+      },
+      {
+        "time": "2026-12-07T01:00+05:00",
+        "index": 8.5241147966
+      },
+      {
+        "time": "2026-12-07T02:00+05:00",
+        "index": 8.6212108131
+      },
+      {
+        "time": "2026-12-07T03:00+05:00",
+        "index": 7.2741147966
+      },
+      {
+        "time": "2026-12-07T04:00+05:00",
+        "index": 6.4592647997
+      },
+      {
+        "time": "2026-12-07T05:00+05:00",
+        "index": 5.9917017477
+      },
+      {
+        "time": "2026-12-07T06:00+05:00",
+        "index": 5.838869303
+      },
+      {
+        "time": "2026-12-07T07:00+05:00",
+        "index": 5.6212108131
+      },
+      {
+        "time": "2026-12-07T08:00+05:00",
+        "index": 4.6858224787
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:56+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:57+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.193&longitude=76.8&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.193&longitude=76.8&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Turksib",
+    "lat": 43.338,
+    "lon": 76.982,
+    "device": "open_chamber",
+    "night": "2026-12-05",
+    "timezone": "Asia/Almaty",
+    "night_index": 34.4572745769,
+    "level": "green",
+    "peak_time": "2026-12-06T08:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.03857581922860487,
+      "thaw": 0.42500000000000004,
+      "inv": 0.74,
+      "fog": 1.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 1.1573,
+      "thaw": 8.5,
+      "inv": 14.8,
+      "fog": 10.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Warmer air aloft and Fog or very humid calm air",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-05T20:00+05:00",
+        "index": 27.2118490928
+      },
+      {
+        "time": "2026-12-05T21:00+05:00",
+        "index": 17.6118490928
+      },
+      {
+        "time": "2026-12-05T22:00+05:00",
+        "index": 18.0460011344
+      },
+      {
+        "time": "2026-12-05T23:00+05:00",
+        "index": 20.1960011344
+      },
+      {
+        "time": "2026-12-06T00:00+05:00",
+        "index": 21.3301273571
+      },
+      {
+        "time": "2026-12-06T01:00+05:00",
+        "index": 21.3483024624
+      },
+      {
+        "time": "2026-12-06T02:00+05:00",
+        "index": 20.4843441303
+      },
+      {
+        "time": "2026-12-06T03:00+05:00",
+        "index": 20.3682904372
+      },
+      {
+        "time": "2026-12-06T04:00+05:00",
+        "index": 19.0682904372
+      },
+      {
+        "time": "2026-12-06T05:00+05:00",
+        "index": 19.353820093
+      },
+      {
+        "time": "2026-12-06T06:00+05:00",
+        "index": 31.1876387582
+      },
+      {
+        "time": "2026-12-06T07:00+05:00",
+        "index": 32.622659287
+      },
+      {
+        "time": "2026-12-06T08:00+05:00",
+        "index": 34.4572745769
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:58+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:58+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.338&longitude=76.982&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.338&longitude=76.982&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Turksib",
+    "lat": 43.338,
+    "lon": 76.982,
+    "device": "open_chamber",
+    "night": "2026-12-06",
+    "timezone": "Asia/Almaty",
+    "night_index": 27.4162524363,
+    "level": "green",
+    "peak_time": "2026-12-06T20:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.080541747876684,
+      "thaw": 0.7500000000000001,
+      "inv": 0.0,
+      "fog": 1.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 2.4163,
+      "thaw": 15.0,
+      "inv": 0.0,
+      "fog": 10.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Fog or very humid calm air",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-06T20:00+05:00",
+        "index": 27.4162524363
+      },
+      {
+        "time": "2026-12-06T21:00+05:00",
+        "index": 27.4162524363
+      },
+      {
+        "time": "2026-12-06T22:00+05:00",
+        "index": 26.0353975807
+      },
+      {
+        "time": "2026-12-06T23:00+05:00",
+        "index": 24.0554660381
+      },
+      {
+        "time": "2026-12-07T00:00+05:00",
+        "index": 23.1904958855
+      },
+      {
+        "time": "2026-12-07T01:00+05:00",
+        "index": 22.5735390052
+      },
+      {
+        "time": "2026-12-07T02:00+05:00",
+        "index": 21.1735390052
+      },
+      {
+        "time": "2026-12-07T03:00+05:00",
+        "index": 20.7080771381
+      },
+      {
+        "time": "2026-12-07T04:00+05:00",
+        "index": 20.6404958855
+      },
+      {
+        "time": "2026-12-07T05:00+05:00",
+        "index": 20.772521042
+      },
+      {
+        "time": "2026-12-07T06:00+05:00",
+        "index": 22.2198246239
+      },
+      {
+        "time": "2026-12-07T07:00+05:00",
+        "index": 21.5026232522
+      },
+      {
+        "time": "2026-12-07T08:00+05:00",
+        "index": 21.3508734464
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:58+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:58+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.338&longitude=76.982&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.338&longitude=76.982&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Zhetysu",
+    "lat": 43.289,
+    "lon": 76.933,
+    "device": "open_chamber",
+    "night": "2026-12-05",
+    "timezone": "Asia/Almaty",
+    "night_index": 20.5074281665,
+    "level": "green",
+    "peak_time": "2026-12-06T08:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.06191427221577961,
+      "thaw": 0.6125,
+      "inv": 0.32,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 1.8574,
+      "thaw": 12.25,
+      "inv": 6.4,
+      "fog": 0.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Warmer air aloft",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-05T20:00+05:00",
+        "index": 12.372659287
+      },
+      {
+        "time": "2026-12-05T21:00+05:00",
+        "index": 13.3889422173
+      },
+      {
+        "time": "2026-12-05T22:00+05:00",
+        "index": 15.0551997917
+      },
+      {
+        "time": "2026-12-05T23:00+05:00",
+        "index": 16.0714319816
+      },
+      {
+        "time": "2026-12-06T00:00+05:00",
+        "index": 17.3563510293
+      },
+      {
+        "time": "2026-12-06T01:00+05:00",
+        "index": 18.2572745769
+      },
+      {
+        "time": "2026-12-06T02:00+05:00",
+        "index": 17.0249765961
+      },
+      {
+        "time": "2026-12-06T03:00+05:00",
+        "index": 15.1584416706
+      },
+      {
+        "time": "2026-12-06T04:00+05:00",
+        "index": 15.1084416706
+      },
+      {
+        "time": "2026-12-06T05:00+05:00",
+        "index": 15.6420518092
+      },
+      {
+        "time": "2026-12-06T06:00+05:00",
+        "index": 16.3587071752
+      },
+      {
+        "time": "2026-12-06T07:00+05:00",
+        "index": 18.0417196173
+      },
+      {
+        "time": "2026-12-06T08:00+05:00",
+        "index": 20.5074281665
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:59+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:59+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.289&longitude=76.933&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.289&longitude=76.933&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  },
+  {
+    "district": "Zhetysu",
+    "lat": 43.289,
+    "lon": 76.933,
+    "device": "open_chamber",
+    "night": "2026-12-06",
+    "timezone": "Asia/Almaty",
+    "night_index": 23.7967206478,
+    "level": "green",
+    "peak_time": "2026-12-07T00:00+05:00",
+    "window": [],
+    "red_hours": [],
+    "factors": {
+      "draft": 0.08489068825910973,
+      "thaw": 0.5625,
+      "inv": 0.0,
+      "fog": 1.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "contributions": {
+      "draft": 2.5467,
+      "thaw": 11.25,
+      "inv": 0.0,
+      "fog": 10.0,
+      "gust": 0.0,
+      "frost": 0.0
+    },
+    "what": "Rapid warming over 24 hours and Fog or very humid calm air",
+    "action": "Check that your CO alarm works and keep appliance vents clear. If a CO alarm sounds or you suspect exposure, get outside immediately and call 112 from outside.",
+    "hourly": [
+      {
+        "time": "2026-12-06T20:00+05:00",
+        "index": 17.1535285296
+      },
+      {
+        "time": "2026-12-06T21:00+05:00",
+        "index": 17.4035285296
+      },
+      {
+        "time": "2026-12-06T22:00+05:00",
+        "index": 16.5241147966
+      },
+      {
+        "time": "2026-12-06T23:00+05:00",
+        "index": 15.6443191009
+      },
+      {
+        "time": "2026-12-07T00:00+05:00",
+        "index": 23.7967206478
+      },
+      {
+        "time": "2026-12-07T01:00+05:00",
+        "index": 23.3292774882
+      },
+      {
+        "time": "2026-12-07T02:00+05:00",
+        "index": 23.4917017477
+      },
+      {
+        "time": "2026-12-07T03:00+05:00",
+        "index": 10.9815347654
+      },
+      {
+        "time": "2026-12-07T04:00+05:00",
+        "index": 10.4162524363
+      },
+      {
+        "time": "2026-12-07T05:00+05:00",
+        "index": 9.9815347654
+      },
+      {
+        "time": "2026-12-07T06:00+05:00",
+        "index": 10.8943191009
+      },
+      {
+        "time": "2026-12-07T07:00+05:00",
+        "index": 10.1768039263
+      },
+      {
+        "time": "2026-12-07T08:00+05:00",
+        "index": 10.0565039729
+      }
+    ],
+    "confidence": 0.0,
+    "should_alert": false,
+    "ensemble": {
+      "model": "gfs_seamless",
+      "red": 0,
+      "complete": 31,
+      "expected": 31,
+      "error": null
+    },
+    "forecast_retrieved_utc": "2026-12-05T11:56:59+00:00",
+    "ensemble_retrieved_utc": "2026-12-05T11:56:59+00:00",
+    "sources": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.289&longitude=76.933&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=best_match&start_date=2026-12-01&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms",
+      "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=43.289&longitude=76.933&hourly=temperature_2m%2Ctemperature_850hPa%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_gusts_10m%2Cweather_code&models=gfs_seamless&start_date=2026-12-04&end_date=2026-12-07&timezone=GMT&timeformat=unixtime&wind_speed_unit=ms"
+    }
+  }
+]

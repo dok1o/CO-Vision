@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import tempfile
+import zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -62,6 +63,12 @@ def request_weather(kind, point, start, end):
                   timeformat="unixtime", wind_speed_unit="ms")
     url = endpoint + "?" + urlencode(params)
     key = hashlib.sha256(url.encode()).hexdigest()
+    pilot_archive = ROOT / "model/data/pilot_era5.zip"
+    if kind == "archive" and pilot_archive.is_file():
+        with zipfile.ZipFile(pilot_archive) as snapshot:
+            member = key + ".json.gz"
+            if member in snapshot.namelist():
+                return json.loads(gzip.decompress(snapshot.read(member)))
     cache = ROOT / ".model-cache" / (key + ".json.gz")
     now = datetime.now(timezone.utc)
     if cache.is_file():
