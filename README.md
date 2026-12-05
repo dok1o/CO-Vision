@@ -80,10 +80,13 @@ Results will be saved to `model/backtest_results.json` and shown on the dashboar
 | `data/` | Weather client (`weather.py`), district points (`districts.csv`), incident database (`incidents.csv`, `case_control.csv`), API cache |
 | `model/` | Risk index (`index.py`), backtest (`backtest.py`), results |
 | `app/` | Streamlit dashboard (`app.py`): district map, risk card, "why" chart, Emergency Dept view, replay, backtest |
-| `bot/` | Telegram bot: subscription by district, appliance and language (EN / RU / KZ) |
+| `bot/` | Telegram bot: subscription by district, appliance and language (EN / RU / KZ) — [README](bot/README.md) |
+| `web/` | Alert server: browser push PWA, `POST /api/alert` for the dashboard, daily 18:00 alerts — [README](web/README.md) |
+| `notify/` | Shared alert core: risk source, alert rule, message templates, subscriptions, dispatch |
 | `hardware/` | CO sensor prototype *(optional)* |
+| `docs/` | [Data contract](docs/CONTRACT.md), [alerts architecture](docs/notifications/ARCHITECTURE.md) |
 
-All components share one JSON contract per district and night:
+All components share one JSON contract per district and night ([full spec](docs/CONTRACT.md)):
 
 ```json
 {
