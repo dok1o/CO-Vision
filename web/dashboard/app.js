@@ -458,6 +458,8 @@ async function loadModelCards() {
 }
 function renderDetails(result) {
   const score = result.peak.score, risk = level(score);
+  document.querySelector('[data-i18n="forecastPeak"]').textContent = result.card ? 'Night peak' : '48-hour peak';
+  document.querySelector('[data-i18n="timelineLabel"]').textContent = result.card ? 'Model night · 20:00–08:00 Almaty' : '48-hour browser outlook';
   $('risk-score').textContent = Math.round(score); $('risk-badge').textContent = levelLabel(score); $('risk-badge').className = `risk-badge ${risk}`;
   $('peak-time').textContent = formatHour(result.peak.time); $('what-text').textContent = whatText(result); $('when-text').textContent = whenText(result); $('action-text').textContent = actionText(score);
   $('ensemble-bar').hidden = Boolean(result.card);
