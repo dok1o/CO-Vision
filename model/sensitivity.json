@@ -3,14 +3,14 @@
   "method": "Vary one expert weight by ±20%, then renormalise all six weights to sum to one.",
   "baseline": {
     "cases": {
-      "n": 5,
-      "mean_index": 13.788,
+      "n": 6,
+      "mean_index": 13.51,
       "red_nights": 0,
       "red_fraction": 0.0
     },
     "controls": {
-      "n": 18,
-      "mean_index": 15.101,
+      "n": 21,
+      "mean_index": 15.476,
       "red_nights": 0,
       "red_fraction": 0.0
     },
@@ -29,18 +29,18 @@
         "frost": 0.10638297872340426
       },
       "cases": {
-        "n": 5,
-        "mean_index": 14.388,
+        "n": 6,
+        "mean_index": 13.975,
         "red_nights": 0,
         "red_fraction": 0.0
       },
       "controls": {
-        "n": 18,
-        "mean_index": 15.674,
+        "n": 21,
+        "mean_index": 16.003,
         "red_nights": 0,
         "red_fraction": 0.0
       },
-      "mean_within_case_difference": -1.5,
+      "mean_within_case_difference": -2.261,
       "winter_city_red_nights": 0,
       "city_dates_added": [],
       "city_dates_removed": []
@@ -57,18 +57,18 @@
         "frost": 0.09433962264150944
       },
       "cases": {
-        "n": 5,
-        "mean_index": 13.256,
+        "n": 6,
+        "mean_index": 13.098,
         "red_nights": 0,
         "red_fraction": 0.0
       },
       "controls": {
-        "n": 18,
-        "mean_index": 14.595,
+        "n": 21,
+        "mean_index": 15.011,
         "red_nights": 0,
         "red_fraction": 0.0
       },
-      "mean_within_case_difference": -1.528,
+      "mean_within_case_difference": -2.14,
       "winter_city_red_nights": 0,
       "city_dates_added": [],
       "city_dates_removed": []
@@ -85,18 +85,18 @@
         "frost": 0.10416666666666666
       },
       "cases": {
-        "n": 5,
-        "mean_index": 13.102,
+        "n": 6,
+        "mean_index": 12.762,
         "red_nights": 0,
         "red_fraction": 0.0
       },
       "controls": {
-        "n": 18,
-        "mean_index": 13.748,
+        "n": 21,
+        "mean_index": 14.315,
         "red_nights": 0,
         "red_fraction": 0.0
       },
-      "mean_within_case_difference": -0.819,
+      "mean_within_case_difference": -1.792,
       "winter_city_red_nights": 0,
       "city_dates_added": [],
       "city_dates_removed": []
@@ -113,18 +113,18 @@
         "frost": 0.09615384615384616
       },
       "cases": {
-        "n": 5,
-        "mean_index": 14.421,
+        "n": 6,
+        "mean_index": 14.2,
         "red_nights": 0,
         "red_fraction": 0.0
       },
       "controls": {
-        "n": 18,
-        "mean_index": 16.366,
+        "n": 21,
+        "mean_index": 16.561,
         "red_nights": 0,
         "red_fraction": 0.0
       },
-      "mean_within_case_difference": -2.169,
+      "mean_within_case_difference": -2.58,
       "winter_city_red_nights": 0,
       "city_dates_added": [],
       "city_dates_removed": []
@@ -141,18 +141,18 @@
         "frost": 0.10416666666666666
       },
       "cases": {
-        "n": 5,
-        "mean_index": 14.362,
+        "n": 6,
+        "mean_index": 14.073,
         "red_nights": 0,
         "red_fraction": 0.0
       },
       "controls": {
-        "n": 18,
-        "mean_index": 15.73,
+        "n": 21,
+        "mean_index": 15.922,
         "red_nights": 0,
         "red_fraction": 0.0
       },
-      "mean_within_case_difference": -1.577,
+      "mean_within_case_difference": -2.056,
       "winter_city_red_nights": 0,
       "city_dates_added": [],
       "city_dates_removed": []
@@ -169,18 +169,18 @@
         "frost": 0.09615384615384616
       },
       "cases": {
-        "n": 5,
-        "mean_index": 13.258,
+        "n": 6,
+        "mean_index": 12.99,
         "red_nights": 0,
         "red_fraction": 0.0
       },
       "controls": {
-        "n": 18,
-        "mean_index": 14.52,
+        "n": 21,
+        "mean_index": 15.064,
         "red_nights": 0,
         "red_fraction": 0.0
       },
-      "mean_within_case_difference": -1.456,
+      "mean_within_case_difference": -2.325,
       "winter_city_red_nights": 0,
       "city_dates_added": [],
       "city_dates_removed": []
@@ -197,18 +197,18 @@
         "frost": 0.10204081632653061
       },
       "cases": {
-        "n": 5,
-        "mean_index": 14.069,
+        "n": 6,
+        "mean_index": 13.785,
         "red_nights": 0,
         "red_fraction": 0.0
       },
       "controls": {
-        "n": 18,
-        "mean_index": 15.409,
+        "n": 21,
+        "mean_index": 15.695,
         "red_nights": 0,
         "red_fraction": 0.0
       },
-      "mean_within_case_difference": -1.545,
+      "mean_within_case_difference": -2.127,
       "winter_city_red_nights": 0,
       "city_dates_added": [],
       "city_dates_removed": []
@@ -225,18 +225,18 @@
         "frost": 0.09803921568627451
       },
       "cases": {
-        "n": 5,
-        "mean_index": 13.518,
+        "n": 6,
+        "mean_index": 13.245,
         "red_nights": 0,
         "red_fraction": 0.0
       },
       "controls": {
-        "n": 18,
-        "mean_index": 14.805,
+        "n": 21,
+        "mean_index": 15.266,
         "red_nights": 0,
         "red_fraction": 0.0
       },
-      "mean_within_case_difference": -1.484,
+      "mean_within_case_difference": -2.262,
       "winter_city_red_nights": 0,
       "city_dates_added": [],
       "city_dates_removed": []
@@ -253,18 +253,18 @@
         "frost": 0.10204081632653061
       },
       "cases": {
-        "n": 5,
-        "mean_index": 13.575,
+        "n": 6,
+        "mean_index": 13.374,
         "red_nights": 0,
         "red_fraction": 0.0
       },
       "controls": {
-        "n": 18,
-        "mean_index": 15.153,
+        "n": 21,
+        "mean_index": 15.572,
         "red_nights": 0,
         "red_fraction": 0.0
       },
-      "mean_within_case_difference": -1.77,
+      "mean_within_case_difference": -2.428,
       "winter_city_red_nights": 0,
       "city_dates_added": [],
       "city_dates_removed": []
@@ -281,18 +281,18 @@
         "frost": 0.09803921568627451
       },
       "cases": {
-        "n": 5,
-        "mean_index": 13.992,
+        "n": 6,
+        "mean_index": 13.64,
         "red_nights": 0,
         "red_fraction": 0.0
       },
       "controls": {
-        "n": 18,
-        "mean_index": 15.065,
+        "n": 21,
+        "mean_index": 15.396,
         "red_nights": 0,
         "red_fraction": 0.0
       },
-      "mean_within_case_difference": -1.28,
+      "mean_within_case_difference": -1.983,
       "winter_city_red_nights": 0,
       "city_dates_added": [],
       "city_dates_removed": []
@@ -309,18 +309,18 @@
         "frost": 0.08163265306122451
       },
       "cases": {
-        "n": 5,
-        "mean_index": 13.253,
+        "n": 6,
+        "mean_index": 13.105,
         "red_nights": 0,
         "red_fraction": 0.0
       },
       "controls": {
-        "n": 18,
-        "mean_index": 14.918,
+        "n": 21,
+        "mean_index": 15.371,
         "red_nights": 0,
         "red_fraction": 0.0
       },
-      "mean_within_case_difference": -1.874,
+      "mean_within_case_difference": -2.515,
       "winter_city_red_nights": 0,
       "city_dates_added": [],
       "city_dates_removed": []
@@ -337,18 +337,18 @@
         "frost": 0.11764705882352941
       },
       "cases": {
-        "n": 5,
-        "mean_index": 14.302,
+        "n": 6,
+        "mean_index": 13.898,
         "red_nights": 0,
         "red_fraction": 0.0
       },
       "controls": {
-        "n": 18,
-        "mean_index": 15.277,
+        "n": 21,
+        "mean_index": 15.577,
         "red_nights": 0,
         "red_fraction": 0.0
       },
-      "mean_within_case_difference": -1.168,
+      "mean_within_case_difference": -1.89,
       "winter_city_red_nights": 0,
       "city_dates_added": [],
       "city_dates_removed": []

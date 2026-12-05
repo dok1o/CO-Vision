@@ -158,6 +158,18 @@ def main():
     if date(args.winter_start + 1, 3, 1) > datetime.now(ALMATY).date():
         parser.error("Choose a completed December-February winter")
     cases, excluded = read_cases(args.incidents, args.date_is_night_start)
+    registry_path = MODEL_DIR / "data/incident_registry.csv"
+    with registry_path.open(encoding="utf-8-sig", newline="") as f:
+        registry = list(csv.DictReader(f))
+    unique_registry = [r for r in registry if not r["case_id"].endswith("-duplicate")]
+    eligible_registry = [r for r in unique_registry if r["night_backtest_eligible"] == "yes"]
+    registry_summary = dict(reports=len(registry), unique_incident_location_dates=len(unique_registry),
+                            overnight_eligible=len(eligible_registry),
+                            daytime_or_time_unresolved=len(unique_registry)-len(eligible_registry),
+                            duplicate_reports=len(registry)-len(unique_registry),
+                            eligible_ids=[r["case_id"] for r in eligible_registry],
+                            excluded_ids=[r["case_id"] for r in unique_registry if r["night_backtest_eligible"] != "yes"],
+                            note="Only cases with a source reporting an event within 20:00–08:00 enter the night model. Date-only and daytime events are catalogued but do not count as overnight validation examples.")
     studies, winter, sources = collect(cases, args.winter_start)
     base = evaluate(studies, winter, WEIGHTS, with_details=True)
     baseline_red = set(base.pop("winter_city_red_dates"))
@@ -169,7 +181,8 @@ def main():
                           districts=districts, verified_city_incident_coverage=None,
                           coverage_note="A population-based Almaty incident series is unavailable.")
     base.update(model_freeze=FREEZE, weights=WEIGHTS, red_threshold=RED,
-                incident_input=args.incidents.name, excluded=excluded,
+                incident_input=args.incidents.name, excluded=excluded, incident_registry=registry_summary,
+                cohort_selection_note="The Taraz case was added after the initial five-case pilot had been scored. The six-case result is exploratory and susceptible to selection bias, not an independent holdout validation. Weights and threshold remained fixed.",
                 design="Same point, weekday, month and year of local evening. Other known incident nights at the point excluded.",
                 interpretation="Retrospective weather reconstruction. A full-night peak can occur after an incident. "
                                "Red nights estimate weather flags only. Historical ensemble alert delivery was not evaluated.",

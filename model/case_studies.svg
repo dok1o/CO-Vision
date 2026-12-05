@@ -2,63 +2,71 @@
 <!DOCTYPE svg
   PUBLIC '-//W3C//DTD SVG 1.0//EN'
   'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
-<svg width="888" height="635" preserveAspectRatio="xMinYMin meet" viewBox="0 0 888 635" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="888" height="722" preserveAspectRatio="xMinYMin meet" viewBox="0 0 888 722" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
 	<title>...</title>
 	<desc>...</desc>
 	<clipPath id="clip">
-		<rect x="0" y="0" width="888" height="635"/>
+		<rect x="0" y="0" width="888" height="722"/>
 	</clipPath>
-	<g id="group" transform="scale(1,-1) translate(0,-635)" style="clip-path: url(#clip)">
+	<g id="group" transform="scale(1,-1) translate(0,-722)" style="clip-path: url(#clip)">
 		<g transform="">
-			<rect x="0" y="0" width="888" height="635" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(98%,98%,98%); fill-rule: evenodd;"/>
-			<text x="24" y="598" style="font-family: Helvetica-Bold; font-size: 26px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1196) scale(1,-1)">Weather around reported CO incidents</text>
-			<text x="24" y="575" style="font-family: Helvetica; font-size: 13px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,1150) scale(1,-1)">Each row shows 15 local nights. The dot marks the reported incident night.</text>
-			<text x="24" y="540" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1080) scale(1,-1)">Location / evening date</text>
-			<text x="212.7195" y="540" style="font-family: Helvetica; font-size: 11px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,1080) scale(1,-1)">−7 nights</text>
-			<text x="417.21" y="540" style="font-family: Helvetica; font-size: 11px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,1080) scale(1,-1)">Case night</text>
-			<text x="629.527" y="540" style="font-family: Helvetica; font-size: 11px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,1080) scale(1,-1)">+7 nights</text>
-			<text x="706.92" y="540" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1080) scale(1,-1)">Case index</text>
-			<text x="794.105" y="540" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1080) scale(1,-1)">Control mean</text>
-			<text x="24" y="493" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,986) scale(1,-1)">Karaganda</text>
-			<text x="24" y="472" style="font-family: Helvetica; font-size: 12px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,944) scale(1,-1)">2021-02-28</text>
+			<rect x="0" y="0" width="888" height="722" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(98%,98%,98%); fill-rule: evenodd;"/>
+			<text x="24" y="685" style="font-family: Helvetica-Bold; font-size: 26px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1370) scale(1,-1)">Weather around reported CO incidents</text>
+			<text x="24" y="662" style="font-family: Helvetica; font-size: 13px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,1324) scale(1,-1)">Each row shows 15 local nights. The dot marks the reported incident night.</text>
+			<text x="24" y="627" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1254) scale(1,-1)">Location / evening date</text>
+			<text x="212.7195" y="627" style="font-family: Helvetica; font-size: 11px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,1254) scale(1,-1)">−7 nights</text>
+			<text x="417.21" y="627" style="font-family: Helvetica; font-size: 11px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,1254) scale(1,-1)">Case night</text>
+			<text x="629.527" y="627" style="font-family: Helvetica; font-size: 11px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,1254) scale(1,-1)">+7 nights</text>
+			<text x="706.92" y="627" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1254) scale(1,-1)">Case index</text>
+			<text x="794.105" y="627" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1254) scale(1,-1)">Control mean</text>
+			<text x="24" y="580" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1160) scale(1,-1)">Karaganda</text>
+			<text x="24" y="559" style="font-family: Helvetica; font-size: 12px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,1118) scale(1,-1)">2021-02-28</text>
+			<path d="M 235,547 L 652,547 Z" style="stroke: rgb(71%,78%,79%); stroke-linecap: butt; stroke-width: 0.7;"/>
+			<path d="M 235,606.076923 L 652,606.076923 Z" style="stroke: rgb(72%,33%,28%); stroke-linecap: butt; stroke-width: 0.7; stroke-dasharray: 3, 3;"/>
+			<polyline points="235 577.1292, 264.7857 558.5692, 294.5714 586.7758, 324.3571 564.3292, 354.1429 563.1477, 383.9286 557.3385, 413.7143 580.429, 443.5 586.3313, 473.2857 559.4808, 503.0714 549.2646, 532.8571 569.338, 562.6429 563.6654, 592.4286 557.5471, 622.2143 557.8896, 652 556.8955" style="stroke: rgb(3%,48%,45%); stroke-linecap: butt; stroke-width: 1.9; fill: None; fill-rule: evenodd;"/>
+			<circle cx="443.5" cy="586.3312847551016" r="4.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,48%,45%); fill-rule: evenodd;"/>
+			<text x="729.972" y="571" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(3%,48%,45%); stroke:none;" transform="translate(0,1142) scale(1,-1)">39.9</text>
+			<text x="829.972" y="571" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1142) scale(1,-1)">19.5</text>
+			<text x="24" y="493" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,986) scale(1,-1)">Petropavl</text>
+			<text x="24" y="472" style="font-family: Helvetica; font-size: 12px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,944) scale(1,-1)">2023-01-23</text>
 			<path d="M 235,460 L 652,460 Z" style="stroke: rgb(71%,78%,79%); stroke-linecap: butt; stroke-width: 0.7;"/>
 			<path d="M 235,519.076923 L 652,519.076923 Z" style="stroke: rgb(72%,33%,28%); stroke-linecap: butt; stroke-width: 0.7; stroke-dasharray: 3, 3;"/>
-			<polyline points="235 490.1292, 264.7857 471.5692, 294.5714 499.7758, 324.3571 477.3292, 354.1429 476.1477, 383.9286 470.3385, 413.7143 493.429, 443.5 499.3313, 473.2857 472.4808, 503.0714 462.2646, 532.8571 482.338, 562.6429 476.6654, 592.4286 470.5471, 622.2143 470.8896, 652 469.8955" style="stroke: rgb(3%,48%,45%); stroke-linecap: butt; stroke-width: 1.9; fill: None; fill-rule: evenodd;"/>
-			<circle cx="443.5" cy="499.33128475510154" r="4.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,48%,45%); fill-rule: evenodd;"/>
-			<text x="729.972" y="484" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(3%,48%,45%); stroke:none;" transform="translate(0,968) scale(1,-1)">39.9</text>
-			<text x="829.972" y="484" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,968) scale(1,-1)">19.5</text>
-			<text x="24" y="406" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,812) scale(1,-1)">Petropavl</text>
-			<text x="24" y="385" style="font-family: Helvetica; font-size: 12px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,770) scale(1,-1)">2023-01-23</text>
+			<polyline points="235 460.7482, 264.7857 463.2821, 294.5714 473.7026, 324.3571 480.1846, 354.1429 472.3077, 383.9286 480.5128, 413.7143 473.854, 443.5 460.5767, 473.2857 461.4769, 503.0714 462.2154, 532.8571 470.1251, 562.6429 473.6012, 592.4286 467.2476, 622.2143 460, 652 463.2821" style="stroke: rgb(3%,48%,45%); stroke-linecap: butt; stroke-width: 1.9; fill: None; fill-rule: evenodd;"/>
+			<circle cx="443.5" cy="460.5766503076431" r="4.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,48%,45%); fill-rule: evenodd;"/>
+			<text x="739.98" y="484" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(3%,48%,45%); stroke:none;" transform="translate(0,968) scale(1,-1)">0.6</text>
+			<text x="829.972" y="484" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,968) scale(1,-1)">11.6</text>
+			<text x="24" y="406" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,812) scale(1,-1)">Novoishimskoye</text>
+			<text x="24" y="385" style="font-family: Helvetica; font-size: 12px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,770) scale(1,-1)">2023-03-07</text>
 			<path d="M 235,373 L 652,373 Z" style="stroke: rgb(71%,78%,79%); stroke-linecap: butt; stroke-width: 0.7;"/>
 			<path d="M 235,432.076923 L 652,432.076923 Z" style="stroke: rgb(72%,33%,28%); stroke-linecap: butt; stroke-width: 0.7; stroke-dasharray: 3, 3;"/>
-			<polyline points="235 373.7482, 264.7857 376.2821, 294.5714 386.7026, 324.3571 393.1846, 354.1429 385.3077, 383.9286 393.5128, 413.7143 386.854, 443.5 373.5767, 473.2857 374.4769, 503.0714 375.2154, 532.8571 383.1251, 562.6429 386.6012, 592.4286 380.2476, 622.2143 373, 652 376.2821" style="stroke: rgb(3%,48%,45%); stroke-linecap: butt; stroke-width: 1.9; fill: None; fill-rule: evenodd;"/>
-			<circle cx="443.5" cy="373.5766503076431" r="4.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,48%,45%); fill-rule: evenodd;"/>
-			<text x="739.98" y="397" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(3%,48%,45%); stroke:none;" transform="translate(0,794) scale(1,-1)">0.6</text>
-			<text x="829.972" y="397" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,794) scale(1,-1)">11.6</text>
-			<text x="24" y="319" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,638) scale(1,-1)">Novoishimskoye</text>
-			<text x="24" y="298" style="font-family: Helvetica; font-size: 12px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,596) scale(1,-1)">2023-03-07</text>
+			<polyline points="235 387.8145, 264.7857 378.8987, 294.5714 373.3522, 324.3571 394.4028, 354.1429 388.7072, 383.9286 389.0092, 413.7143 376.7105, 443.5 381.7405, 473.2857 391.4933, 503.0714 387.2795, 532.8571 394.9405, 562.6429 383.5939, 592.4286 374.6524, 622.2143 394.9641, 652 389.7796" style="stroke: rgb(3%,48%,45%); stroke-linecap: butt; stroke-width: 1.9; fill: None; fill-rule: evenodd;"/>
+			<circle cx="443.5" cy="381.7404831421046" r="4.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,48%,45%); fill-rule: evenodd;"/>
+			<text x="739.98" y="397" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(3%,48%,45%); stroke:none;" transform="translate(0,794) scale(1,-1)">8.9</text>
+			<text x="829.972" y="397" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,794) scale(1,-1)">14.7</text>
+			<text x="24" y="319" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,638) scale(1,-1)">Semey</text>
+			<text x="24" y="298" style="font-family: Helvetica; font-size: 12px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,596) scale(1,-1)">2023-03-08</text>
 			<path d="M 235,286 L 652,286 Z" style="stroke: rgb(71%,78%,79%); stroke-linecap: butt; stroke-width: 0.7;"/>
 			<path d="M 235,345.076923 L 652,345.076923 Z" style="stroke: rgb(72%,33%,28%); stroke-linecap: butt; stroke-width: 0.7; stroke-dasharray: 3, 3;"/>
-			<polyline points="235 300.8145, 264.7857 291.8987, 294.5714 286.3522, 324.3571 307.4028, 354.1429 301.7072, 383.9286 302.0092, 413.7143 289.7105, 443.5 294.7405, 473.2857 304.4933, 503.0714 300.2795, 532.8571 307.9405, 562.6429 296.5939, 592.4286 287.6524, 622.2143 307.9641, 652 302.7796" style="stroke: rgb(3%,48%,45%); stroke-linecap: butt; stroke-width: 1.9; fill: None; fill-rule: evenodd;"/>
-			<circle cx="443.5" cy="294.7404831421046" r="4.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,48%,45%); fill-rule: evenodd;"/>
-			<text x="739.98" y="310" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(3%,48%,45%); stroke:none;" transform="translate(0,620) scale(1,-1)">8.9</text>
-			<text x="829.972" y="310" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,620) scale(1,-1)">14.7</text>
+			<polyline points="235 305.6179, 264.7857 298.9354, 294.5714 293.4376, 324.3571 286.7254, 354.1429 309.9673, 383.9286 291.6471, 413.7143 313.0783, 443.5 289.9692, 473.2857 287.7724, 503.0714 302.964, 532.8571 308.5507, 562.6429 288.5303, 592.4286 288.2245, 622.2143 291.8222, 652 305.3426" style="stroke: rgb(3%,48%,45%); stroke-linecap: butt; stroke-width: 1.9; fill: None; fill-rule: evenodd;"/>
+			<circle cx="443.5" cy="289.96919706230153" r="4.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,48%,45%); fill-rule: evenodd;"/>
+			<text x="739.98" y="310" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(3%,48%,45%); stroke:none;" transform="translate(0,620) scale(1,-1)">4.0</text>
+			<text x="829.972" y="310" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,620) scale(1,-1)">15.8</text>
 			<text x="24" y="232" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,464) scale(1,-1)">Semey</text>
-			<text x="24" y="211" style="font-family: Helvetica; font-size: 12px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,422) scale(1,-1)">2023-03-08</text>
+			<text x="24" y="211" style="font-family: Helvetica; font-size: 12px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,422) scale(1,-1)">2023-12-10</text>
 			<path d="M 235,199 L 652,199 Z" style="stroke: rgb(71%,78%,79%); stroke-linecap: butt; stroke-width: 0.7;"/>
 			<path d="M 235,258.076923 L 652,258.076923 Z" style="stroke: rgb(72%,33%,28%); stroke-linecap: butt; stroke-width: 0.7; stroke-dasharray: 3, 3;"/>
-			<polyline points="235 218.6179, 264.7857 211.9354, 294.5714 206.4376, 324.3571 199.7254, 354.1429 222.9673, 383.9286 204.6471, 413.7143 226.0783, 443.5 202.9692, 473.2857 200.7724, 503.0714 215.964, 532.8571 221.5507, 562.6429 201.5303, 592.4286 201.2245, 622.2143 204.8222, 652 218.3426" style="stroke: rgb(3%,48%,45%); stroke-linecap: butt; stroke-width: 1.9; fill: None; fill-rule: evenodd;"/>
-			<circle cx="443.5" cy="202.96919706230153" r="4.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,48%,45%); fill-rule: evenodd;"/>
-			<text x="739.98" y="223" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(3%,48%,45%); stroke:none;" transform="translate(0,446) scale(1,-1)">4.0</text>
-			<text x="829.972" y="223" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,446) scale(1,-1)">15.8</text>
-			<text x="24" y="145" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,290) scale(1,-1)">Semey</text>
-			<text x="24" y="124" style="font-family: Helvetica; font-size: 12px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,248) scale(1,-1)">2023-12-10</text>
+			<polyline points="235 217.9224, 264.7857 212.8741, 294.5714 221.618, 324.3571 203.0488, 354.1429 202.2821, 383.9286 205.5641, 413.7143 211.8, 443.5 214.2615, 473.2857 215.9846, 503.0714 208.8462, 532.8571 211.0615, 562.6429 214.7538, 592.4286 210.0769, 622.2143 217.2154, 652 216.9692" style="stroke: rgb(3%,48%,45%); stroke-linecap: butt; stroke-width: 1.9; fill: None; fill-rule: evenodd;"/>
+			<circle cx="443.5" cy="214.26153846153846" r="4.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,48%,45%); fill-rule: evenodd;"/>
+			<text x="729.972" y="223" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(3%,48%,45%); stroke:none;" transform="translate(0,446) scale(1,-1)">15.5</text>
+			<text x="829.972" y="223" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,446) scale(1,-1)">14.9</text>
+			<text x="24" y="145" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,290) scale(1,-1)">Taraz</text>
+			<text x="24" y="124" style="font-family: Helvetica; font-size: 12px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,248) scale(1,-1)">2023-03-06</text>
 			<path d="M 235,112 L 652,112 Z" style="stroke: rgb(71%,78%,79%); stroke-linecap: butt; stroke-width: 0.7;"/>
 			<path d="M 235,171.076923 L 652,171.076923 Z" style="stroke: rgb(72%,33%,28%); stroke-linecap: butt; stroke-width: 0.7; stroke-dasharray: 3, 3;"/>
-			<polyline points="235 130.9224, 264.7857 125.8741, 294.5714 134.618, 324.3571 116.0488, 354.1429 115.2821, 383.9286 118.5641, 413.7143 124.8, 443.5 127.2615, 473.2857 128.9846, 503.0714 121.8462, 532.8571 124.0615, 562.6429 127.7538, 592.4286 123.0769, 622.2143 130.2154, 652 129.9692" style="stroke: rgb(3%,48%,45%); stroke-linecap: butt; stroke-width: 1.9; fill: None; fill-rule: evenodd;"/>
-			<circle cx="443.5" cy="127.26153846153846" r="4.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,48%,45%); fill-rule: evenodd;"/>
-			<text x="729.972" y="136" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(3%,48%,45%); stroke:none;" transform="translate(0,272) scale(1,-1)">15.5</text>
-			<text x="829.972" y="136" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,272) scale(1,-1)">14.9</text>
+			<polyline points="235 131.4709, 264.7857 124.1068, 294.5714 123.863, 324.3571 125.8958, 354.1429 115.9268, 383.9286 133.1761, 413.7143 124.5276, 443.5 123.9322, 473.2857 131.9792, 503.0714 115.6343, 532.8571 144.3251, 562.6429 137.6767, 592.4286 130.9256, 622.2143 116.4597, 652 148.0587" style="stroke: rgb(3%,48%,45%); stroke-linecap: butt; stroke-width: 1.9; fill: None; fill-rule: evenodd;"/>
+			<circle cx="443.5" cy="123.93222474466461" r="4.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,48%,45%); fill-rule: evenodd;"/>
+			<text x="729.972" y="136" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(3%,48%,45%); stroke:none;" transform="translate(0,272) scale(1,-1)">12.1</text>
+			<text x="829.972" y="136" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,272) scale(1,-1)">17.7</text>
 			<text x="24" y="51" style="font-family: Helvetica; font-size: 12px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,102) scale(1,-1)">Red line = threshold (60). Controls match place, month, year and weekday.</text>
 			<text x="24" y="31" style="font-family: Helvetica; font-size: 11px;fill: rgb(27%,39%,41%); stroke:none;" transform="translate(0,62) scale(1,-1)">Weather: Open-Meteo ERA5. Incident reports and data limitations are linked in the model notes.</text>
 		</g>

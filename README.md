@@ -71,7 +71,7 @@ We use a case-crossover design on CO poisoning cases in Kazakhstan from 2021–2
 2. We compute the same night index from the ERA5 archive for case nights and control nights.
 3. We compare the mean index and the share of red nights. If the data allow, we add conditional logistic regression for the effect of each factor.
 
-In five documented incident nights and 18 matched controls, the model flagged zero red nights in either group. Mean scores were 13.8 and 15.1. These five cases support a descriptive case study. The [results](model/backtest_results.json) include the matched dates, two-week case timelines and weather sources.
+The source-linked registry contains 21 unique incident location-dates. Six have documented overnight timing and are eligible for the night-model test. Across those six case nights and 21 matched controls, the red threshold fired zero times. Mean indices were 13.51 and 15.48. We added the sixth case after an initial five-case pilot, so this expanded result is exploratory rather than independent validation. Date-only and daytime cases remain catalogued, but are not counted as overnight validation examples. The [results](model/backtest_results.json) include matched dates, source links, and the broader registry count.
 
 ## Project structure
 
@@ -123,7 +123,7 @@ The weather data comes from Open-Meteo, which is free and needs no API key. Ever
 
 ## Limitations
 
-- The incident sample is small and comes from the news, and the news does not report every case.
+- The public incident registry is incomplete. Only six cases have reported overnight timing. More records alone do not establish predictive accuracy.
 - Weather comes from a model grid, not from the individual house.
 - Weights and appliance coefficients are expert assumptions until we calibrate them on official data.
 - If the historical archive has no 850 hPa temperature, the backtest replaces inversion with a "calm + high humidity" proxy.

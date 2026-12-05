@@ -35,17 +35,17 @@ The weather adapter scores NOAA GFS ensemble members independently, including th
 
 ## Historical evidence
 
-The shared incident database had not arrived when this branch was prepared. We froze a [five-incident pilot](data/pilot_incidents.csv) using reports with a named settlement, documented appliance and a call, admission or incident time during the overnight window. One approximate time is identified in the CSV. A report after midnight belongs to the preceding evening. Cases with a stated equipment fault stay in the pilot. Each row represents one location-night, regardless of the number of people affected. Coordinates represent settlements. No residential addresses or names are included. Each record links to its report.
+The expanded [incident registry](data/incident_registry.csv) contains 21 unique reported location-dates from 2021–2024, plus one explicitly marked duplicate report. Each record links to a public source. We retain daytime events and events with a date but no time. Only six unique incidents have source reports placing the event in the model's 20:00–08:00 window. These six form the [overnight evaluation cohort](data/pilot_incidents.csv). One case time is approximate. A report after midnight belongs to the preceding evening. Cases with a stated equipment fault stay in the cohort. Each row represents one location-night, regardless of the number of people affected. Coordinates represent settlements, not homes. No names or residential addresses are included.
 
 We matched other evenings in the same month, year and weekday at the same location, excluding other known incident dates at that point. Control nights have unknown true incident status. Both groups use hourly ERA5 weather, local historical time-zone offsets and the same index. The archive returned nulls for the 850 hPa field in the test query. All archived hours therefore use humidity above 95% together with wind below 2 m/s as a proxy for inversion. This overlaps the fog factor and can change the score relative to the live 850 hPa calculation. Each source URL, local date and matched score appears in the [machine-readable results](backtest_results.json). [ERA5 via Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api)
 
 | Outcome | Incident nights | Matched control nights |
 |---|---:|---:|
-| Nights | 5 | 18 |
-| Mean peak index, points | 13.79 | 15.10 |
-| Red nights | 0 / 5 | 0 / 18 |
+| Nights | 6 | 22 |
+| Mean peak index, points | 13.51 | 15.48 |
+| Red nights | 0 / 6 | 0 / 22 |
 
-The mean within-case difference was **−1.51 points**, giving each incident equal weight. The small, geographically selective pilot provides no evidence that the current threshold identifies poisoning nights. No conditional logistic regression was fitted to five strata. Household faults, time of use and ventilation are unmeasured. Reanalysis uses reconstructed weather and the nightly peak may follow the reported event. Forecast lead time and notification delivery were not evaluated.
+The mean within-case difference is **−2.20 points**, giving each incident equal weight. The Taraz case was added after the initial five-case pilot had been scored. The six-case result is therefore exploratory and susceptible to selection bias, not an independent holdout test. The expanded registry is not equivalent to 21 model validation examples: fifteen unique events are daytime or lack a reliable overnight time and cannot test this overnight index. This remains a small, geographically selective sample and offers no evidence that the current threshold identifies poisoning nights. No conditional logistic regression was fitted to six strata. Household faults, time of use and ventilation are unmeasured. Reanalysis uses reconstructed weather and the nightly peak may follow the reported event. Forecast lead time and notification delivery were not evaluated.
 
 ![Index in the week before and after each reported incident](case_studies.svg)
 
@@ -59,15 +59,15 @@ python -m model.backtest
 python -m model.backtest --incidents data/incidents.csv --winter-start 2025 --output-dir results
 ```
 
-The default run reads the pinned [13 compressed ERA5 responses](data/pilot_era5.zip) and reproduces both JSON files offline. Other dates or coordinates require network access on the first run. Output files are replaced only after all requested nights are scored. The weather adapter stores extra requests under `.model-cache/`. To regenerate the optional case figure, install `reportlab` and run `python -m model.plot_cases`.
+The default run reads the 14 pinned compressed ERA5 responses in [pilot_era5.zip](data/pilot_era5.zip) and reproduces the results offline. Other dates or coordinates require network access on the first run. Output files are replaced only after all requested nights are scored. The weather adapter stores extra requests under `.model-cache/`. To regenerate the optional case figure, install `reportlab` and run `python -m model.plot_cases`.
 
 For the researcher handoff, provide CSV columns `place,lat,lon,night_start,device,source`. Optional columns are `id,timezone,report_time_local`. The timezone defaults to Asia/Almaty and must be supplied for historical events in other time zones. Use canonical device keys and carry the original source URL. If a column named `date` already represents the verified evening date, pass `--date-is-night-start`. Date-only press releases do not establish a night of exposure. Unknown appliances, unverified nights, duplicate location-nights and missing sources are listed under `excluded`. A control table is derived from the canonical evening dates. The `studies` field supplies controls and the ±7-night timeline for each case.
 
 ## English answers for the analyst
 
-**How accurate is it?** “All 31 weather scenarios can be compared. In five documented poisoning nights, our threshold flagged zero. A household CO alarm is still essential.”
+**How accurate is it?** “We compiled 21 unique documented incident location-dates. Six reports establish an overnight event time. Our red threshold flagged zero of those six nights. We added the sixth case after an initial five-case pilot, so this result is exploratory, not an independent validation. A household CO alarm is still essential.”
 
-**How did you choose the weights?** “We fixed six expert weights in Git before testing. Changing each weight by 20% in either direction still missed all five incidents.”
+**How did you choose the weights?** “We fixed six expert weights in Git before testing. Changing each weight by 20% in either direction still missed all six overnight incidents.”
 
 **How often would Almaty get an alert?** “Across eight districts last winter, the archive model found zero red nights. We need archived forecast scenarios and delivery logs to estimate actual messages.”
 
