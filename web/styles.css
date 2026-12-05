@@ -87,7 +87,13 @@ select option { color: #111; }
 .answer-icon { color: var(--accent); font: 400 12px var(--display); padding-top: 2px; }
 .answer-card h3 { margin: 0 0 5px; font-size: 11px; letter-spacing: .03em; }
 .answer-card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
-.confidence-bar { margin-top: 9px; height: 3px; background: rgba(255,255,255,.06); border-radius: 99px; overflow: hidden; }.confidence-bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .6s; }
+.ensemble-card-content { min-width: 0; }
+.ensemble-bar { display: flex; width: 100%; height: 5px; margin-top: 11px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.06); }
+.ensemble-bar i { display: block; width: 0; height: 100%; transition: width .6s ease; }
+.ensemble-low { background: var(--green); }.ensemble-watch { background: var(--yellow); }.ensemble-high { background: var(--red); }
+.ensemble-legend { display: flex; flex-wrap: wrap; gap: 7px 14px; margin-top: 8px; color: var(--muted); font-size: 9px; }
+.ensemble-legend span { display: flex; align-items: center; gap: 5px; }
+.ensemble-legend b { color: var(--text); font-size: 10px; }
 
 .timeline-panel { margin-top: 18px; padding-bottom: 26px; }
 .timeline-heading { align-items: center; }

@@ -1,4 +1,4 @@
-# SafeDraft — Almaty CO risk dashboard
+# CO-Vision — Almaty CO risk dashboard
 
 A dependency-free prototype that turns a live 48-hour Open-Meteo forecast into an explainable weather-related chimney-draft risk outlook for eight Almaty districts.
 
@@ -16,13 +16,16 @@ Then open the local URL printed in the terminal.
 
 - Live forecast for eight Almaty district reference points.
 - Schematic district risk map with low/watch/high levels.
-- Four-part risk card: what, when, confidence, and recommended action.
+- Four-part risk card: what, when, real ensemble probability, and recommended action.
+- Three-way distribution across 51 ECMWF IFS scenarios: low, watch, and high.
 - 48-hour risk timeline and transparent factor contributions.
 - Automatic demonstration fallback if the weather API is unavailable.
 - Responsive layout for a laptop, tablet, or phone.
 
 ## Risk model
 
-The prototype combines five transparent weather factors: weakened chimney draft, rapid thaw, temperature inversion, fog/high humidity, and strong gusts. It is an expert-weighted prototype and has not yet been calibrated against incident records. It does not measure carbon monoxide and does not replace a certified CO alarm.
+The prototype combines five transparent weather factors: weakened chimney draft, rapid thaw, temperature inversion, fog/high humidity, and strong gusts. The same index is evaluated independently for the control run and 50 perturbed ECMWF IFS 0.25° members. The dashboard reports the percentage of 51 scenarios whose 48-hour peak is low (0–34), watch (35–59), or high (60+), plus the combined watch-or-high probability.
+
+The ensemble probability measures weather-model uncertainty. It is not incident-forecast accuracy: the expert weights still need calibration and backtesting against real poisoning records. The dashboard does not measure carbon monoxide and does not replace a certified CO alarm.
 
 Forecast data is supplied by [Open-Meteo](https://open-meteo.com/).

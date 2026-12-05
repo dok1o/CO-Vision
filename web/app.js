@@ -11,6 +11,9 @@ const DISTRICTS = [
 
 const COLORS = { low: '#78e0a0', medium: '#efc75e', high: '#ff7a61' };
 const FACTOR_LABELS = { draft: 'Weak draft', thaw: 'Rapid thaw', inversion: 'Inversion', fog: 'Fog / humidity', gust: 'Wind gusts' };
+const FORECAST_FIELDS = ['temperature_2m', 'temperature_850hPa', 'relative_humidity_2m', 'wind_speed_10m', 'wind_gusts_10m', 'weather_code'];
+const ENSEMBLE_MODEL = 'ecmwf_ifs025';
+const ENSEMBLE_MEMBER_SUFFIXES = ['', ...Array.from({ length: 50 }, (_, index) => `_member${String(index + 1).padStart(2, '0')}`)];
 const state = { forecasts: new Map(), selected: 'bostandyk', demo: false };
 const $ = (id) => document.getElementById(id);
 
@@ -43,9 +46,11 @@ function scoreHour(row, temp24hAgo) {
   return { score: Math.round(100 * raw), factors };
 }
 
-function rowsFromHourly(hourly) {
-  const keys = ['temperature_2m', 'temperature_850hPa', 'relative_humidity_2m', 'wind_speed_10m', 'wind_gusts_10m', 'weather_code'];
-  return hourly.time.map((time, index) => Object.fromEntries([['time', time], ...keys.map((key) => [key, hourly[key]?.[index] ?? null]) ]));
+function rowsFromHourly(hourly, memberSuffix = '') {
+  return hourly.time.map((time, index) => Object.fromEntries([
+    ['time', time],
+    ...FORECAST_FIELDS.map((key) => [key, hourly[`${key}${memberSuffix}`]?.[index] ?? null]),
+  ]));
 }
 
 function analyseForecast(district, rows) {
@@ -60,13 +65,33 @@ function analyseForecast(district, rows) {
   const peak = future.reduce((best, row) => row.score > best.score ? row : best, future[0]);
   const highHours = future.filter((row) => row.score >= 60);
   const watchHours = future.filter((row) => row.score >= 35);
-  const active = Object.values(peak.factors).filter((v) => v >= .35).length;
-  const complete = future.filter((row) => Number.isFinite(Number(row.temperature_2m)) && Number.isFinite(Number(row.relative_humidity_2m))).length / future.length;
-  const confidence = Math.round(clamp(.58 + active * .055 + complete * .12, .58, .92) * 100);
-  return { district, hours: future, peak, highHours, watchHours, confidence };
+  return { district, hours: future, peak, highHours, watchHours };
 }
 
-function demoRows(district, districtIndex) {
+function summarizeEnsemble(memberResults, model = 'ECMWF IFS 0.25°') {
+  const counts = memberResults.reduce((total, result) => {
+    total[level(result.peak.score)] += 1;
+    return total;
+  }, { low: 0, medium: 0, high: 0 });
+  const memberCount = memberResults.length;
+  const percentages = Object.fromEntries(Object.entries(counts).map(([key, count]) => [key, count / memberCount * 100]));
+  return {
+    model,
+    memberCount,
+    counts,
+    percentages,
+    elevatedPercent: percentages.medium + percentages.high,
+    highPercent: percentages.high,
+  };
+}
+
+function analyseEnsemble(district, hourly) {
+  const members = ENSEMBLE_MEMBER_SUFFIXES
+    .map((suffix) => analyseForecast(district, rowsFromHourly(hourly, suffix)));
+  return summarizeEnsemble(members);
+}
+
+function demoRows(district, districtIndex, memberIndex = 0) {
   const rows = [];
   const start = new Date(); start.setMinutes(0, 0, 0); start.setHours(start.getHours() - 24);
   for (let i = 0; i < 72; i++) {
@@ -74,26 +99,54 @@ function demoRows(district, districtIndex) {
     const localHour = date.getHours();
     const night = Math.cos((localHour - 4) / 24 * Math.PI * 2);
     const wave = Math.sin((i + districtIndex * 2) / 8);
-    const temp = -3 + 5 * night + i * .075 + districtIndex * .12;
+    const perturbation = memberIndex ? Math.sin((i + memberIndex * 1.7) / 6) * 1.2 + (memberIndex - 25) * .035 : 0;
+    const temp = -3 + 5 * night + i * .075 + districtIndex * .12 + perturbation;
     rows.push({
       time: date.toISOString(), temperature_2m: temp, temperature_850hPa: temp + 1.6 + Math.max(0, wave * 2.2),
-      relative_humidity_2m: 76 + Math.max(0, night) * 19, wind_speed_10m: 1.2 + Math.abs(wave) * 3,
-      wind_gusts_10m: 7 + Math.abs(wave) * 9, weather_code: localHour > 1 && localHour < 7 && districtIndex % 3 === 0 ? 45 : 3,
+      relative_humidity_2m: clamp(76 + Math.max(0, night) * 19 + perturbation * 2, 35, 100),
+      wind_speed_10m: Math.max(.2, 1.2 + Math.abs(wave) * 3 + perturbation * .2),
+      wind_gusts_10m: Math.max(1, 7 + Math.abs(wave) * 9 + perturbation),
+      weather_code: localHour > 1 && localHour < 7 && (districtIndex + memberIndex) % 3 === 0 ? 45 : 3,
     });
   }
   return rows;
 }
 
-async function fetchDistrict(district) {
-  const params = new URLSearchParams({
-    latitude: district.lat, longitude: district.lon,
-    hourly: 'temperature_2m,temperature_850hPa,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,weather_code',
-    wind_speed_unit: 'ms', timezone: 'Asia/Almaty', past_days: '1', forecast_days: '3',
+function multiLocationParams(extra = {}) {
+  return new URLSearchParams({
+    latitude: DISTRICTS.map((district) => district.lat).join(','),
+    longitude: DISTRICTS.map((district) => district.lon).join(','),
+    hourly: FORECAST_FIELDS.join(','),
+    wind_speed_unit: 'ms',
+    timezone: 'Asia/Almaty',
+    past_hours: '24',
+    forecast_hours: '48',
+    ...extra,
   });
-  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
-  if (!response.ok) throw new Error(`Weather API returned ${response.status}`);
-  const data = await response.json();
-  return analyseForecast(district, rowsFromHourly(data.hourly));
+}
+
+async function fetchJson(url, label) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${label} returned ${response.status}`);
+  return response.json();
+}
+
+async function fetchDeterministicForecasts() {
+  const params = multiLocationParams();
+  const data = await fetchJson(`https://api.open-meteo.com/v1/forecast?${params}`, 'Weather API');
+  const locations = Array.isArray(data) ? data : [data];
+  if (locations.length !== DISTRICTS.length) throw new Error('Weather API returned an unexpected location count');
+  return locations.map((location, index) => analyseForecast(DISTRICTS[index], rowsFromHourly(location.hourly)));
+}
+
+async function fetchEnsembleForecasts() {
+  const params = new URLSearchParams({
+    ...Object.fromEntries(multiLocationParams({ models: ENSEMBLE_MODEL })),
+  });
+  const data = await fetchJson(`https://ensemble-api.open-meteo.com/v1/ensemble?${params}`, 'Ensemble API');
+  const locations = Array.isArray(data) ? data : [data];
+  if (locations.length !== DISTRICTS.length) throw new Error('Ensemble API returned an unexpected location count');
+  return locations.map((location, index) => analyseEnsemble(DISTRICTS[index], location.hourly));
 }
 
 function strongestFactors(factors) {
@@ -145,8 +198,22 @@ function renderDetails(result) {
   $('risk-score').textContent = score; $('risk-badge').textContent = levelLabel(score); $('risk-badge').className = `risk-badge ${risk}`;
   $('risk-meter-fill').style.width = `${score}%`; $('risk-meter-fill').style.background = color;
   $('what-text').textContent = whatText(result); $('when-text').textContent = whenText(result);
-  $('confidence-text').textContent = `${result.confidence}% data-and-signal confidence. Prototype heuristic; not yet calibrated on incident records.`;
-  $('confidence-fill').style.width = `${result.confidence}%`; $('action-text').textContent = actionText(score);
+  if (result.ensemble) {
+    const { memberCount, percentages, elevatedPercent, highPercent } = result.ensemble;
+    $('confidence-text').textContent = `${memberCount} ECMWF scenarios: ${Math.round(elevatedPercent)}% reach watch or high risk; ${Math.round(highPercent)}% reach high risk.`;
+    $('ensemble-low').style.width = `${percentages.low}%`;
+    $('ensemble-watch').style.width = `${percentages.medium}%`;
+    $('ensemble-high').style.width = `${percentages.high}%`;
+    $('ensemble-low-label').textContent = `${Math.round(percentages.low)}%`;
+    $('ensemble-watch-label').textContent = `${Math.round(percentages.medium)}%`;
+    $('ensemble-high-label').textContent = `${Math.round(percentages.high)}%`;
+    $('ensemble-bar').setAttribute('aria-label', `${Math.round(percentages.low)} percent low, ${Math.round(percentages.medium)} percent watch, ${Math.round(percentages.high)} percent high across ${memberCount} scenarios`);
+  } else {
+    $('confidence-text').textContent = 'The ensemble feed is unavailable. No confidence percentage is claimed from the deterministic forecast alone.';
+    ['ensemble-low', 'ensemble-watch', 'ensemble-high'].forEach((id) => { $(id).style.width = '0'; });
+    ['ensemble-low-label', 'ensemble-watch-label', 'ensemble-high-label'].forEach((id) => { $(id).textContent = '--'; });
+  }
+  $('action-text').textContent = actionText(score);
 }
 
 function renderChart(result) {
@@ -182,13 +249,27 @@ function renderAll() {
 async function loadForecasts() {
   $('refresh-btn').classList.add('spinning'); $('status-banner').hidden = true;
   try {
-    const results = await Promise.all(DISTRICTS.map(fetchDistrict));
+    const results = await fetchDeterministicForecasts();
+    let ensembleWarning = '';
+    try {
+      const ensembles = await fetchEnsembleForecasts();
+      results.forEach((result, index) => { result.ensemble = ensembles[index]; });
+    } catch (ensembleError) {
+      console.warn('Ensemble forecast unavailable.', ensembleError);
+      ensembleWarning = 'The live forecast loaded, but the 51-member ensemble feed is unavailable. Confidence percentages are hidden rather than replaced with a heuristic.';
+    }
     results.forEach((result) => state.forecasts.set(result.district.id, result)); state.demo = false;
     $('updated-at').textContent = `Updated ${new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(new Date())}`;
+    if (ensembleWarning) { $('status-banner').textContent = ensembleWarning; $('status-banner').hidden = false; }
   } catch (error) {
     console.warn('Live forecast unavailable; using demo data.', error); state.demo = true;
-    DISTRICTS.forEach((district, i) => state.forecasts.set(district.id, analyseForecast(district, demoRows(district, i))));
-    $('status-banner').textContent = 'Live weather is unavailable. Showing a clearly marked demonstration forecast so the interface remains testable.';
+    DISTRICTS.forEach((district, districtIndex) => {
+      const result = analyseForecast(district, demoRows(district, districtIndex));
+      const demoMembers = ENSEMBLE_MEMBER_SUFFIXES.map((_, memberIndex) => analyseForecast(district, demoRows(district, districtIndex, memberIndex)));
+      result.ensemble = summarizeEnsemble(demoMembers, 'Demonstration ensemble');
+      state.forecasts.set(district.id, result);
+    });
+    $('status-banner').textContent = 'Live weather is unavailable. Showing a clearly marked demonstration ensemble so the interface remains testable; these percentages are not a live forecast.';
     $('status-banner').hidden = false; $('updated-at').textContent = 'Demo forecast';
   } finally { $('refresh-btn').classList.remove('spinning'); renderAll(); }
 }

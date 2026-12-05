@@ -4,7 +4,7 @@
 
 Built for AIH 2026, "Carbon Monoxide" case.
 
-> Status: in development. Sections marked *(planned)* describe work that is not built yet.
+> Status: the web dashboard and 51-member ensemble confidence are implemented in `web/`. Sections marked *(planned)* describe work assigned to the remaining components.
 
 ## The problem
 
@@ -22,7 +22,7 @@ For every district and every night, the system answers the four questions of the
 |---|---|
 | **What is happening** | Warm air above cold air (inversion) + thaw of +9 °C in 24 h |
 | **When it turns dangerous** | Tonight 22:00–06:00 |
-| **How reliable** | 38 of 50 forecast scenarios agree → 76% confidence |
+| **How reliable** | 39 of 51 forecast scenarios reach watch or high risk → 76% ensemble probability |
 | **What to do** | Don't close the stove damper, ventilate before sleep, test your CO alarm |
 
 ## How it works
@@ -58,7 +58,7 @@ Stack-effect draft (Pa), where `h` is the chimney height (default 5 m), `P` is t
 - **Appliance coefficient**: stove or open-chamber gas appliance = 1.0; closed-chamber (turbo) boiler = 0.4.
 - **Night index** = the maximum over 20:00–08:00. Levels: 0–34 green, 35–59 yellow, 60+ red.
 - **Danger window** = the first and last hour with an index above 60.
-- **Confidence** = the share of ensemble scenarios in which the night is also red.
+- **Ensemble probability** = the share of 51 ECMWF IFS scenarios whose 48-hour peak is green (0–34), watch (35–59), or high (60+). The dashboard reports both `watch + high` and `high` probabilities; it never substitutes a heuristic when the ensemble feed is unavailable.
 - **Alert rule**: an alert is sent only if the night is red **and** confidence is at least 60%. This keeps alert fatigue low.
 
 The weights and appliance coefficients are expert priors. They were fixed in a commit before the backtest was run, so they are not fitted to the answer. The next step is calibration on Emergency Department incident data.
@@ -80,6 +80,7 @@ Results will be saved to `model/backtest_results.json` and shown on the dashboar
 | `data/` | Weather client (`weather.py`), district points (`districts.csv`), incident database (`incidents.csv`, `case_control.csv`), API cache |
 | `model/` | Risk index (`index.py`), backtest (`backtest.py`), results |
 | `app/` | Streamlit dashboard (`app.py`): district map, risk card, "why" chart, Emergency Dept view, replay, backtest |
+| `web/` | **Implemented foundation:** responsive district dashboard, live 48-hour forecast, 51-member ECMWF ensemble distribution, transparent factors and safety actions |
 | `bot/` | Telegram bot: subscription by district, appliance and language (EN / RU / KZ) |
 | `hardware/` | CO sensor prototype *(optional)* |
 
@@ -93,14 +94,22 @@ All components share one JSON contract per district and night:
   "night_index": 72,
   "level": "red",
   "window": ["2026-12-06T22:00", "2026-12-07T05:00"],
-  "confidence": 0.76,
+  "ensemble": {"members": 51, "low": 0.24, "watch": 0.61, "high": 0.15, "elevated": 0.76},
   "factors": {"draft": 0.6, "thaw": 0.9, "inv": 0.8, "fog": 0, "gust": 0, "frost": 0},
   "what": "Inversion + thaw of +9 °C in 24 h",
   "action": "Don't close the stove damper, ventilate before sleep, test your CO alarm"
 }
 ```
 
-## Getting started *(planned)*
+## Getting started
+
+The implemented foundation is dependency-free. Open `web/index.html` directly or serve the repository locally:
+
+```bash
+npx --yes serve .
+```
+
+The remaining Python services are planned:
 
 ```bash
 pip install -r requirements.txt

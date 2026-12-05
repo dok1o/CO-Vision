@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#091410">
-  <meta name="description" content="SafeDraft — 48-hour carbon monoxide weather-risk outlook for Almaty.">
-  <title>SafeDraft · Almaty CO Risk</title>
+  <meta name="description" content="CO-Vision — 48-hour carbon monoxide weather-risk outlook for Almaty.">
+  <title>CO-Vision · Almaty CO Risk</title>
   <link rel="preconnect" href="https://api.open-meteo.com">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="SafeDraft home">
+      <a class="brand" href="#" aria-label="CO-Vision home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 34 34"><path d="M17 3 29 9v8c0 7.4-4.8 12.2-12 14C9.8 29.2 5 24.4 5 17V9l12-6Z"/><path d="M11 19c2-4.4 4.2 1.6 6-3.2 1.7-4.5 4 2.5 6-2.8"/></svg>
         </span>
-        <span>SafeDraft</span>
+        <span>CO-Vision</span>
       </a>
       <div class="topbar-meta">
-        <span class="live-pill"><i></i> LIVE WEATHER</span>
+        <span class="live-pill"><i></i> 51-MEMBER ENSEMBLE</span>
         <span id="updated-at">Updating…</span>
         <button id="refresh-btn" class="icon-button" type="button" aria-label="Refresh forecast" title="Refresh forecast">
           <svg viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5M6.1 9a7 7 0 0 1 11.2-2.2L20 10M4 14l2.7 3.2A7 7 0 0 0 17.9 15"/></svg>
@@ -32,7 +32,7 @@
         <div>
           <p class="eyebrow">ALMATY · 48-HOUR OUTLOOK</p>
           <h1>Will your chimney<br><em>draw tonight?</em></h1>
-          <p class="hero-copy">Weather can weaken a working chimney before carbon monoxide reaches the room. SafeDraft turns the forecast into an early, explainable warning.</p>
+          <p class="hero-copy">Weather can weaken a working chimney before carbon monoxide reaches the room. CO-Vision turns the forecast into an early, explainable warning.</p>
         </div>
         <div class="city-summary" aria-live="polite">
           <div class="summary-ring" id="summary-ring"><span id="city-risk-number">--</span><small>/ 100</small></div>
@@ -108,7 +108,20 @@
             </section>
             <section class="answer-card">
               <span class="answer-icon">03</span>
-              <div><h3>How reliable?</h3><p id="confidence-text">Checking data completeness…</p><div class="confidence-bar"><i id="confidence-fill"></i></div></div>
+              <div class="ensemble-card-content">
+                <h3>How reliable?</h3>
+                <p id="confidence-text">Loading 51 ECMWF weather scenarios…</p>
+                <div class="ensemble-bar" id="ensemble-bar" aria-label="Ensemble risk distribution">
+                  <i class="ensemble-low" id="ensemble-low"></i>
+                  <i class="ensemble-watch" id="ensemble-watch"></i>
+                  <i class="ensemble-high" id="ensemble-high"></i>
+                </div>
+                <div class="ensemble-legend" id="ensemble-legend">
+                  <span><i class="dot low"></i><b id="ensemble-low-label">--</b> low</span>
+                  <span><i class="dot medium"></i><b id="ensemble-watch-label">--</b> watch</span>
+                  <span><i class="dot high"></i><b id="ensemble-high-label">--</b> high</span>
+                </div>
+              </div>
             </section>
             <section class="answer-card action-card">
               <span class="answer-icon">04</span>
@@ -135,7 +148,7 @@
       </section>
 
       <footer>
-        <div><strong>SafeDraft</strong><span>Weather-based early warning prototype</span></div>
+        <div><strong>CO-Vision</strong><span>Weather-based early warning prototype</span></div>
         <p>Forecast data: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. This prototype estimates weather-related chimney-draft risk; it does not detect CO and does not replace a certified alarm or emergency guidance.</p>
       </footer>
     </main>
