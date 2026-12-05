@@ -25,9 +25,14 @@ Open http://localhost:8000. Push works on `localhost` without HTTPS.
 
 Push needs HTTPS on any address other than localhost. Use a tunnel:
 
-```bash
-ngrok http 8000                  # set PUBLIC_URL in .env to the https URL it prints
+Use the free **static** ngrok domain (dashboard.ngrok.com → Domains), not a random URL. Push subscriptions are bound to the site's address, so a URL that changes on every restart breaks all subscriptions.
+
+```powershell
+# once: put NGROK_DOMAIN=<your-domain>.ngrok-free.app into .env
+.\scripts\start-demo.ps1        # starts the server + bot and the tunnel
 ```
+
+The free plan shows an ngrok warning page on the first visit from each browser: press **Visit Site**. Push notifications themselves do not go through ngrok.
 
 - **Android / Windows / macOS** (Chrome, Edge, Firefox): open the URL, tap **Enable alerts**, allow notifications.
 - **iPhone** (iOS 16.4+): Share → **Add to Home Screen**, open CO-Vision from the Home Screen, then enable alerts.
