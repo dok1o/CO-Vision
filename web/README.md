@@ -25,7 +25,7 @@ Then open the local URL printed in the terminal.
 - 48-hour risk timeline and transparent factor contributions.
 - Automatic live refresh every 30 minutes, plus a manual refresh control and countdown.
 - Complete English, Russian and Kazakh interface; the selected language is saved locally.
-- Automatic demonstration fallback if the weather API is unavailable.
+- The latest successful real forecast is cached locally. If the network fails, the dashboard shows that forecast with its saved time; synthetic demonstration data is used only when no real cache exists yet.
 - Responsive layout for a laptop, tablet, or phone.
 
 ## Risk model

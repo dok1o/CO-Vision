@@ -1033,7 +1033,7 @@ const COPY = {
     updated: 'Updated {time}', peakAt: '{district} peaks {time}', noElevated: 'No elevated weather-risk window is expected in the next 48 hours.', dangerWindow: '{level} window: {start}–{end}. Peak at {peak}.',
     noStrongDriver: 'No strong weather driver is present. Chimney draft should remain comparatively stable.',
     confidence: '{count} ECMWF scenarios: {elevated}% reach watch or high risk; {high}% reach high risk.', confidenceUnavailable: 'The ensemble feed is unavailable. No confidence percentage is claimed.',
-    ensembleWarning: 'The live forecast loaded, but the 51-member ensemble feed is unavailable. Confidence percentages are hidden.', demoWarning: 'Live weather is unavailable. Demonstration data is shown and must not be treated as a live forecast.',
+    ensembleWarning: 'The live forecast loaded, but the 51-member ensemble feed is unavailable. Confidence percentages are hidden.', offlineWarning: 'Offline — last updated {time}', demoWarning: 'No saved forecast is available. Demonstration data is shown and must not be treated as a live forecast.',
     mapUnavailable: 'The interactive map could not load. Check the connection and refresh the page.',
     actionLow: 'Keep your certified CO alarm active and maintain normal ventilation. Continue routine chimney and appliance checks.',
     actionWatch: 'Check the chimney and CO alarm, ventilate the room, and never close the damper while fuel is still burning.',
@@ -1057,7 +1057,7 @@ const COPY = {
     updated: 'Обновлено в {time}', peakAt: 'Пик: {district}, {time}', noElevated: 'В ближайшие 48 часов повышенного погодного риска не ожидается.', dangerWindow: 'Период «{level}»: {start}–{end}. Пик в {peak}.',
     noStrongDriver: 'Сильных погодных факторов нет. Тяга дымохода должна оставаться относительно стабильной.',
     confidence: '51 сценарий ECMWF: {elevated}% достигают жёлтого или красного уровня; {high}% — красного.', confidenceUnavailable: 'Ансамблевый прогноз недоступен. Процент уверенности не рассчитывается.',
-    ensembleWarning: 'Основной прогноз загружен, но ансамбль из 51 сценария недоступен. Проценты уверенности скрыты.', demoWarning: 'Живые погодные данные недоступны. Показаны демонстрационные данные — их нельзя считать реальным прогнозом.',
+    ensembleWarning: 'Основной прогноз загружен, но ансамбль из 51 сценария недоступен. Проценты уверенности скрыты.', offlineWarning: 'Офлайн — последние данные на {time}', demoWarning: 'Сохранённого прогноза нет. Показаны демонстрационные данные — их нельзя считать реальным прогнозом.',
     mapUnavailable: 'Интерактивная карта не загрузилась. Проверьте подключение и обновите страницу.',
     actionLow: 'Держите сертифицированный датчик CO включённым и поддерживайте обычную вентиляцию. Регулярно проверяйте дымоход и оборудование.',
     actionWatch: 'Проверьте дымоход и датчик CO, проветрите помещение и не закрывайте заслонку, пока топливо продолжает гореть.',
@@ -1081,7 +1081,7 @@ const COPY = {
     updated: '{time} жаңартылды', peakAt: 'Шың: {district}, {time}', noElevated: 'Келесі 48 сағатта жоғары ауа райы қаупі күтілмейді.', dangerWindow: '«{level}» кезеңі: {start}–{end}. Шың уақыты: {peak}.',
     noStrongDriver: 'Күшті ауа райы факторы жоқ. Мұржа тартуы салыстырмалы түрде тұрақты болуы тиіс.',
     confidence: 'ECMWF-тің 51 сценарийі: {elevated}% сары немесе қызыл деңгейге, {high}% қызыл деңгейге жетеді.', confidenceUnavailable: 'Ансамбль болжамы қолжетімсіз. Сенімділік пайызы есептелмейді.',
-    ensembleWarning: 'Негізгі болжам жүктелді, бірақ 51 сценарийлік ансамбль қолжетімсіз. Сенімділік пайызы жасырылды.', demoWarning: 'Нақты ауа райы деректері қолжетімсіз. Демонстрациялық деректер көрсетілді — оларды нақты болжам деп қабылдамаңыз.',
+    ensembleWarning: 'Негізгі болжам жүктелді, бірақ 51 сценарийлік ансамбль қолжетімсіз. Сенімділік пайызы жасырылды.', offlineWarning: 'Офлайн — соңғы деректер {time}', demoWarning: 'Сақталған болжам жоқ. Демонстрациялық деректер көрсетілді — оларды нақты болжам деп қабылдамаңыз.',
     mapUnavailable: 'Интерактивті карта жүктелмеді. Байланысты тексеріп, бетті жаңартыңыз.',
     actionLow: 'Сертификатталған CO датчигін қосулы ұстаңыз және қалыпты желдетуді сақтаңыз. Мұржа мен жабдықты тұрақты тексеріңіз.',
     actionWatch: 'Мұржа мен CO датчигін тексеріңіз, бөлмені желдетіңіз және отын жанып жатқанда жапқышты жаппаңыз.',
@@ -1101,6 +1101,7 @@ const DEVICES = {
   closed_chamber: { flueTemperature: 120, multiplier: 0.4 },
 };
 const ENSEMBLE_MODEL = 'ecmwf_ifs025';
+const FORECAST_CACHE_KEY = 'co-vision-live-forecast-v1';
 const ENSEMBLE_MEMBER_SUFFIXES = ['', ...Array.from({ length: 50 }, (_, index) => `_member${String(index + 1).padStart(2, '0')}`)];
 const REFRESH_INTERVAL_MS = 30 * 60 * 1000;
 const browserLocation = typeof location === 'undefined' ? { search: '' } : location;
@@ -1109,10 +1110,10 @@ const browserSession = typeof sessionStorage === 'undefined' ? { getItem: () => 
 const query = new URLSearchParams(browserLocation.search), requestedLanguage = query.get('lang'), requestedView = query.get('view');
 const state = {
   forecasts: new Map(), selected: 'bostandyk', device: 'open_chamber', activeView: requestedView === 'emergency' ? 'emergency' : 'overview', language: COPY[requestedLanguage] ? requestedLanguage : (browserStorage.getItem('co-vision-language') || 'en'), demo: false,
-  deterministicRows: [], ensembleRows: [],
+  deterministicRows: [], ensembleRows: [], cachedEnsembles: {},
   alertSending: false, alertStatusKey: null, alertStatusVars: {}, alertStatusClass: '',
   loading: false, lastUpdated: null, nextRefreshAt: null, refreshTimer: null, countdownTimer: null,
-  map: null, geoLayer: null, districtLayers: new Map(), bannerKey: null,
+  map: null, geoLayer: null, districtLayers: new Map(), bannerKey: null, bannerVars: {},
 };
 const $ = (id) => document.getElementById(id);
 
@@ -1235,11 +1236,30 @@ async function fetchEnsembleForecasts() {
   return locations.map((location) => ENSEMBLE_MEMBER_SUFFIXES.map((suffix) => rowsFromHourly(location.hourly, suffix)));
 }
 
+function buildCachedEnsembles() {
+  if (state.ensembleRows.length !== DISTRICTS.length) return {};
+  return Object.fromEntries(Object.keys(DEVICES).map((device) => [device, DISTRICTS.map((district, index) => analyseEnsemble(district, state.ensembleRows[index], device))]));
+}
+function saveForecastCache(savedAt) {
+  const payload = { version: 1, savedAt: savedAt.toISOString(), deterministicRows: state.deterministicRows, ensembleSummaries: state.cachedEnsembles };
+  try { browserStorage.setItem(FORECAST_CACHE_KEY, JSON.stringify(payload)); }
+  catch (error) { console.warn('Forecast cache could not be saved', error); }
+}
+function loadForecastCache() {
+  try {
+    const raw = browserStorage.getItem(FORECAST_CACHE_KEY); if (!raw) return null;
+    const cache = JSON.parse(raw), savedAt = new Date(cache.savedAt);
+    if (cache.version !== 1 || !Number.isFinite(savedAt.getTime()) || !Array.isArray(cache.deterministicRows) || cache.deterministicRows.length !== DISTRICTS.length) return null;
+    return { savedAt, deterministicRows: cache.deterministicRows, ensembleSummaries: cache.ensembleSummaries || {} };
+  } catch (error) { console.warn('Forecast cache could not be read', error); return null; }
+}
+
 function rebuildForecasts() {
   state.forecasts.clear();
   DISTRICTS.forEach((district, index) => {
     const result = analyseForecast(district, state.deterministicRows[index], state.device);
     if (state.ensembleRows[index]) result.ensemble = analyseEnsemble(district, state.ensembleRows[index], state.device);
+    else if (state.cachedEnsembles[state.device]?.[index]) result.ensemble = state.cachedEnsembles[state.device][index];
     state.forecasts.set(district.id, result);
   });
 }
@@ -1443,7 +1463,7 @@ function renderAll() {
 function renderBanner() {
   const banner = $('status-banner');
   if (!state.bannerKey) { banner.hidden = true; return; }
-  banner.textContent = tr(state.bannerKey); banner.hidden = false;
+  banner.textContent = tr(state.bannerKey, state.bannerVars); banner.hidden = false;
 }
 function updateCountdown() {
   if (!state.nextRefreshAt) { $('countdown').textContent = '30:00'; return; }
@@ -1458,19 +1478,26 @@ function scheduleRefresh() {
 
 async function loadForecasts({ silent = false } = {}) {
   if (state.loading) return;
-  state.loading = true; $('refresh-btn').classList.add('loading'); if (!silent) { state.bannerKey = null; renderBanner(); }
+  state.loading = true; $('refresh-btn').classList.add('loading'); if (!silent) { state.bannerKey = null; state.bannerVars = {}; renderBanner(); }
   try {
-    state.deterministicRows = await fetchDeterministicForecasts(); state.ensembleRows = []; state.bannerKey = null;
+    state.deterministicRows = await fetchDeterministicForecasts(); state.ensembleRows = []; state.cachedEnsembles = {}; state.bannerKey = null; state.bannerVars = {};
     try { state.ensembleRows = await fetchEnsembleForecasts(); }
     catch (error) { console.warn('Ensemble unavailable', error); state.bannerKey = 'ensembleWarning'; }
-    rebuildForecasts(); state.demo = false;
+    state.cachedEnsembles = buildCachedEnsembles(); rebuildForecasts(); state.demo = false; state.lastUpdated = new Date(); saveForecastCache(state.lastUpdated);
   } catch (error) {
-    console.warn('Live data unavailable', error); state.demo = true; state.bannerKey = 'demoWarning';
-    state.deterministicRows = DISTRICTS.map((_, districtIndex) => demoRows(districtIndex));
-    state.ensembleRows = DISTRICTS.map((_, districtIndex) => ENSEMBLE_MEMBER_SUFFIXES.map((__, memberIndex) => demoRows(districtIndex, memberIndex)));
-    rebuildForecasts();
+    console.warn('Live data unavailable', error);
+    const cache = loadForecastCache();
+    if (cache) {
+      state.deterministicRows = cache.deterministicRows; state.ensembleRows = []; state.cachedEnsembles = cache.ensembleSummaries; state.lastUpdated = cache.savedAt; state.demo = false;
+      state.bannerKey = 'offlineWarning'; state.bannerVars = { time: formatClock(cache.savedAt) }; rebuildForecasts();
+    } else {
+      state.demo = true; state.bannerKey = 'demoWarning'; state.bannerVars = {}; state.lastUpdated = new Date();
+      state.deterministicRows = DISTRICTS.map((_, districtIndex) => demoRows(districtIndex));
+      state.ensembleRows = DISTRICTS.map((_, districtIndex) => ENSEMBLE_MEMBER_SUFFIXES.map((__, memberIndex) => demoRows(districtIndex, memberIndex)));
+      state.cachedEnsembles = {}; rebuildForecasts();
+    }
   } finally {
-    state.lastUpdated = new Date(); state.loading = false; $('refresh-btn').classList.remove('loading'); renderBanner(); renderAll(); scheduleRefresh();
+    state.loading = false; $('refresh-btn').classList.remove('loading'); renderBanner(); renderAll(); scheduleRefresh();
   }
 }
 
