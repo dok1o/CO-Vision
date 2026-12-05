@@ -27,7 +27,13 @@ Then open the local URL printed in the terminal.
 
 ## Risk model
 
-The prototype combines five transparent weather factors: weakened chimney draft, rapid thaw, temperature inversion, fog/high humidity, and strong gusts. The same index is evaluated independently for the control run and 50 perturbed ECMWF IFS 0.25° members. The dashboard reports the percentage of 51 scenarios whose 48-hour peak is low (0–34), watch (35–59), or high (60+), plus the combined watch-or-high probability.
+The prototype uses the same six-factor formula as `model/index.py`: weakened chimney draft (0.30), rapid thaw (0.20), temperature inversion (0.20), fog/high humidity (0.10), strong gusts (0.10), and consecutive severe-frost days (0.10). The frost factor is the number of consecutive completed days with a minimum below −15 °C, divided by three and clipped to one. The same index is evaluated independently for the control run and 50 perturbed ECMWF IFS 0.25° members. The dashboard reports the percentage of 51 scenarios whose 48-hour peak is low (0–34), watch (35–59), or high (60+), plus the combined watch-or-high probability.
+
+Run the shared-formula regression fixture with:
+
+```powershell
+node scripts/check_model_parity.cjs
+```
 
 The ensemble probability measures weather-model uncertainty. It is not incident-forecast accuracy: the expert weights still need calibration and backtesting against real poisoning records. The dashboard does not measure carbon monoxide and does not replace a certified CO alarm.
 

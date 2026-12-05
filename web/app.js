@@ -27,8 +27,8 @@ const COPY = {
     actionLow: 'Keep your certified CO alarm active and maintain normal ventilation. Continue routine chimney and appliance checks.',
     actionWatch: 'Check the chimney and CO alarm, ventilate the room, and never close the damper while fuel is still burning.',
     actionHigh: 'Ventilate before sleep, keep the damper open while fuel is burning, and test your CO alarm. If an alarm sounds or anyone feels unwell, leave immediately and call 112.',
-    factors: { draft: 'Weak draft', thaw: 'Rapid thaw', inversion: 'Inversion', fog: 'Fog / humidity', gust: 'Wind gusts' },
-    factorPhrases: { draft: 'warmer outdoor air is weakening chimney draft', thaw: 'a rapid thaw is reducing the temperature difference', inversion: 'warmer air above the city may trap emissions', fog: 'calm, humid or foggy air is limiting dispersion', gust: 'wind gusts may disturb chimney flow' },
+    factors: { draft: 'Weak draft', thaw: 'Rapid thaw', inversion: 'Inversion', fog: 'Fog / humidity', gust: 'Wind gusts', frost: 'Consecutive severe frosts' },
+    factorPhrases: { draft: 'warmer outdoor air is weakening chimney draft', thaw: 'a rapid thaw is reducing the temperature difference', inversion: 'warmer air above the city may trap emissions', fog: 'calm, humid or foggy air is limiting dispersion', gust: 'wind gusts may disturb chimney flow', frost: 'consecutive days below −15 °C may leave frost or ice in the flue' },
     joiner: ' and ',
   },
   ru: {
@@ -48,8 +48,8 @@ const COPY = {
     actionLow: 'Держите сертифицированный датчик CO включённым и поддерживайте обычную вентиляцию. Регулярно проверяйте дымоход и оборудование.',
     actionWatch: 'Проверьте дымоход и датчик CO, проветрите помещение и не закрывайте заслонку, пока топливо продолжает гореть.',
     actionHigh: 'Проветрите помещение перед сном, не закрывайте заслонку во время горения и проверьте датчик CO. При тревоге или плохом самочувствии немедленно выйдите и позвоните 112.',
-    factors: { draft: 'Ослабление тяги', thaw: 'Резкая оттепель', inversion: 'Инверсия', fog: 'Туман / влажность', gust: 'Порывы ветра' },
-    factorPhrases: { draft: 'потепление ослабляет тягу дымохода', thaw: 'резкая оттепель уменьшает разницу температур', inversion: 'тёплый слой над городом может удерживать выбросы', fog: 'штиль, высокая влажность или туман мешают рассеиванию', gust: 'порывы ветра могут нарушить тягу' },
+    factors: { draft: 'Ослабление тяги', thaw: 'Резкая оттепель', inversion: 'Инверсия', fog: 'Туман / влажность', gust: 'Порывы ветра', frost: 'Серия сильных морозов' },
+    factorPhrases: { draft: 'потепление ослабляет тягу дымохода', thaw: 'резкая оттепель уменьшает разницу температур', inversion: 'тёплый слой над городом может удерживать выбросы', fog: 'штиль, высокая влажность или туман мешают рассеиванию', gust: 'порывы ветра могут нарушить тягу', frost: 'несколько дней ниже −15 °C могли привести к обмерзанию дымохода' },
     joiner: ' и ',
   },
   kk: {
@@ -69,20 +69,23 @@ const COPY = {
     actionLow: 'Сертификатталған CO датчигін қосулы ұстаңыз және қалыпты желдетуді сақтаңыз. Мұржа мен жабдықты тұрақты тексеріңіз.',
     actionWatch: 'Мұржа мен CO датчигін тексеріңіз, бөлмені желдетіңіз және отын жанып жатқанда жапқышты жаппаңыз.',
     actionHigh: 'Ұйқы алдында бөлмені желдетіңіз, жану кезінде жапқышты жаппаңыз және CO датчигін тексеріңіз. Дабыл берілсе немесе біреу өзін жайсыз сезінсе, дереу шығып, 112-ге қоңырау шалыңыз.',
-    factors: { draft: 'Тартудың әлсіреуі', thaw: 'Күрт жылыну', inversion: 'Инверсия', fog: 'Тұман / ылғал', gust: 'Жел екпіні' },
-    factorPhrases: { draft: 'күннің жылынуы мұржа тартуын әлсіретеді', thaw: 'күрт жылыну температура айырмасын азайтады', inversion: 'қала үстіндегі жылы қабат шығарындыларды ұстап қалуы мүмкін', fog: 'тынық, ылғалды немесе тұманды ауа таралуды шектейді', gust: 'жел екпіні мұржа тартуын бұзуы мүмкін' },
+    factors: { draft: 'Тартудың әлсіреуі', thaw: 'Күрт жылыну', inversion: 'Инверсия', fog: 'Тұман / ылғал', gust: 'Жел екпіні', frost: 'Қатты аяздар қатары' },
+    factorPhrases: { draft: 'күннің жылынуы мұржа тартуын әлсіретеді', thaw: 'күрт жылыну температура айырмасын азайтады', inversion: 'қала үстіндегі жылы қабат шығарындыларды ұстап қалуы мүмкін', fog: 'тынық, ылғалды немесе тұманды ауа таралуды шектейді', gust: 'жел екпіні мұржа тартуын бұзуы мүмкін', frost: '−15 °C-тан төмен бірнеше күн мұржаның мұздануына әкелуі мүмкін' },
     joiner: ' және ',
   },
 };
 
 const COLORS = { low: '#17824f', medium: '#d89b00', high: '#c9413a', empty: '#9aa49d' };
 const FORECAST_FIELDS = ['temperature_2m', 'temperature_850hPa', 'relative_humidity_2m', 'wind_speed_10m', 'wind_gusts_10m', 'weather_code'];
+const RISK_WEIGHTS = { draft: .30, thaw: .20, inversion: .20, fog: .10, gust: .10, frost: .10 };
 const ENSEMBLE_MODEL = 'ecmwf_ifs025';
 const ENSEMBLE_MEMBER_SUFFIXES = ['', ...Array.from({ length: 50 }, (_, index) => `_member${String(index + 1).padStart(2, '0')}`)];
 const REFRESH_INTERVAL_MS = 30 * 60 * 1000;
-const requestedLanguage = new URLSearchParams(location.search).get('lang');
+const browserLocation = typeof location === 'undefined' ? { search: '' } : location;
+const browserStorage = typeof localStorage === 'undefined' ? { getItem: () => null, setItem: () => {} } : localStorage;
+const requestedLanguage = new URLSearchParams(browserLocation.search).get('lang');
 const state = {
-  forecasts: new Map(), selected: 'bostandyk', language: COPY[requestedLanguage] ? requestedLanguage : (localStorage.getItem('co-vision-language') || 'en'), demo: false,
+  forecasts: new Map(), selected: 'bostandyk', language: COPY[requestedLanguage] ? requestedLanguage : (browserStorage.getItem('co-vision-language') || 'en'), demo: false,
   loading: false, lastUpdated: null, nextRefreshAt: null, refreshTimer: null, countdownTimer: null,
   map: null, geoLayer: null, districtLayers: new Map(), bannerKey: null,
 };
@@ -105,18 +108,39 @@ function formatClock(date) { return new Intl.DateTimeFormat(locale(), { hour: '2
 function draftPressure(tempC, flueC = 120, height = 5, pressure = 92000) {
   return 0.0342 * pressure * height * (1 / (tempC + 273.15) - 1 / (flueC + 273.15));
 }
-function scoreHour(row, temp24hAgo) {
+function scoreHour(row, temp24hAgo, frostDays = 0) {
   const temp = Number(row.temperature_2m), t850 = Number(row.temperature_850hPa), rh = Number(row.relative_humidity_2m);
   const wind = Number(row.wind_speed_10m), gust = Number(row.wind_gusts_10m), code = Number(row.weather_code);
   const factors = {
     draft: clamp(1 - draftPressure(temp) / draftPressure(-10)),
     thaw: clamp((temp - temp24hAgo) / 8),
     inversion: Number.isFinite(t850) ? clamp((t850 - temp) / 5) : 0,
-    fog: (code === 45 || code === 48 || (rh > 94 && wind < 2.2)) ? 1 : clamp((rh - 82) / 18) * clamp((4 - wind) / 4),
+    fog: (code === 45 || code === 48 || (rh > 95 && wind < 2)) ? 1 : 0,
     gust: clamp((gust - 10) / 10),
+    frost: clamp(frostDays / 3),
   };
-  const weights = { draft: .32, thaw: .21, inversion: .22, fog: .13, gust: .12 };
-  return { score: Math.round(100 * Object.keys(weights).reduce((sum, key) => sum + weights[key] * factors[key], 0)), factors };
+  const score = 100 * Object.keys(RISK_WEIGHTS).reduce((sum, key) => sum + RISK_WEIGHTS[key] * factors[key], 0);
+  return { score: Math.round(score * 1e10) / 1e10, factors };
+}
+function shiftDate(dateString, days) {
+  const date = new Date(`${dateString}T00:00:00Z`); date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+function frostRunForDate(rows, dateString) {
+  const temperaturesByDate = new Map();
+  rows.forEach((row) => {
+    const day = String(row.time).slice(0, 10), temp = Number(row.temperature_2m);
+    if (!Number.isFinite(temp)) return;
+    if (!temperaturesByDate.has(day)) temperaturesByDate.set(day, []);
+    temperaturesByDate.get(day).push(temp);
+  });
+  let count = 0;
+  for (let offset = 1; offset <= 3; offset += 1) {
+    const temperatures = temperaturesByDate.get(shiftDate(dateString, -offset));
+    if (!temperatures || temperatures.length < 24 || Math.min(...temperatures) >= -15) break;
+    count += 1;
+  }
+  return count;
 }
 function rowsFromHourly(hourly, memberSuffix = '') {
   return hourly.time.map((time, index) => Object.fromEntries([['time', time], ...FORECAST_FIELDS.map((key) => [key, hourly[`${key}${memberSuffix}`]?.[index] ?? null])]));
@@ -127,7 +151,8 @@ function analyseForecast(district, rows) {
   const futureStart = match < 0 ? Math.min(24, rows.length - 1) : match;
   const future = rows.slice(futureStart, futureStart + 48).map((row, idx) => {
     const ago = rows[Math.max(0, futureStart + idx - 24)]?.temperature_2m ?? row.temperature_2m;
-    return { ...row, ...scoreHour(row, ago) };
+    const frostDays = frostRunForDate(rows, String(row.time).slice(0, 10));
+    return { ...row, ...scoreHour(row, ago, frostDays) };
   });
   if (!future.length) throw new Error('No future forecast hours returned');
   const peak = future.reduce((best, row) => row.score > best.score ? row : best, future[0]);
@@ -144,8 +169,8 @@ function analyseEnsemble(district, hourly) {
 }
 
 function demoRows(districtIndex, memberIndex = 0) {
-  const rows = [], start = new Date(); start.setMinutes(0, 0, 0); start.setHours(start.getHours() - 24);
-  for (let i = 0; i < 72; i++) {
+  const rows = [], start = new Date(); start.setMinutes(0, 0, 0); start.setHours(start.getHours() - 96);
+  for (let i = 0; i < 144; i++) {
     const date = new Date(start.getTime() + i * 3600000), localHour = date.getHours();
     const night = Math.cos((localHour - 4) / 24 * Math.PI * 2), wave = Math.sin((i + districtIndex * 2) / 8);
     const perturbation = memberIndex ? Math.sin((i + memberIndex * 1.7) / 6) * 1.2 + (memberIndex - 25) * .035 : 0;
@@ -156,7 +181,7 @@ function demoRows(districtIndex, memberIndex = 0) {
 }
 
 function multiLocationParams(extra = {}) {
-  return new URLSearchParams({ latitude: DISTRICTS.map((d) => d.lat).join(','), longitude: DISTRICTS.map((d) => d.lon).join(','), hourly: FORECAST_FIELDS.join(','), wind_speed_unit: 'ms', timezone: 'Asia/Almaty', past_hours: '24', forecast_hours: '48', ...extra });
+  return new URLSearchParams({ latitude: DISTRICTS.map((d) => d.lat).join(','), longitude: DISTRICTS.map((d) => d.lon).join(','), hourly: FORECAST_FIELDS.join(','), wind_speed_unit: 'ms', timezone: 'Asia/Almaty', past_days: '4', forecast_days: '3', ...extra });
 }
 async function fetchJson(url, label) { const response = await fetch(url); if (!response.ok) throw new Error(`${label} returned ${response.status}`); return response.json(); }
 async function fetchDeterministicForecasts() {
@@ -183,7 +208,7 @@ function applyTranslations() {
 }
 function setLanguage(language) {
   if (!COPY[language]) return;
-  state.language = language; localStorage.setItem('co-vision-language', language); applyTranslations();
+  state.language = language; browserStorage.setItem('co-vision-language', language); applyTranslations();
 }
 function populateDistrictSelect() {
   const select = $('district-select');
@@ -261,7 +286,7 @@ function actionText(score) { return tr(score >= 60 ? 'actionHigh' : score >= 35 
 
 function renderDetails(result) {
   const score = result.peak.score, risk = level(score);
-  $('risk-score').textContent = score; $('risk-badge').textContent = levelLabel(score); $('risk-badge').className = `risk-badge ${risk}`;
+  $('risk-score').textContent = Math.round(score); $('risk-badge').textContent = levelLabel(score); $('risk-badge').className = `risk-badge ${risk}`;
   $('peak-time').textContent = formatHour(result.peak.time); $('what-text').textContent = whatText(result); $('when-text').textContent = whenText(result); $('action-text').textContent = actionText(score);
   if (result.ensemble) {
     const { memberCount, percentages, elevatedPercent, highPercent } = result.ensemble;
@@ -339,4 +364,5 @@ function init() {
   loadForecasts();
 }
 
-init();
+if (typeof document !== 'undefined') init();
+if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, draftPressure, scoreHour, frostRunForDate };
