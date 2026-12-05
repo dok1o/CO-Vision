@@ -759,6 +759,13 @@ h2 { margin: 0; font-size: 18px; line-height: 1.2; letter-spacing: -.025em; font
 .district-map-label::before { display: none; }
 
 .district-panel { display: flex; flex-direction: column; }
+.device-picker { padding: 15px 20px; border-bottom: 1px solid var(--line); background: #f8faf8; }
+.device-picker .section-label { margin-bottom: 9px; }
+.device-switch { display: grid; grid-template-columns: .8fr 1.35fr 1.55fr; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: #edf1ed; }
+.device-switch button { min-height: 38px; padding: 7px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; font-size: 9px; font-weight: 720; line-height: 1.2; }
+.device-switch button:hover { color: var(--text); background: rgba(255,255,255,.55); }
+.device-switch button.active { color: #fff; background: var(--text); box-shadow: 0 1px 3px rgba(20,35,27,.18); }
+.device-note { margin: 8px 1px 0; color: var(--muted); font-size: 9px; }
 .district-panel-head { min-height: 89px; padding: 17px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); }
 select { min-width: 220px; padding: 0 28px 5px 0; border: 0; border-bottom: 1px solid var(--line-strong); outline: none; background: transparent; color: var(--text); font-size: 20px; font-weight: 670; letter-spacing: -.025em; cursor: pointer; }
 .risk-badge { padding: 7px 9px; border-radius: 6px; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
@@ -802,7 +809,7 @@ select { min-width: 220px; padding: 0 28px 5px 0; border: 0; border-bottom: 1px 
   .summary-row { grid-template-columns: 1fr 1fr; }.summary-item { min-height: 92px; padding: 14px; border-bottom: 1px solid var(--line); }.summary-item:nth-child(2) { border-right: 0; }.summary-item:nth-child(3), .summary-item:nth-child(4) { border-bottom: 0; }
   .workspace-grid { gap: 12px; }.map-header { align-items: flex-start; flex-direction: column; }.card-header { padding: 15px; }.risk-legend { width: 100%; justify-content: space-between; }
   #district-map { height: 430px; }.map-footer { padding: 8px 12px; flex-direction: column; align-items: flex-start; }
-  .district-panel-head { padding: 15px; flex-wrap: wrap; }.detail-list { padding-inline: 15px; }.recommendation { margin-inline: -15px; padding-inline: 15px; }
+  .device-picker { padding: 14px 15px; }.device-switch { grid-template-columns: 1fr; }.device-switch button { min-height: 34px; }.district-panel-head { padding: 15px; flex-wrap: wrap; }.detail-list { padding-inline: 15px; }.recommendation { margin-inline: -15px; padding-inline: 15px; }
   .analysis-grid { gap: 12px; margin-top: 12px; }.method-note { align-items: flex-start; flex-direction: column; gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
@@ -887,6 +894,15 @@ select { min-width: 220px; padding: 0 28px 5px 0; border: 0; border-bottom: 1px 
       </article>
 
       <aside class="district-panel" aria-live="polite">
+        <div class="device-picker" aria-label="Heating appliance type">
+          <p class="section-label" data-i18n="deviceLabel">Heating appliance</p>
+          <div class="device-switch" role="group" aria-label="Heating appliance type">
+            <button type="button" data-device="stove" data-i18n="deviceStove">Stove</button>
+            <button type="button" data-device="open_chamber" data-i18n="deviceOpen">Open-chamber gas</button>
+            <button type="button" data-device="closed_chamber" data-i18n="deviceClosed">Closed-chamber (turbo)</button>
+          </div>
+          <p class="device-note" id="device-note">200 °C flue gas · ×1.0 index</p>
+        </div>
         <div class="district-panel-head">
           <div><p class="section-label" data-i18n="selectedDistrict">Selected district</p><select id="district-select" aria-label="Select district"></select></div>
           <span class="risk-badge loading" id="risk-badge">—</span>
@@ -956,6 +972,7 @@ const COPY = {
     cityStatus: 'City status', peakRisk: 'Peak risk', elevatedDistricts: 'Elevated districts', nextUpdate: 'Next update', checkingDistricts: 'Checking all districts', watchOrHigh: 'Watch or high level',
     mapLabel: 'District map', mapTitle: 'Risk across Almaty', low: 'Low', watch: 'Watch', high: 'High', mapLoading: 'Loading district boundaries…', mapHint: 'Select a district to view its forecast',
     selectedDistrict: 'Selected district', forecastPeak: '48-hour peak', whatHeading: 'What is happening?', whenHeading: 'When could it be dangerous?', reliabilityHeading: 'How reliable?', actionHeading: 'What should I do?',
+    deviceLabel: 'Heating appliance', deviceStove: 'Stove', deviceOpen: 'Open-chamber gas', deviceClosed: 'Closed-chamber (turbo)', deviceNote: '{temp} °C flue gas · ×{factor} index',
     timelineLabel: '48-hour outlook', timelineTitle: 'Risk by hour', driversLabel: 'Transparent model', driversTitle: 'Why this score?',
     methodNoteTitle: 'What this forecast means', methodNote: 'CO‑Vision estimates weather-related chimney-draft risk. It does not detect carbon monoxide and does not replace a certified CO alarm, appliance maintenance, or emergency guidance.', sources: 'Sources',
     riskLow: 'Low risk', riskWatch: 'Watch', riskHigh: 'High risk', loading: 'Loading', districtSuffix: 'District',
@@ -977,6 +994,7 @@ const COPY = {
     cityStatus: 'Статус города', peakRisk: 'Пиковый риск', elevatedDistricts: 'Районы с риском', nextUpdate: 'Следующее обновление', checkingDistricts: 'Проверяем все районы', watchOrHigh: 'Жёлтый или красный уровень',
     mapLabel: 'Карта районов', mapTitle: 'Риск по Алматы', low: 'Низкий', watch: 'Внимание', high: 'Высокий', mapLoading: 'Загружаем границы районов…', mapHint: 'Выберите район, чтобы посмотреть прогноз',
     selectedDistrict: 'Выбранный район', forecastPeak: 'Пик за 48 часов', whatHeading: 'Что происходит?', whenHeading: 'Когда может быть опасно?', reliabilityHeading: 'Насколько надёжно?', actionHeading: 'Что делать?',
+    deviceLabel: 'Тип отопительного прибора', deviceStove: 'Печь', deviceOpen: 'Газовая открытая камера', deviceClosed: 'Закрытая камера (турбо)', deviceNote: 'Газы {temp} °C · индекс ×{factor}',
     timelineLabel: 'Прогноз на 48 часов', timelineTitle: 'Риск по часам', driversLabel: 'Прозрачная модель', driversTitle: 'Из чего складывается оценка?',
     methodNoteTitle: 'Что означает этот прогноз', methodNote: 'CO‑Vision оценивает погодный риск ослабления тяги. Система не измеряет угарный газ и не заменяет сертифицированный датчик CO, обслуживание оборудования и инструкции экстренных служб.', sources: 'Источники',
     riskLow: 'Низкий риск', riskWatch: 'Внимание', riskHigh: 'Высокий риск', loading: 'Загрузка', districtSuffix: 'район',
@@ -998,6 +1016,7 @@ const COPY = {
     cityStatus: 'Қала жағдайы', peakRisk: 'Ең жоғары қауіп', elevatedDistricts: 'Қауіпті аудандар', nextUpdate: 'Келесі жаңарту', checkingDistricts: 'Барлық аудандар тексерілуде', watchOrHigh: 'Сары немесе қызыл деңгей',
     mapLabel: 'Аудандар картасы', mapTitle: 'Алматыдағы қауіп', low: 'Төмен', watch: 'Назар аудару', high: 'Жоғары', mapLoading: 'Аудан шекаралары жүктелуде…', mapHint: 'Болжамды көру үшін ауданды таңдаңыз',
     selectedDistrict: 'Таңдалған аудан', forecastPeak: '48 сағаттағы шың', whatHeading: 'Не болып жатыр?', whenHeading: 'Қай кезде қауіпті болуы мүмкін?', reliabilityHeading: 'Қаншалықты сенімді?', actionHeading: 'Не істеу керек?',
+    deviceLabel: 'Жылыту құрылғысы', deviceStove: 'Пеш', deviceOpen: 'Ашық камералы газ', deviceClosed: 'Жабық камера (турбо)', deviceNote: 'Газ температурасы {temp} °C · индекс ×{factor}',
     timelineLabel: '48 сағаттық болжам', timelineTitle: 'Сағаттық қауіп', driversLabel: 'Түсінікті модель', driversTitle: 'Баға неден құралады?',
     methodNoteTitle: 'Бұл болжам нені білдіреді', methodNote: 'CO‑Vision мұржа тартуының ауа райына байланысты әлсіреу қаупін бағалайды. Жүйе иіс газын өлшемейді және сертификатталған CO датчигін, жабдықты тексеруді немесе төтенше қызмет нұсқаулығын алмастырмайды.', sources: 'Дереккөздер',
     riskLow: 'Төмен қауіп', riskWatch: 'Назар аудару', riskHigh: 'Жоғары қауіп', loading: 'Жүктелуде', districtSuffix: 'ауданы',
@@ -1018,6 +1037,11 @@ const COPY = {
 const COLORS = { low: '#17824f', medium: '#d89b00', high: '#c9413a', empty: '#9aa49d' };
 const FORECAST_FIELDS = ['temperature_2m', 'temperature_850hPa', 'relative_humidity_2m', 'wind_speed_10m', 'wind_gusts_10m', 'weather_code'];
 const RISK_WEIGHTS = { draft: .30, thaw: .20, inversion: .20, fog: .10, gust: .10, frost: .10 };
+const DEVICES = {
+  stove: { flueTemperature: 200, multiplier: 1.0 },
+  open_chamber: { flueTemperature: 120, multiplier: 1.0 },
+  closed_chamber: { flueTemperature: 120, multiplier: 0.4 },
+};
 const ENSEMBLE_MODEL = 'ecmwf_ifs025';
 const ENSEMBLE_MEMBER_SUFFIXES = ['', ...Array.from({ length: 50 }, (_, index) => `_member${String(index + 1).padStart(2, '0')}`)];
 const REFRESH_INTERVAL_MS = 30 * 60 * 1000;
@@ -1025,7 +1049,8 @@ const browserLocation = typeof location === 'undefined' ? { search: '' } : locat
 const browserStorage = typeof localStorage === 'undefined' ? { getItem: () => null, setItem: () => {} } : localStorage;
 const requestedLanguage = new URLSearchParams(browserLocation.search).get('lang');
 const state = {
-  forecasts: new Map(), selected: 'bostandyk', language: COPY[requestedLanguage] ? requestedLanguage : (browserStorage.getItem('co-vision-language') || 'en'), demo: false,
+  forecasts: new Map(), selected: 'bostandyk', device: 'open_chamber', language: COPY[requestedLanguage] ? requestedLanguage : (browserStorage.getItem('co-vision-language') || 'en'), demo: false,
+  deterministicRows: [], ensembleRows: [],
   loading: false, lastUpdated: null, nextRefreshAt: null, refreshTimer: null, countdownTimer: null,
   map: null, geoLayer: null, districtLayers: new Map(), bannerKey: null,
 };
@@ -1048,18 +1073,20 @@ function formatClock(date) { return new Intl.DateTimeFormat(locale(), { hour: '2
 function draftPressure(tempC, flueC = 120, height = 5, pressure = 92000) {
   return 0.0342 * pressure * height * (1 / (tempC + 273.15) - 1 / (flueC + 273.15));
 }
-function scoreHour(row, temp24hAgo, frostDays = 0) {
+function scoreHour(row, temp24hAgo, frostDays = 0, device = 'open_chamber') {
+  const deviceConfig = DEVICES[device];
+  if (!deviceConfig) throw new Error(`Unknown device: ${device}`);
   const temp = Number(row.temperature_2m), t850 = Number(row.temperature_850hPa), rh = Number(row.relative_humidity_2m);
   const wind = Number(row.wind_speed_10m), gust = Number(row.wind_gusts_10m), code = Number(row.weather_code);
   const factors = {
-    draft: clamp(1 - draftPressure(temp) / draftPressure(-10)),
+    draft: clamp(1 - draftPressure(temp, deviceConfig.flueTemperature) / draftPressure(-10, deviceConfig.flueTemperature)),
     thaw: clamp((temp - temp24hAgo) / 8),
     inversion: Number.isFinite(t850) ? clamp((t850 - temp) / 5) : 0,
     fog: (code === 45 || code === 48 || (rh > 95 && wind < 2)) ? 1 : 0,
     gust: clamp((gust - 10) / 10),
     frost: clamp(frostDays / 3),
   };
-  const score = 100 * Object.keys(RISK_WEIGHTS).reduce((sum, key) => sum + RISK_WEIGHTS[key] * factors[key], 0);
+  const score = 100 * deviceConfig.multiplier * Object.keys(RISK_WEIGHTS).reduce((sum, key) => sum + RISK_WEIGHTS[key] * factors[key], 0);
   return { score: Math.round(score * 1e10) / 1e10, factors };
 }
 function shiftDate(dateString, days) {
@@ -1085,14 +1112,14 @@ function frostRunForDate(rows, dateString) {
 function rowsFromHourly(hourly, memberSuffix = '') {
   return hourly.time.map((time, index) => Object.fromEntries([['time', time], ...FORECAST_FIELDS.map((key) => [key, hourly[`${key}${memberSuffix}`]?.[index] ?? null])]));
 }
-function analyseForecast(district, rows) {
+function analyseForecast(district, rows, device = state.device) {
   const now = Date.now();
   const match = rows.findIndex((row) => new Date(row.time).getTime() >= now - 60 * 60 * 1000);
   const futureStart = match < 0 ? Math.min(24, rows.length - 1) : match;
   const future = rows.slice(futureStart, futureStart + 48).map((row, idx) => {
     const ago = rows[Math.max(0, futureStart + idx - 24)]?.temperature_2m ?? row.temperature_2m;
     const frostDays = frostRunForDate(rows, String(row.time).slice(0, 10));
-    return { ...row, ...scoreHour(row, ago, frostDays) };
+    return { ...row, ...scoreHour(row, ago, frostDays, device) };
   });
   if (!future.length) throw new Error('No future forecast hours returned');
   const peak = future.reduce((best, row) => row.score > best.score ? row : best, future[0]);
@@ -1104,8 +1131,8 @@ function summarizeEnsemble(memberResults, model = 'ECMWF IFS 0.25°') {
   const percentages = Object.fromEntries(Object.entries(counts).map(([key, count]) => [key, count / memberCount * 100]));
   return { model, memberCount, counts, percentages, elevatedPercent: percentages.medium + percentages.high, highPercent: percentages.high };
 }
-function analyseEnsemble(district, hourly) {
-  return summarizeEnsemble(ENSEMBLE_MEMBER_SUFFIXES.map((suffix) => analyseForecast(district, rowsFromHourly(hourly, suffix))));
+function analyseEnsemble(district, memberRows, device = state.device) {
+  return summarizeEnsemble(memberRows.map((rows) => analyseForecast(district, rows, device)));
 }
 
 function demoRows(districtIndex, memberIndex = 0) {
@@ -1128,13 +1155,22 @@ async function fetchDeterministicForecasts() {
   const data = await fetchJson(`https://api.open-meteo.com/v1/forecast?${multiLocationParams()}`, 'Weather API');
   const locations = Array.isArray(data) ? data : [data];
   if (locations.length !== DISTRICTS.length) throw new Error('Unexpected location count');
-  return locations.map((location, index) => analyseForecast(DISTRICTS[index], rowsFromHourly(location.hourly)));
+  return locations.map((location) => rowsFromHourly(location.hourly));
 }
 async function fetchEnsembleForecasts() {
   const data = await fetchJson(`https://ensemble-api.open-meteo.com/v1/ensemble?${multiLocationParams({ models: ENSEMBLE_MODEL })}`, 'Ensemble API');
   const locations = Array.isArray(data) ? data : [data];
   if (locations.length !== DISTRICTS.length) throw new Error('Unexpected ensemble location count');
-  return locations.map((location, index) => analyseEnsemble(DISTRICTS[index], location.hourly));
+  return locations.map((location) => ENSEMBLE_MEMBER_SUFFIXES.map((suffix) => rowsFromHourly(location.hourly, suffix)));
+}
+
+function rebuildForecasts() {
+  state.forecasts.clear();
+  DISTRICTS.forEach((district, index) => {
+    const result = analyseForecast(district, state.deterministicRows[index], state.device);
+    if (state.ensembleRows[index]) result.ensemble = analyseEnsemble(district, state.ensembleRows[index], state.device);
+    state.forecasts.set(district.id, result);
+  });
 }
 
 function applyTranslations() {
@@ -1143,12 +1179,26 @@ function applyTranslations() {
   document.querySelectorAll('[data-lang]').forEach((button) => button.classList.toggle('active', button.dataset.lang === state.language));
   document.title = `CO‑Vision · ${tr('mapTitle')}`;
   populateDistrictSelect();
+  renderDevicePicker();
   renderAll();
   renderBanner();
 }
 function setLanguage(language) {
   if (!COPY[language]) return;
   state.language = language; browserStorage.setItem('co-vision-language', language); applyTranslations();
+}
+function renderDevicePicker() {
+  const config = DEVICES[state.device];
+  document.querySelectorAll('[data-device]').forEach((button) => {
+    const active = button.dataset.device === state.device;
+    button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active));
+  });
+  $('device-note').textContent = tr('deviceNote', { temp: config.flueTemperature, factor: config.multiplier.toFixed(1) });
+}
+function setDevice(device) {
+  if (!DEVICES[device] || device === state.device) return;
+  state.device = device; renderDevicePicker();
+  if (state.deterministicRows.length) { rebuildForecasts(); renderAll(); }
 }
 function populateDistrictSelect() {
   const select = $('district-select');
@@ -1283,13 +1333,15 @@ async function loadForecasts({ silent = false } = {}) {
   if (state.loading) return;
   state.loading = true; $('refresh-btn').classList.add('loading'); if (!silent) { state.bannerKey = null; renderBanner(); }
   try {
-    const results = await fetchDeterministicForecasts(); state.bannerKey = null;
-    try { const ensembles = await fetchEnsembleForecasts(); results.forEach((result, index) => { result.ensemble = ensembles[index]; }); }
+    state.deterministicRows = await fetchDeterministicForecasts(); state.ensembleRows = []; state.bannerKey = null;
+    try { state.ensembleRows = await fetchEnsembleForecasts(); }
     catch (error) { console.warn('Ensemble unavailable', error); state.bannerKey = 'ensembleWarning'; }
-    state.forecasts.clear(); results.forEach((result) => state.forecasts.set(result.district.id, result)); state.demo = false;
+    rebuildForecasts(); state.demo = false;
   } catch (error) {
-    console.warn('Live data unavailable', error); state.demo = true; state.bannerKey = 'demoWarning'; state.forecasts.clear();
-    DISTRICTS.forEach((district, districtIndex) => { const result = analyseForecast(district, demoRows(districtIndex)); result.ensemble = summarizeEnsemble(ENSEMBLE_MEMBER_SUFFIXES.map((_, memberIndex) => analyseForecast(district, demoRows(districtIndex, memberIndex))), 'Demonstration ensemble'); state.forecasts.set(district.id, result); });
+    console.warn('Live data unavailable', error); state.demo = true; state.bannerKey = 'demoWarning';
+    state.deterministicRows = DISTRICTS.map((_, districtIndex) => demoRows(districtIndex));
+    state.ensembleRows = DISTRICTS.map((_, districtIndex) => ENSEMBLE_MEMBER_SUFFIXES.map((__, memberIndex) => demoRows(districtIndex, memberIndex)));
+    rebuildForecasts();
   } finally {
     state.lastUpdated = new Date(); state.loading = false; $('refresh-btn').classList.remove('loading'); renderBanner(); renderAll(); scheduleRefresh();
   }
@@ -1297,6 +1349,7 @@ async function loadForecasts({ silent = false } = {}) {
 
 function init() {
   document.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+  document.querySelectorAll('[data-device]').forEach((button) => button.addEventListener('click', () => setDevice(button.dataset.device)));
   $('district-select').addEventListener('change', (event) => selectDistrict(event.target.value)); $('refresh-btn').addEventListener('click', () => loadForecasts());
   applyTranslations(); initMap();
   state.countdownTimer = setInterval(updateCountdown, 1000);
@@ -1305,7 +1358,7 @@ function init() {
 }
 
 if (typeof document !== 'undefined') init();
-if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, draftPressure, scoreHour, frostRunForDate };
+if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, DEVICES, draftPressure, scoreHour, frostRunForDate };
 
 </script>
 </body>

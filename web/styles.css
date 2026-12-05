@@ -84,6 +84,13 @@ h2 { margin: 0; font-size: 18px; line-height: 1.2; letter-spacing: -.025em; font
 .district-map-label::before { display: none; }
 
 .district-panel { display: flex; flex-direction: column; }
+.device-picker { padding: 15px 20px; border-bottom: 1px solid var(--line); background: #f8faf8; }
+.device-picker .section-label { margin-bottom: 9px; }
+.device-switch { display: grid; grid-template-columns: .8fr 1.35fr 1.55fr; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: #edf1ed; }
+.device-switch button { min-height: 38px; padding: 7px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; font-size: 9px; font-weight: 720; line-height: 1.2; }
+.device-switch button:hover { color: var(--text); background: rgba(255,255,255,.55); }
+.device-switch button.active { color: #fff; background: var(--text); box-shadow: 0 1px 3px rgba(20,35,27,.18); }
+.device-note { margin: 8px 1px 0; color: var(--muted); font-size: 9px; }
 .district-panel-head { min-height: 89px; padding: 17px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); }
 select { min-width: 220px; padding: 0 28px 5px 0; border: 0; border-bottom: 1px solid var(--line-strong); outline: none; background: transparent; color: var(--text); font-size: 20px; font-weight: 670; letter-spacing: -.025em; cursor: pointer; }
 .risk-badge { padding: 7px 9px; border-radius: 6px; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
@@ -127,7 +134,7 @@ select { min-width: 220px; padding: 0 28px 5px 0; border: 0; border-bottom: 1px 
   .summary-row { grid-template-columns: 1fr 1fr; }.summary-item { min-height: 92px; padding: 14px; border-bottom: 1px solid var(--line); }.summary-item:nth-child(2) { border-right: 0; }.summary-item:nth-child(3), .summary-item:nth-child(4) { border-bottom: 0; }
   .workspace-grid { gap: 12px; }.map-header { align-items: flex-start; flex-direction: column; }.card-header { padding: 15px; }.risk-legend { width: 100%; justify-content: space-between; }
   #district-map { height: 430px; }.map-footer { padding: 8px 12px; flex-direction: column; align-items: flex-start; }
-  .district-panel-head { padding: 15px; flex-wrap: wrap; }.detail-list { padding-inline: 15px; }.recommendation { margin-inline: -15px; padding-inline: 15px; }
+  .device-picker { padding: 14px 15px; }.device-switch { grid-template-columns: 1fr; }.device-switch button { min-height: 34px; }.district-panel-head { padding: 15px; flex-wrap: wrap; }.detail-list { padding-inline: 15px; }.recommendation { margin-inline: -15px; padding-inline: 15px; }
   .analysis-grid { gap: 12px; margin-top: 12px; }.method-note { align-items: flex-start; flex-direction: column; gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }

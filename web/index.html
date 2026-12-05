@@ -89,6 +89,15 @@
       </article>
 
       <aside class="district-panel" aria-live="polite">
+        <div class="device-picker" aria-label="Heating appliance type">
+          <p class="section-label" data-i18n="deviceLabel">Heating appliance</p>
+          <div class="device-switch" role="group" aria-label="Heating appliance type">
+            <button type="button" data-device="stove" data-i18n="deviceStove">Stove</button>
+            <button type="button" data-device="open_chamber" data-i18n="deviceOpen">Open-chamber gas</button>
+            <button type="button" data-device="closed_chamber" data-i18n="deviceClosed">Closed-chamber (turbo)</button>
+          </div>
+          <p class="device-note" id="device-note">200 °C flue gas · ×1.0 index</p>
+        </div>
         <div class="district-panel-head">
           <div><p class="section-label" data-i18n="selectedDistrict">Selected district</p><select id="district-select" aria-label="Select district"></select></div>
           <span class="risk-badge loading" id="risk-badge">—</span>

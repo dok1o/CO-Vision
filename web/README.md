@@ -17,6 +17,7 @@ Then open the local URL printed in the terminal.
 - Live forecast for eight Almaty district reference points.
 - Interactive Leaflet/OpenStreetMap map with the real administrative polygons of all eight Almaty districts.
 - Green, yellow and red district fills driven by each district's 48-hour peak risk.
+- Instant appliance switch for a stove, open-chamber gas appliance, or closed-chamber turbo appliance; the full map, chart, district scores, and ensemble distribution recalculate without another API request.
 - Four-part risk card: what, when, real ensemble probability, and recommended action.
 - Three-way distribution across 51 ECMWF IFS scenarios: low, watch, and high.
 - 48-hour risk timeline and transparent factor contributions.
@@ -28,6 +29,8 @@ Then open the local URL printed in the terminal.
 ## Risk model
 
 The prototype uses the same six-factor formula as `model/index.py`: weakened chimney draft (0.30), rapid thaw (0.20), temperature inversion (0.20), fog/high humidity (0.10), strong gusts (0.10), and consecutive severe-frost days (0.10). The frost factor is the number of consecutive completed days with a minimum below −15 °C, divided by three and clipped to one. The same index is evaluated independently for the control run and 50 perturbed ECMWF IFS 0.25° members. The dashboard reports the percentage of 51 scenarios whose 48-hour peak is low (0–34), watch (35–59), or high (60+), plus the combined watch-or-high probability.
+
+Appliance coefficients also match the Python model: a stove uses 200 °C flue gas and a ×1.0 index multiplier, open-chamber gas uses 120 °C and ×1.0, and closed-chamber gas uses 120 °C and ×0.4.
 
 Run the shared-formula regression fixture with:
 
