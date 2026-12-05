@@ -49,12 +49,14 @@ def night_key(now: datetime = None) -> str:
 
 
 def run(force=False, districts=None, store=None, risk_fn=get_risk,
-        tg_send=telegram_api.send_message, push_send=push.send, now=None) -> Report:
+        tg_send=telegram_api.send_message, push_send=push.send, now=None,
+        channels=("telegram", "push")) -> Report:
     """Alert every subscription whose night passes the rule (or all of them with force).
 
     Scheduled mode (force=False) sends each subscription at most one alert per night,
     so it is safe to re-check the forecast every hour.
     districts: optional list of district keys to limit the alert to.
+    channels: delivery channels to use. The dashboard API passes Telegram only.
     """
     store = store or Store()
     night = night_key(now)
@@ -92,33 +94,35 @@ def run(force=False, districts=None, store=None, risk_fn=get_risk,
         if not force:  # demo sends must not block tonight's real alert
             store.mark_sent(channel, target, night)
 
-    for sub in store.list_tg():
-        if already_sent("tg", sub["id"]):
-            continue
-        risk = selected(sub)
-        if risk is None:
-            continue
-        if tg_send(sub["chat_id"], messages.body(risk, sub["lang"], sub["label"])):
-            report.telegram_sent += 1
-            mark("tg", sub["id"])
-        else:
-            report.errors += 1
+    if "telegram" in channels:
+        for sub in store.list_tg():
+            if already_sent("tg", sub["id"]):
+                continue
+            risk = selected(sub)
+            if risk is None:
+                continue
+            if tg_send(sub["chat_id"], messages.body(risk, sub["lang"], sub["label"])):
+                report.telegram_sent += 1
+                mark("tg", sub["id"])
+            else:
+                report.errors += 1
 
-    for sub in store.list_push():
-        if already_sent("push", sub["endpoint"]):
-            continue
-        risk = selected(sub)
-        if risk is None:
-            continue
-        result = push_send(sub["subscription"], push_payload(risk, sub["lang"], sub["label"]))
-        if result == push.OK:
-            report.push_sent += 1
-            mark("push", sub["endpoint"])
-        elif result == push.GONE:
-            store.remove_push(sub["endpoint"])
-            report.removed += 1
-        else:
-            report.errors += 1
+    if "push" in channels:
+        for sub in store.list_push():
+            if already_sent("push", sub["endpoint"]):
+                continue
+            risk = selected(sub)
+            if risk is None:
+                continue
+            result = push_send(sub["subscription"], push_payload(risk, sub["lang"], sub["label"]))
+            if result == push.OK:
+                report.push_sent += 1
+                mark("push", sub["endpoint"])
+            elif result == push.GONE:
+                store.remove_push(sub["endpoint"])
+                report.removed += 1
+            else:
+                report.errors += 1
 
     log.info("Dispatch (force=%s, districts=%s): %s", force, districts, report)
     return report

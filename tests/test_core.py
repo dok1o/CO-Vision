@@ -97,6 +97,15 @@ def test_dispatch_force_one_district(tmp_path):
     assert sent == [2] and report.push_sent == 0
 
 
+def test_dispatch_can_send_telegram_only(tmp_path):
+    sent, pushed = [], []
+    report = run(force=True, store=_store(tmp_path), channels=("telegram",),
+                 tg_send=lambda c, t: sent.append(c) or True,
+                 push_send=lambda s, p: pushed.append(p) or push.OK)
+    assert sent == [1, 2, 3] and pushed == []
+    assert report.telegram_sent == 3 and report.push_sent == 0
+
+
 def test_dispatch_removes_expired_push(tmp_path):
     s = _store(tmp_path)
     report = run(store=s, tg_send=lambda c, t: True, push_send=lambda sub, p: push.GONE)

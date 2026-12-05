@@ -222,14 +222,15 @@ def api_test_push(body: EndpointIn):
 
 @app.post("/api/alert")
 def api_alert(body: AlertIn, x_alert_token: str = Header(default="")):
-    """Dashboard "Send alert" button: alert Telegram and push subscribers."""
+    """Dashboard "Send alert" button: alert Telegram subscribers only."""
     expected = config.env("ALERT_API_TOKEN")
     if not expected:
         raise HTTPException(503, "ALERT_API_TOKEN is not configured on the server")
     if not secrets.compare_digest(x_alert_token.encode(), expected.encode()):
         raise HTTPException(401, "Bad or missing X-Alert-Token")
     district_list = [_check_district(body.district)] if body.district else None
-    return dispatch.run(force=body.force, districts=district_list, store=store).as_dict()
+    return dispatch.run(force=body.force, districts=district_list, store=store,
+                        channels=("telegram",)).as_dict()
 
 
 # Dashboard at "/". Mounted last so every API and page route above takes precedence.

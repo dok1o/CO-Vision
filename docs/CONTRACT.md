@@ -49,7 +49,7 @@ A scheduled alert is sent only if `level == "red"` **and** `confidence >= 0.6`. 
 
 ## Alert API
 
-The dashboard's **Send alert** button calls the alert server (`web/server.py`):
+The dashboard's **Send alert** button calls the alert server (`web/server.py`) and sends to Telegram subscribers only:
 
 ```
 POST /api/alert
@@ -65,7 +65,7 @@ Content-Type: application/json
 Response:
 
 ```json
-{"telegram_sent": 2, "push_sent": 3, "skipped": 1, "errors": 0, "removed": 0}
+{"telegram_sent": 2, "push_sent": 0, "skipped": 1, "errors": 0, "removed": 0}
 ```
 
 Python example for Streamlit:

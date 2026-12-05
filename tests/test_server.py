@@ -37,10 +37,11 @@ def test_subscribe_validates_input():
 def test_alert_requires_token(monkeypatch):
     assert client.post("/api/alert", json={}).status_code == 401
     calls = []
-    monkeypatch.setattr(server.dispatch, "run", lambda **kw: calls.append(kw) or server.dispatch.Report(push_sent=1))
+    monkeypatch.setattr(server.dispatch, "run", lambda **kw: calls.append(kw) or server.dispatch.Report(telegram_sent=1))
     r = client.post("/api/alert", json={"district": "nauryzbay", "force": True}, headers={"X-Alert-Token": "test-token"})
-    assert r.status_code == 200 and r.json()["push_sent"] == 1
+    assert r.status_code == 200 and r.json()["telegram_sent"] == 1
     assert calls[0]["districts"] == ["Nauryzbay"] and calls[0]["force"] is True
+    assert calls[0]["channels"] == ("telegram",)
 
 
 def test_alert_disabled_without_token(monkeypatch):
