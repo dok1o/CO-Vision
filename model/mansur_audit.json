@@ -1,0 +1,219 @@
+{
+  "total": 35,
+  "timestamp_candidates": 7,
+  "time_unverified": 27,
+  "outside_window": 1,
+  "rows": [
+    {
+      "id": "turkestan-2021",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://ontustiktv.kz/ru/news/30407"
+    },
+    {
+      "id": "karaganda-2021",
+      "status": "timestamp_candidate",
+      "reason": "Reported timestamp is in 20:00–08:00; source, appliance and coordinates still need review.",
+      "source": "https://www.inform.kz/ru/chetyre-cheloveka-otravilis-ugarnym-gazom-v-karagande_a3760179"
+    },
+    {
+      "id": "atyrau-aktogay-2021",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://www.kt.kz/rus/incidents/chetyre_cheloveka_nasmert_otravilis_ugarnym_gazom_v_1377912665.html"
+    },
+    {
+      "id": "gorkoye-2021",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://www.kt.kz/rus/incidents/suprugi_nasmert_otravilis_ugarnym_gazom_v_severnom_1377917697.html"
+    },
+    {
+      "id": "ulken-naryn-2022",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://www.gov.kz/org/vko-katon-karagay/press/news/details/336658?lang=ru"
+    },
+    {
+      "id": "aksu-2022",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://tengrinews.kz/kazakhstan_news/semya-5-otravilas-ugarnyim-gazom-pavlodarskoy-oblasti-483334/"
+    },
+    {
+      "id": "mankent-2023",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://www.gov.kz/org/emer/press/news/details/488768?lang=ru"
+    },
+    {
+      "id": "zhylandy-2023",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://www.gov.kz/org/emer/press/news/details/488768?lang=ru"
+    },
+    {
+      "id": "baskamys-2023",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://tengrinews.kz/kazakhstan_news/semya-otravilas-ugarnyim-gazom-v-pavlodarskoy-oblasti-489152/"
+    },
+    {
+      "id": "ust-kamenogorsk-2023",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://www.gov.kz/org/emer/press/news/details/493833?lang=ru"
+    },
+    {
+      "id": "petropavl-2023",
+      "status": "timestamp_candidate",
+      "reason": "Reported timestamp is in 20:00–08:00; source, appliance and coordinates still need review.",
+      "source": "https://www.gov.kz/org/emer/press/news/details/493833?lang=ru"
+    },
+    {
+      "id": "astana-2023",
+      "status": "outside_window",
+      "reason": "Reported timestamp lies outside the model window 20:00–08:00.",
+      "source": "https://www.gov.kz/org/emer/press/news/details/510141?lang=ru"
+    },
+    {
+      "id": "taraz-2023",
+      "status": "timestamp_candidate",
+      "reason": "Reported timestamp is in 20:00–08:00; source, appliance and coordinates still need review.",
+      "source": "https://www.nur.kz/incident/emergency/2012099-semya-iz-pyati-chelovek-otravilas-ugarnym-gazom-v-taraze/"
+    },
+    {
+      "id": "novoishimskoye-2023",
+      "status": "timestamp_candidate",
+      "reason": "Reported timestamp is in 20:00–08:00; source, appliance and coordinates still need review.",
+      "source": "https://www.gov.kz/org/emer/press/news/details/518788?lang=ru"
+    },
+    {
+      "id": "semey-march-2023",
+      "status": "timestamp_candidate",
+      "reason": "Reported timestamp is in 20:00–08:00; source, appliance and coordinates still need review.",
+      "source": "https://www.gov.kz/org/emer/press/news/details/518788?lang=ru"
+    },
+    {
+      "id": "novoselovka-2023",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://ru.sputnik.kz/20230408/troe-selchan-pogibli-ot-otravleniya-ugarnym-gazom-v-severnom-kazakhstane-33703236.html"
+    },
+    {
+      "id": "shymkent-yntymak-2023",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://ru.sputnik.kz/20231027/semya-iz-5-chelovek-pogibla-v-shymkente-ot-otravleniya-ugarnym-gazom--39713159.html"
+    },
+    {
+      "id": "lesnoye-2023",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://qazinform.com/news/mother-2-kids-die-of-carbon-monoxide-poisoning-in-kostanay-region-963774"
+    },
+    {
+      "id": "semey-dec-2023",
+      "status": "timestamp_candidate",
+      "reason": "Reported timestamp is in 20:00–08:00; source, appliance and coordinates still need review.",
+      "source": "https://astanatv.kz/ru/news/99791/"
+    },
+    {
+      "id": "ust-kamenogorsk-2024",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://liter.kz/vosmiletniaia-devochka-skonchalas-ot-otravleniia-gazom-v-ust-kamenogorske-1705305362/"
+    },
+    {
+      "id": "karaturyk-2024",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://informburo.kz/novosti/ugarnym-gazom-otravilis-mat-i-dve-eyo-docheri-v-almatinskoj-oblasti"
+    },
+    {
+      "id": "fedorovka-2024",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://kstnews.kz/82402-2/"
+    },
+    {
+      "id": "semey-stroitelny-2024",
+      "status": "timestamp_candidate",
+      "reason": "Reported timestamp is in 20:00–08:00; source, appliance and coordinates still need review.",
+      "source": "https://astanatv.kz/ru/news/106214/"
+    },
+    {
+      "id": "ulan-2024",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://tengrinews.kz/kazakhstan_news/chlenyi-dvuh-semey-pogibli-otravivshis-ugarnyim-gazom-528778/"
+    },
+    {
+      "id": "kamyshenka-2024",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://tengrinews.kz/kazakhstan_news/chlenyi-dvuh-semey-pogibli-otravivshis-ugarnyim-gazom-528778/"
+    },
+    {
+      "id": "antonovka-2024",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://tengrinews.kz/kazakhstan_news/mat-i-8-detey-otravilis-ugarnyim-gazom-v-sko-533487/"
+    },
+    {
+      "id": "karynsaldy-2024",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://qazinform.com/news/3-children-1-adult-die-from-carbon-monoxide-poisoning-in-kostanay-region-544d35"
+    },
+    {
+      "id": "kalamkas-2025",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://news.org.kz/tragediya-v-mangistau-dvoe-detej-i-odin-vzroslyj-umerli-ot-ugarnogo-gaza/"
+    },
+    {
+      "id": "baskuduk-2025",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://www.lada.kz/aktau_news/incidents/135434-piatero-detei-i-dvoe-vzroslykh-pogibli-ot-otravleniia-ugarnym-gazom-v-mangistau.html"
+    },
+    {
+      "id": "balpyk-bi-2025",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://tengrinews.kz/kazakhstan_news/troe-detey-otravilis-ugarnyim-gazom-v-oblasti-jetyisu-582619/"
+    },
+    {
+      "id": "saryagash-2025",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://otyrar.kz/2025/11/pyat-detej-otravilis-ugarnym-gazom-v-turkestanskoj-oblasti/"
+    },
+    {
+      "id": "shymkent-abai-2025",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://total.kz/ru/news/proisshestviya/semya_otravilas_ugarnim_gazom_v_shimkente_date_2025_12_29_14_24_09"
+    },
+    {
+      "id": "tomarly-2025",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://azh.kz/ru/news/view/123342"
+    },
+    {
+      "id": "kokshetau-2026",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://tengrinews.kz/kazakhstan_news/jenschina-i-dvoe-detey-otravilis-ugarnyim-gazom-v-kokshetau-593875/"
+    },
+    {
+      "id": "terenkol-2026",
+      "status": "time_unverified",
+      "reason": "No explicit timestamp. Verify night assignment against the source before scoring.",
+      "source": "https://www.zakon.kz/sobytiia/6534190-ugarnyy-gaz-edva-ne-pogubil-dvukh-detey-v-kazakhstanskoy-seme.html"
+    }
+  ],
+  "interpretation": "Timestamp screening only. These are not additional independently validated nights. Existing pilot cases overlap this table."
+}

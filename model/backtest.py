@@ -63,7 +63,7 @@ def read_cases(path, date_is_night_start=False):
                 if row.get("report_time_local"):
                     report = datetime.fromisoformat(row["report_time_local"])
                     start = datetime.combine(night, datetime.min.time()).replace(hour=20)
-                    if not start <= report <= start + timedelta(hours=12, minutes=59):
+                    if not start <= report <= start + timedelta(hours=12):
                         raise ValueError("report time outside assigned night")
                 if key in seen or (lat, lon, night) in seen:
                     raise ValueError("duplicate ID or location-night")
@@ -158,6 +158,8 @@ def main():
     if date(args.winter_start + 1, 3, 1) > datetime.now(ALMATY).date():
         parser.error("Choose a completed December-February winter")
     cases, excluded = read_cases(args.incidents, args.date_is_night_start)
+    if not cases:
+        parser.error("No valid incident nights remain after validation")
     registry_path = MODEL_DIR / "data/incident_registry.csv"
     with registry_path.open(encoding="utf-8-sig", newline="") as f:
         registry = list(csv.DictReader(f))

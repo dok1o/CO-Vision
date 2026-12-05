@@ -14,6 +14,11 @@ $html = $html.Replace('<script src="vendor/leaflet.js"></script>', "<script>`n$l
 $html = $html.Replace('<script src="data/almaty-districts.js"></script>', "<script>`n$districtJs`n</script>")
 $html = $html.Replace('<script src="app.js"></script>', "<script>`n$appJs`n</script>")
 
+foreach ($asset in @('validation-data.js', 'validation.js')) {
+    $content = Get-Content -Raw -Encoding utf8 (Join-Path $webRoot $asset)
+    $html = $html.Replace('<script src="' + $asset + '"></script>', "<script>`n$content`n</script>")
+}
+
 $output = Join-Path $webRoot 'preview.html'
 $html | Set-Content -LiteralPath $output -Encoding utf8NoBOM
 Write-Output "Built standalone preview: $output"

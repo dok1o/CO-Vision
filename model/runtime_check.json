@@ -1,0 +1,23 @@
+{
+  "cards": 16,
+  "districts": 8,
+  "complete_ensemble_cards": 16,
+  "nights": [
+    "2026-12-05",
+    "2026-12-06"
+  ],
+  "retrieved": "2026-12-05T16:46:18+00:00",
+  "routes": {
+    "/": 200,
+    "/alerts": 200,
+    "/health": 200,
+    "/sw.js": 200,
+    "/validation-data.js": 200,
+    "/validation.js": 200
+  },
+  "api_snapshot_cards": 8,
+  "alert_without_configuration": 503,
+  "backtest_reproduced": true,
+  "real_delivery_tested": false,
+  "api_live_cards": 8
+}

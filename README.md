@@ -10,7 +10,7 @@ Built for AIH 2026, "Carbon Monoxide" case.
 
 Carbon monoxide has no colour or smell. Fuel-burning appliances can allow CO to build up indoors. CO-Vision explores whether weather associated with weakened draft could provide an additional warning in homes that use stoves or boilers. Equipment faults and ventilation also matter. [CO safety information](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center)
 
-Almaty is especially exposed. The city has many private houses that heat with gas. Winter air is often calm, with frequent inversions and fog, and at night cold air flows down from the mountains into the foothill districts. Sources for all figures are listed in [References](#references).
+The prototype covers eight Almaty district points. Weather is one possible contributor to draft conditions; actual exposure also depends on appliances, ventilation and building conditions.
 
 The model looks two nights ahead. Its ability to give advance warning of actual poisonings still requires prospective validation.
 
@@ -77,14 +77,14 @@ The source-linked registry contains 21 unique incident location-dates. Six have 
 
 | Folder | Contents |
 |---|---|
-| `data/` | Weather client (`weather.py`), district points (`districts.csv`), incident database (`incidents.csv`, `case_control.csv`), API cache |
+| `data/` | Mansur handoff: 35 reported incidents, 116 proposed controls, structural validator; exposure nights require review |
 | `model/` | Risk index (`index.py`), backtest (`backtest.py`), results |
-| `app/` | Streamlit dashboard (`app.py`): district map, risk card, "why" chart, Emergency Dept view, replay, backtest |
+| `web/dashboard/` | District map, four-block risk card, appliance selector, Emergency Dept view, offline Backtest & replay panel |
 | `bot/` | Telegram bot: subscription by district, appliance and language (EN / RU / KZ) — [README](bot/README.md) |
 | `web/` | Alert server (push PWA, `POST /api/alert`, 18:00 alerts) — [README](web/README.md); dashboard in `web/dashboard/`: district map, risk card, Emergency Dept view — [README](web/dashboard/README.md) |
 | `notify/` | Shared alert core: risk source, alert rule, message templates, subscriptions, dispatch |
 | `scripts/` | Reproducible boundary-data fetcher for the eight Almaty districts using OpenStreetMap/Nominatim |
-| `hardware/` | CO sensor prototype *(optional)* |
+| `model/data/` | District points, six-night evaluation cohort, broader registry and pinned ERA5 responses |
 | `docs/` | [Data contract](docs/CONTRACT.md), [alerts architecture](docs/notifications/ARCHITECTURE.md) |
 
 All components share one JSON contract per district and night ([full spec](docs/CONTRACT.md)):
@@ -149,9 +149,10 @@ The weather data comes from Open-Meteo, which is free and needs no API key. Ever
 - [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api): ERA5 archive for the backtest
 - Kazakhstan Emergency Ministry and regional Emergency Departments (gov.kz), Tengrinews, Zakon.kz, NUR.KZ, Kazinform: incident reports
 
-## References
+## Analyst audit and offline evidence
 
-<!-- TODO: add a link for every figure used in the pitch (AIH rule 5.7) -->
-- QazaqGaz: gas appliance incident statistics, gasification of Almaty
-- Kazakhstan Emergency Ministry / East Kazakhstan Emergency Department: incident case reports
-- Medical literature on delayed neurological effects of CO poisoning (NEJM, CDC)
+See [the project audit](model/PROJECT_AUDIT.md) for verified components, role completion and remaining integration work. `data/incidents.csv` is preserved from Mansur commit `b3fddc2`; it is not automatically treated as 35 verified exposure nights. Run `python -m model.audit_incidents` for timing screening.
+
+After rerunning the pilot, run `python -m model.export_dashboard` and `powershell -File scripts/build_preview.ps1` to refresh the bundled Backtest & replay panel. It includes all six case timelines, 21 controls, winter results and all twelve weight variations. Open the dashboard and follow **Backtest & replay**. The saved preview contains the same evidence without an API request.
+
+The Nura dashboard reads the authoritative Python cards from `/api/risk`, including the night index, explanations and GFS agreement. Cached model cards retain their evening date and retrieval time. Browser estimates are explicitly labelled, and their ensemble agreement is withheld. The shared `demo` branch still needs this Nura update merged by the integrator.
