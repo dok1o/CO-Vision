@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { RISK_WEIGHTS, DEVICES, scoreHour, frostRunForDate, alertEndpoint } = require('../web/app.js');
+const { RISK_WEIGHTS, DEVICES, scoreHour, frostRunForDate, alertEndpoint } = require('../web/dashboard/app.js');
 
 assert.deepEqual(RISK_WEIGHTS, {
   draft: 0.30,

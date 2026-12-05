@@ -37,7 +37,7 @@ def push_payload(risk: dict, lang: str, label: str = None) -> dict:
         "body": messages.body(risk, lang, label),
         "level": risk["level"],
         "tag": f"co-{risk['district']}",
-        "url": f"{config.public_url()}/?district={risk['district']}",
+        "url": f"{config.public_url()}/alerts?district={risk['district']}",
     }
 
 

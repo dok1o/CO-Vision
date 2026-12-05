@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 
-$webRoot = Join-Path $PSScriptRoot '..\web'
+$webRoot = Join-Path $PSScriptRoot '..\web\dashboard'
 $html = Get-Content -Raw (Join-Path $webRoot 'index.html')
 $leafletCss = Get-Content -Raw (Join-Path $webRoot 'vendor\leaflet.css')
 $appCss = Get-Content -Raw (Join-Path $webRoot 'styles.css')

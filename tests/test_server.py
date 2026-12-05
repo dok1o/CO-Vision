@@ -11,7 +11,8 @@ SUB = {"endpoint": "https://push.example/xyz", "keys": {"p256dh": "k", "auth": "
 
 
 def test_pages_served():
-    assert client.get("/").status_code == 200
+    assert "leaflet" in client.get("/").text.lower()  # dashboard
+    assert "/static/app.js" in client.get("/alerts").text  # push page
     sw = client.get("/sw.js")
     assert sw.status_code == 200 and "javascript" in sw.headers["content-type"]
     assert client.get("/manifest.webmanifest").status_code == 200

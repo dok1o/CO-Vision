@@ -41,7 +41,7 @@ $collection = [ordered]@{
   features = @($features)
 }
 
-$outputDirectory = Join-Path $PSScriptRoot '..\web\data'
+$outputDirectory = Join-Path $PSScriptRoot '..\web\dashboard\data'
 New-Item -ItemType Directory -Force -Path $outputDirectory | Out-Null
 $outputPath = Join-Path $outputDirectory 'almaty-districts.geojson'
 $json = $collection | ConvertTo-Json -Depth 100 -Compress

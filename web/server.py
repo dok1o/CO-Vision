@@ -28,6 +28,7 @@ from notify.storage import Store
 
 log = logging.getLogger("web.server")
 STATIC = Path(__file__).resolve().parent / "static"
+DASHBOARD = Path(__file__).resolve().parent / "dashboard"
 store = Store()
 
 
@@ -149,8 +150,8 @@ def _check_device(device: str) -> str:
 
 
 # Pages
-@app.get("/", include_in_schema=False)
-def index():
+@app.get("/alerts", include_in_schema=False)
+def alerts_page():
     return FileResponse(STATIC / "index.html")
 
 
@@ -229,3 +230,7 @@ def api_alert(body: AlertIn, x_alert_token: str = Header(default="")):
         raise HTTPException(401, "Bad or missing X-Alert-Token")
     district_list = [_check_district(body.district)] if body.district else None
     return dispatch.run(force=body.force, districts=district_list, store=store).as_dict()
+
+
+# Dashboard at "/". Mounted last so every API and page route above takes precedence.
+app.mount("/", StaticFiles(directory=DASHBOARD, html=True), name="dashboard")
