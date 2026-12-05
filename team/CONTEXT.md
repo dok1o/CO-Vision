@@ -4,7 +4,7 @@ This file is distilled from the AIH 2026 Regulations and the team plan, so agent
 
 ## 1. Event facts
 
-- **Dates.** Cases were published 2026-12-05 at 11:00, with 24 hours to solve. The in-person defense is 2026-12-06 at QSI Almaty International School. The organizers set the exact slot and talk length; the plan assumes 5 min plus Q&A, with a 3-min fallback.
+- **Dates.** Cases were published 2026-12-05 at 11:00, with 24 hours to solve. The in-person defense is 2026-12-06 at QSI Almaty International School. The slot is **7 min: 5 min presentation + 2 min live demo, then 3 min Q&A**; the organizers announce the exact time.
 - **Language.** English for all materials, the presentation and the defense (Reg. 1.5, 5.6, 6.3).
 - **Defense.** At least 2 team members present (3.5); any member may answer questions (6.5).
 - **Sources.** Third-party material is allowed only with citation (5.7). Plagiarism is grounds for disqualification (11.2).

@@ -1,6 +1,6 @@
 # CO-Vision · Board
 
-Updated **2026-12-05 19:25** by Architect (sync 1: T01 done) · Next sync **22:00** · Freeze **06:30 features / 08:30 code**
+Updated **2026-12-05 19:40** by Architect (Q1–Q3 answered) · Next sync **22:00** · Freeze **06:30 features / 08:30 code**
 Only the Architect edits sections 1–3 and creates cards. Coders and the Reviewer edit only the `Status`, `Review` and `Handoff` lines of their card.
 
 ## 1. Score status (evidence the jury will see)
@@ -27,12 +27,15 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
 - D7 · Dashboard served by FastAPI at `/`; push subscription page at `/alerts` · one origin, so no CORS and one ngrok URL · 12-05
 - D8 · Push notification links and the installed PWA open `/alerts` (not `/`) · `/` is now the dashboard; `/alerts` shows the resident card for `?district=` · 12-05
 - D9 · Elmir's pre-card commits for T04–T06 (aa3d7ea, 7a9a9cb, 49cc809) are already on `demo` via T01; they go to REVIEW against their cards instead of being redone · saves ~2.5 h · 12-05
+- D10 · Hardware (CO sensor or LED) is CUT · no owner · 12-05. In Q&A, say: "A sensor is the last line of defence; our product is the first one, and it plugs into existing alarms."
+- D11 · Defense format: **5 min slides + 2 min live demo + 3 min Q&A**. The demo is its own 2-min block; slides carry no demo slide; the backup video is ≤ 2 min; no 3-min variant is needed · organizers' channel · 12-05
 
 ## 3. Open questions for people
 
-- Q1 · Branch `mansur` is empty. What is Mansur's area? Proposal: incident research (T12) plus slides (S1).
-- Q2 · Is the hardware (CO sensor or LED) still in scope? If nobody owns it by 22:00 → CUT.
-- Q3 · Has the organizers' channel announced the talk length and the defense slot yet?
+- Q1 · ANSWERED 19:40: Mansur owns the incident data (T12). He has news-sourced cases and a Python validator, both **uncommitted**.
+- Q2 · ANSWERED 19:40: hardware CUT (D10).
+- Q3 · ANSWERED 19:40: slot is 7 min (5 min presentation + 2 min live demo), then 3 min Q&A (D11).
+- Q4 · Who owns the slides (S1)? Proposal: Mansur after T12, with one more person.
 
 ## 4. Cards
 
@@ -216,13 +219,27 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
 - Handoff: —
 
 ### T12 · Incident database ≥ 30 nights · P1
-- Status: TODO (proposal: Mansur, see Q1)
-- Owner: ? (researcher) · Branch: mansur → demo · Est: 180 · Rubric: E, G
-- Files: `model/data/incidents.csv` only
-- Context: the handoff format is in Nura's `model/README.md` › "researcher handoff". Columns: `place,lat,lon,night_start,device,source` (optional `id,timezone,report_time_local`). Exclude cars, fires, intentional cases and duplicates. A date-only press release does not establish the night.
+- Status: TODO
+- Owner: Mansur (researcher) · Branch: mansur → demo · Est: 150 · Rubric: E, G
+- Files: `model/data/incidents.csv`, `scripts/validate_incidents.py` (his validator; new file)
+- Context: the handoff format is in `model/README.md` › "researcher handoff". Mansur does **not** compute weather; Nura's backtest links each case to the weather.
+- Do:
+  1. **Within 20 min:** `git checkout mansur && git merge origin/demo`, then commit what already exists (raw cases + validator) as `T12: raw incident list (WIP)` and push. Unpushed work does not exist for the team.
+  2. Convert to the CSV columns `id,place,lat,lon,night_start,device,report_time_local,timezone,injured,deaths,source`.
+     - `night_start` is the **evening date**; a report after midnight belongs to the previous evening.
+     - `device` must be one of `stove`, `open_chamber` or `closed_chamber`. If unknown, drop the row.
+  3. Truth check for **every** row:
+     - the link opens and comes from a primary source (gov.kz / МЧС / ДЧС) or a major outlet (Tengrinews, Zakon.kz, NUR.KZ, Kazinform);
+     - the date and place match the text;
+     - it is not a car, a fire, an intentional case or a duplicate of another news item about the same event;
+     - the report gives a time or "at night", not a date only.
+  4. The validator checks the columns, the device keys, coordinates inside Kazakhstan, duplicates (place + night) and URL format, and prints the excluded rows with reasons.
 - Accept:
-  - [ ] At least 30 rows, each with a working source URL and a canonical device key.
-  - [ ] Nura then runs `python -m model.backtest --incidents model/data/incidents.csv` **without** changing weights (D5).
+  - [ ] 30 or more valid rows (if fewer by 23:30: commit what is valid and say n honestly).
+  - [ ] `python scripts/validate_incidents.py model/data/incidents.csv` exits with 0 errors.
+  - [ ] Every row has a working source.
+  - [ ] Then Nura runs `python -m model.backtest --incidents model/data/incidents.csv` **without** changing weights (D5).
+- Verify: the validator output, plus 5 random links opened by the Reviewer.
 - Review: —
 - Handoff: —
 
@@ -243,7 +260,8 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
 - T16 · Mobile check at 375 px and a Lighthouse pass on `/`.
 
 ### Non-code track (people; the Architect tracks status only)
-- S1 · 9 English slides following RUBRIC F, with sources under the numbers and a reverse-draft diagram · owner ? · due 01:00
-- S2 · Rehearse twice with a timer, plus a 3-min version · all · 07:00–08:00
+- S1 · 8 English slides for 5 min (no demo slide, D11), with sources under the numbers and a reverse-draft diagram · owner: see Q4 · due 01:00
+- S1b · 2-min live demo script (D6 path, second by second) + the person who drives it · Aisar · due 01:00
+- S2 · Rehearse twice with a timer: 5:00 slides + 2:00 demo, hard stop at 7:00 · all · 07:00–08:00
 - S3 · Q&A drill of 15 answers, plus "the backtest never fired" and "why GFS"; assign an owner to each · all · 08:00–08:30
 - S4 · Pre-departure checklist (plan, final page): PDFs on 2 laptops and a USB stick, phone charged, notifications on, at least 2 people going

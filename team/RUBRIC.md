@@ -46,7 +46,7 @@ Jury wants: a new idea, not a copy.
 
 ## F. Pitch & Presentation — 10 pts
 
-- [ ] 9 slides in English, 5 min, with a 3-min variant. Rehearsed twice with a timer.
+- [ ] 8 slides in English for 5:00, plus a 2:00 live demo; hard stop at 7:00. Rehearsed twice with a timer.
 - [ ] Hook (raised hands) → silent killer → hidden cause: weather → why Almaty → how it works → **live demo** → backtest → reaching people → rollout and ask.
 - [ ] At most 15 words per slide, big numbers, a source under every number, no victim photos or names.
 
