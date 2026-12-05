@@ -30,6 +30,13 @@ CREATE TABLE IF NOT EXISTS tg_users (
     chat_id INTEGER PRIMARY KEY,
     lang TEXT NOT NULL DEFAULT 'en'
 );
+CREATE TABLE IF NOT EXISTS sent_log (
+    channel TEXT NOT NULL,
+    target TEXT NOT NULL,
+    night TEXT NOT NULL,
+    sent REAL NOT NULL,
+    PRIMARY KEY (channel, target, night)
+);
 """
 
 
@@ -111,3 +118,15 @@ class Store:
 
     def remove_push(self, endpoint: str) -> int:
         return self._run("DELETE FROM push_subs WHERE endpoint = ?", (endpoint,)).rowcount
+
+    # One scheduled alert per subscription per night
+    def was_sent(self, channel: str, target, night: str) -> bool:
+        return bool(self._rows(
+            "SELECT 1 FROM sent_log WHERE channel = ? AND target = ? AND night = ?", (channel, str(target), night)
+        ))
+
+    def mark_sent(self, channel: str, target, night: str) -> None:
+        self._run(
+            "INSERT OR IGNORE INTO sent_log(channel, target, night, sent) VALUES(?, ?, ?, ?)",
+            (channel, str(target), night, time.time()),
+        )

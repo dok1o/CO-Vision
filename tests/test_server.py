@@ -56,9 +56,8 @@ def test_test_push_only_to_own_subscription(monkeypatch):
     assert client.post("/api/test-push", json={"endpoint": "https://other"}).status_code == 404
 
 
-def test_seconds_until_next_18():
-    tz = "Asia/Almaty"
-    before = datetime(2026, 12, 6, 17, 0, tzinfo=ZoneInfo(tz))
-    after = datetime(2026, 12, 6, 18, 30, tzinfo=ZoneInfo(tz))
-    assert server.seconds_until("18:00", tz, before) == 3600
-    assert server.seconds_until("18:00", tz, after) == 23.5 * 3600
+def test_evening_checks_every_hour_until_23():
+    tz = ZoneInfo("Asia/Almaty")
+    assert server.seconds_to_next_check(datetime(2026, 12, 6, 17, 0, tzinfo=tz)) == 3600
+    assert server.seconds_to_next_check(datetime(2026, 12, 6, 18, 30, tzinfo=tz)) == 1800  # 19:00
+    assert server.seconds_to_next_check(datetime(2026, 12, 6, 23, 30, tzinfo=tz)) == 18.5 * 3600  # 18:00 next day

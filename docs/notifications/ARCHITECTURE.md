@@ -26,15 +26,31 @@
    ▲ written by bot/bot.py (Telegram)   ▲ written by web/server.py (/api/subscribe)
 ```
 
+## Autonomous operation
+
+Users subscribe **once**: `/start` in the bot, or **Enable alerts** on the page. After that they never need to open anything:
+
+1. Every evening the server checks the forecast at 18:00 and re-checks every hour until 23:00 (Asia/Almaty), so a night that turns red after 18:00 is still caught.
+2. For every subscription whose night is red with confidence ≥ 60%, it sends an alert. The Telegram message arrives like any chat message. The push notification is shown by the operating system: the site, the tab and (on Android) even the browser can be closed.
+3. Each subscription gets **at most one alert per night** (`sent_log` table), so hourly re-checks never spam.
+
+The only requirement is that **the alert server runs 24/7** on an always-on machine with a persistent disk (for `data/notify.db`).
+
+Limits we cannot remove ourselves, which are why we pitch the pilot:
+
+- Telegram bots can message only users who pressed **Start** once (a Telegram rule).
+- Web push needs the user's one-time permission. On desktop the browser must be running (it can sit in the background). On iPhone the site must be added to the Home Screen.
+- Reaching **everyone in a district without any subscription** is only possible through the Emergency Ministry's SMS 112 / Cell Broadcast. That is our rollout step: the same risk object feeds their channel.
+
 ## Processes
 
 | Process | Command | Role |
 |---|---|---|
-| Alert server | `uvicorn web.server:app --port 8000` | Serves the PWA, stores push subscriptions, exposes `POST /api/alert` for the dashboard, runs the daily 18:00 (Asia/Almaty) dispatch |
-| Telegram bot | `python -m bot.bot` | Talks to users: subscribe by district, appliance and language; "for a relative" mode; `/now` shows tonight's risk |
+| Alert server (main) | `uvicorn web.server:app --port 8000` | Everything in one process: PWA and push subscriptions, `POST /api/alert` for the dashboard, evening checks, **and the Telegram bot** (when `TELEGRAM_BOT_TOKEN` is set) |
+| Telegram bot alone | `python -m bot.bot` | Only for bot development; set `RUN_BOT=off` on the server, because two bot copies conflict |
 | Manual dispatch | `python -m notify.dispatch --force --district Nauryzbay` | Same as the dashboard button, from the command line |
 
-The bot and the server share one SQLite file. The server sends Telegram messages directly through the Bot API, so the bot process only handles conversations. One process (the server) owns the schedule, so an alert is never sent twice.
+All parts share one SQLite file. The schedule lives in one place (the server), so an alert is never sent twice.
 
 ## Modules
 
@@ -45,12 +61,12 @@ The bot and the server share one SQLite file. The server sends Telegram messages
 | `notify/risk.py` | One entry point for the risk object: the model, or the mock as a fallback; validates the contract |
 | `notify/rules.py` | Alert rule (`red` and confidence ≥ 0.6) |
 | `notify/messages.py` | SMS-sized texts (≤ 160 characters) in three languages |
-| `notify/storage.py` | Telegram and push subscriptions (SQLite) |
+| `notify/storage.py` | Telegram and push subscriptions; log of alerts sent per night (SQLite) |
 | `notify/telegram_api.py` | `sendMessage` over HTTPS |
 | `notify/push.py` | Web Push sending; removes expired subscriptions (HTTP 404/410) |
 | `notify/dispatch.py` | Builds and sends alerts for every subscription; returns a report |
 | `bot/bot.py`, `bot/texts.py` | Telegram conversation and its texts |
-| `web/server.py` | FastAPI app: PWA, subscribe and unsubscribe, risk, locate, alert, daily scheduler |
+| `web/server.py` | FastAPI app: PWA, subscribe and unsubscribe, risk, locate, alert, evening scheduler, in-process bot |
 | `web/static/` | `index.html`, `app.js`, `sw.js`, `manifest.webmanifest`, `style.css` |
 | `web/gen_vapid.py` | Generates VAPID keys for `.env` |
 
@@ -75,6 +91,7 @@ See [`.env.example`](../../.env.example).
 | `VAPID_SUBJECT` | `mailto:` address or `https://` URL of the team (required by push services) |
 | `ALERT_API_TOKEN` | Shared secret for the dashboard's **Send alert** button |
 | `RISK_SOURCE` | `auto` / `model` / `mock` |
-| `ALERT_TIME`, `ALERT_TZ` | Daily send time, default `18:00` `Asia/Almaty` |
+| `ALERT_TIME`, `ALERT_RECHECK_UNTIL`, `ALERT_RECHECK_MINUTES`, `ALERT_TZ` | Evening checks: default 18:00 to 23:00, every 60 minutes, `Asia/Almaty` |
+| `RUN_BOT` | `on` (default): the bot runs inside the server |
 | `PUBLIC_URL` | Public HTTPS address (ngrok); used in notification links |
 | `NOTIFY_DB` | SQLite path, default `data/notify.db` |

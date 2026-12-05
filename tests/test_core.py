@@ -101,3 +101,25 @@ def test_dispatch_removes_expired_push(tmp_path):
     s = _store(tmp_path)
     report = run(store=s, tg_send=lambda c, t: True, push_send=lambda sub, p: push.GONE)
     assert report.removed == 1 and s.list_push() == []
+
+
+def test_scheduled_alert_once_per_night(tmp_path):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    s, sent = _store(tmp_path), []
+    tg = lambda c, t: sent.append(c) or True
+    at = lambda h, d=6: datetime(2026, 12, d, h, 0, tzinfo=ZoneInfo("Asia/Almaty"))
+    run(store=s, tg_send=tg, push_send=lambda sub, p: push.OK, now=at(18))
+    run(store=s, tg_send=tg, push_send=lambda sub, p: push.OK, now=at(19))      # re-check: no repeat
+    run(force=True, store=s, tg_send=tg, push_send=lambda sub, p: push.OK)      # demo send always goes
+    run(store=s, tg_send=tg, push_send=lambda sub, p: push.OK, now=at(18, 7))   # next night: again
+    assert sent == [1, 1, 2, 3, 1]
+
+
+def test_night_key_after_midnight_belongs_to_evening():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from notify.dispatch import night_key
+    tz = ZoneInfo("Asia/Almaty")
+    assert night_key(datetime(2026, 12, 7, 2, 0, tzinfo=tz)) == "2026-12-06"
+    assert night_key(datetime(2026, 12, 6, 18, 0, tzinfo=tz)) == "2026-12-06"

@@ -23,6 +23,10 @@ Pressing **Send alert** in the dashboard delivers, within a couple of seconds:
 | 00:30–02:30 | End-to-end test: weather → index → dashboard → button → phone message → LED; record the screen as a backup video | todo |
 | 06:30–08:30 | Repeat the end-to-end test on the fresh forecast; charge the hardware and the phone | todo |
 
+## Autonomous alerts
+
+Users subscribe once and never open the app again. The server checks the forecast from 18:00 to 23:00 every hour and alerts each subscription at most once per night. One process (`uvicorn web.server:app`) runs the alerts and the bot. It must run 24/7: see [web/README.md](../../web/README.md#run-247).
+
 ## Conditions for the demo
 
 - **HTTPS is required for push.** `localhost` works for testing. For the demo, use free HTTPS hosting or a tunnel (`ngrok http 8000`).

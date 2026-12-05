@@ -1,6 +1,11 @@
-"""CO-Vision alert server: PWA for browser push, alert API, daily scheduler.
+"""CO-Vision alert server: PWA for browser push, alert API, scheduler, Telegram bot.
 
 Run from the repo root:  uvicorn web.server:app --port 8000
+
+This one process does everything users need without opening any app:
+- checks the forecast every evening (18:00-23:00, hourly) and alerts each
+  subscription at most once per night (Telegram + browser push);
+- runs the Telegram bot (subscriptions) when TELEGRAM_BOT_TOKEN is set.
 """
 import asyncio
 import logging
@@ -26,36 +31,74 @@ STATIC = Path(__file__).resolve().parent / "static"
 store = Store()
 
 
-# Daily scheduled dispatch
-def seconds_until(hhmm: str, tz: str, now: datetime = None) -> float:
-    zone = ZoneInfo(tz)
-    now = now.astimezone(zone) if now else datetime.now(zone)
+# Evening schedule: first check at ALERT_TIME, re-check until ALERT_RECHECK_UNTIL
+def _minutes(hhmm: str) -> int:
     hour, minute = (int(x) for x in hhmm.split(":"))
-    target = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
-    if target <= now:
-        target += timedelta(days=1)
-    return (target - now).total_seconds()
+    return hour * 60 + minute
 
 
-async def daily_loop():
+def check_minutes(start: str, until: str, step: int) -> list:
+    first, last = _minutes(start), max(_minutes(until), _minutes(start))
+    return list(range(first, last + 1, max(step, 1)))
+
+
+def seconds_to_next_check(now: datetime = None) -> float:
+    zone = ZoneInfo(config.env("ALERT_TZ", "Asia/Almaty"))
+    now = now.astimezone(zone) if now else datetime.now(zone)
+    minutes = check_minutes(config.env("ALERT_TIME", "18:00"), config.env("ALERT_RECHECK_UNTIL", "23:00"),
+                            int(config.env("ALERT_RECHECK_MINUTES", "60")))
+    midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    for day in (0, 1):
+        for m in minutes:
+            target = midnight + timedelta(days=day, minutes=m)
+            if target > now:
+                return (target - now).total_seconds()
+    raise RuntimeError("no check time")
+
+
+async def alert_loop():
     while True:
-        when, tz = config.env("ALERT_TIME", "18:00"), config.env("ALERT_TZ", "Asia/Almaty")
-        await asyncio.sleep(seconds_until(when, tz))
+        await asyncio.sleep(seconds_to_next_check())
         try:
             report = await asyncio.to_thread(dispatch.run)
-            log.info("Scheduled dispatch: %s", report)
+            log.info("Scheduled check: %s", report)
         except Exception:
-            log.exception("Scheduled dispatch failed")
-        await asyncio.sleep(61)  # never fire twice in the same minute
+            log.exception("Scheduled check failed")
+        await asyncio.sleep(1)
+
+
+async def start_bot():
+    """Run the Telegram bot in this process, so one server is all we host."""
+    token = config.env("TELEGRAM_BOT_TOKEN")
+    if not token or config.env("RUN_BOT", "on").lower() == "off":
+        log.info("Telegram bot not started (no token or RUN_BOT=off)")
+        return None
+    from bot.bot import build_app
+
+    bot_app = build_app(token)
+    await bot_app.initialize()
+    await bot_app.start()
+    await bot_app.updater.start_polling(drop_pending_updates=False)
+    log.info("Telegram bot started")
+    return bot_app
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    if not logging.getLogger().handlers:
+        logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(name)s: %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # its log lines contain the bot token
     task = None
     if config.env("ALERT_SCHEDULE", "on").lower() != "off":
-        task = asyncio.create_task(daily_loop())
-        log.info("Daily alerts at %s %s", config.env("ALERT_TIME", "18:00"), config.env("ALERT_TZ", "Asia/Almaty"))
+        task = asyncio.create_task(alert_loop())
+        log.info("Alert checks %s-%s %s", config.env("ALERT_TIME", "18:00"),
+                 config.env("ALERT_RECHECK_UNTIL", "23:00"), config.env("ALERT_TZ", "Asia/Almaty"))
+    bot_app = await start_bot()
     yield
+    if bot_app:
+        await bot_app.updater.stop()
+        await bot_app.stop()
+        await bot_app.shutdown()
     if task:
         task.cancel()
 

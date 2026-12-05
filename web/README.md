@@ -5,7 +5,10 @@ A small FastAPI app that:
 - serves a one-page PWA: the district comes from browser geolocation or a list, one button picks the appliance, it shows tonight's risk card (what / when / how reliable / what to do) and subscribes to push alerts;
 - sends system notifications with Web Push (VAPID), even when the tab is closed;
 - exposes `POST /api/alert` for the dashboard's **Send alert** button (Telegram + push);
-- sends the daily alert at 18:00 Asia/Almaty, only for red nights with confidence ≥ 60%.
+- checks the forecast every evening from 18:00 to 23:00 Asia/Almaty and alerts each subscription at most once per night, only for red nights with confidence ≥ 60%;
+- runs the Telegram bot in the same process when `TELEGRAM_BOT_TOKEN` is set.
+
+Users subscribe once and never need to open the page again. The server must run 24/7, see [Run 24/7](#run-247).
 
 ## Run
 
@@ -44,4 +47,14 @@ Check before the defence: **Send a test alert** on each device; the system notif
 | POST | `/api/alert` | Dashboard button; needs `X-Alert-Token` ([details](../docs/CONTRACT.md#alert-api)) |
 | GET | `/health` | Liveness check |
 
-Set `ALERT_SCHEDULE=off` to disable the daily job (for example on a second copy of the server).
+Set `ALERT_SCHEDULE=off` to disable the evening checks (for example on a second copy of the server).
+
+## Run 24/7
+
+Alerts work without anyone opening an app only while this server is running. You need:
+
+- an always-on machine with a **persistent disk** (subscriptions live in `data/notify.db`): a small VPS, or a cloud app with a volume. Free tiers that sleep or wipe the disk will lose alerts;
+- **HTTPS** at a stable address (`PUBLIC_URL`), because push subscriptions are bound to the site's address;
+- the same `.env`. Keep the VAPID keys: if they change, every browser has to subscribe again.
+
+For the hackathon a laptop with ngrok is enough. Keep it awake and plugged in for the whole demo day.

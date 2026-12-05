@@ -4,11 +4,15 @@ Users subscribe to CO alerts for a home: district, appliance, language (EN / RU 
 
 ## Run
 
+The bot runs **inside the alert server**: set `TELEGRAM_BOT_TOKEN` (from @BotFather) in `.env` and start the server:
+
 ```bash
 pip install -r requirements.txt
-cp .env.example .env            # set TELEGRAM_BOT_TOKEN (from @BotFather)
-python -m bot.bot               # from the repo root
+cp .env.example .env
+uvicorn web.server:app --port 8000
 ```
+
+For bot-only development, run `python -m bot.bot` and set `RUN_BOT=off` for the server. Two copies of the bot polling at once conflict.
 
 ## Commands
 
@@ -23,6 +27,6 @@ python -m bot.bot               # from the repo root
 
 ## How alerts reach the user
 
-This process only handles the conversation. Alerts (daily at 18:00 Asia/Almaty, or the dashboard's **Send alert** button) are sent by the alert server [`web/server.py`](../web/server.py) through the Bot API, so **run the server too**. Both processes share `data/notify.db`.
+The user presses **Start** once. After that, alerts arrive on their own: every evening (checks from 18:00 to 23:00 Asia/Almaty, at most one alert per night), or when the dashboard's **Send alert** button is pressed. The user never needs to open the bot again.
 
 Alert texts live in [`notify/messages.py`](../notify/messages.py) (≤ 160 characters); interface texts live in [`texts.py`](texts.py). Kazakh texts still need a native speaker's check.
