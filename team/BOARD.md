@@ -7,7 +7,7 @@ Only the Architect edits sections 1–3 and creates cards. Coders and the Review
 
 | Crit | Pts | Now | Missing evidence → card |
 |---|---:|:---:|---|
-| A MVP | 20 | 🟡 | `demo` serves map + card at `/` and push page at `/alerts`. Send alert button and offline cache exist on demo but are unreviewed (T05, T06); `/api/risk` still serves the mock on calm nights (T02); no red path on a calm night (T09) |
+| A MVP | 20 | 🟡 | `demo` serves map + card at `/` and push page at `/alerts`; `/api/risk` serves the real model (T02 ✅); offline cache ✅ (T06). Send alert payload is wrong (T05 CHANGES); channels not set up (T07); no red path on a calm night (T09) |
 | B Solution | 15 | 🟡 | Physics factors shown, but frost and device are missing and the JS model diverges (T03, T04) |
 | C Impact | 15 | ❌ | Numbers without sources in the repo (T13); slides (S1) |
 | D Feasibility | 15 | 🟡 | Alert rule, server and an Emergency Dept view exist (T05 in REVIEW); phone delivery not yet proven (T07); rollout slide (S1) |
