@@ -123,3 +123,11 @@ def test_night_key_after_midnight_belongs_to_evening():
     tz = ZoneInfo("Asia/Almaty")
     assert night_key(datetime(2026, 12, 7, 2, 0, tzinfo=tz)) == "2026-12-06"
     assert night_key(datetime(2026, 12, 6, 18, 0, tzinfo=tz)) == "2026-12-06"
+
+
+def test_model_empty_window_keeps_model_source(monkeypatch):
+    card = dict(get_risk("Medeu", "stove"), level="green", window=[])
+    monkeypatch.setenv("RISK_SOURCE", "auto")
+    monkeypatch.setattr("notify.risk._from_model", lambda d, dev: card)
+    risk = get_risk("Medeu", "stove")
+    assert risk["source"] == "model" and risk["window"] is None

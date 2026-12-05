@@ -24,6 +24,8 @@ def validate(risk: dict) -> dict:
         raise ValueError(f"Risk object is missing fields: {missing}")
     if risk["level"] not in LEVELS:
         raise ValueError(f"Bad level: {risk['level']!r}")
+    if risk["window"] == []:  # the model returns [] when there is no red hour
+        risk = {**risk, "window": None}
     window = risk["window"]
     if window is not None and len(window) != 2:
         raise ValueError(f"Bad window: {window!r}")
@@ -61,15 +63,15 @@ def get_risk(district: str, device: str = "open_chamber") -> dict:
     source = config.env("RISK_SOURCE", "auto").lower()
 
     if source == "mock":
-        return validate(_from_mock(district, device))
+        return {**validate(_from_mock(district, device)), "source": "mock"}
     if source == "model":
-        return validate(_from_model(district, device))
+        return {**validate(_from_model(district, device)), "source": "model"}
     try:
-        return validate(_from_model(district, device))
+        return {**validate(_from_model(district, device)), "source": "model"}
     except ModuleNotFoundError as e:
         if e.name not in ("model", "model.index"):  # model exists but a dependency is missing
             log.exception("model import failed for %s/%s; using mock", district, device)
         # otherwise the model is not written yet: the mock is the expected source
     except Exception:  # keep the demo alive if the model breaks
         log.exception("compute_night failed for %s/%s; using mock", district, device)
-    return validate(_from_mock(district, device))
+    return {**validate(_from_mock(district, device)), "source": "mock"}
