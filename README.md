@@ -79,16 +79,16 @@ The curated table is [`data/incidents.csv`](data/incidents.csv). It follows the 
 
 `id, night_start, place, lat, lon, timezone, device, report_time_local, injured, deaths, reported_equipment_issue, source`
 
-The table passes the same checks that `model/backtest.py` applies before scoring: required columns are present, every source is an http(s) URL, coordinates are in range, `device` is a known category, `report_time_local` lies inside its assigned night, and there is no duplicate `(lat, lon, night_start)`. A line-by-line port of `read_cases` returns zero excluded rows, and the 116 control nights reproduce the `control_nights` rule (same settlement, month, year and weekday, excluding other known incident nights at that point) exactly.
+The table follows the same contract as `model/backtest.py`: required columns are present, every source is an http(s) URL, coordinates are in range, `device` is a known category, and `report_time_local`, when present, is the time assigned to that night. The model's 20:00–08:00 window then excludes only the Astana 2023 case (08:50); the other 34 cases pass `read_cases`. `make_case_control.py` uses the same window, and its 113 control nights reproduce `collect()` exactly: same settlement, month, year and weekday, with every other known incident night at that point also dropped.
 
-- **35 cases** from 2021 to 2026, across 14 regions and cities and four IANA time zones (`Asia/Almaty`, `Asia/Qostanay`, `Asia/Atyrau`, `Asia/Aqtau`), with **46 deaths** and **107 people injured**. Kazakhstan moved to UTC+5 nationwide in March 2024; storing the IANA zone lets the model apply the offset that was valid on each night.
+- **35 cases** from 2021 to 2026, across 14 regions and cities and four IANA time zones (`Asia/Almaty`, `Asia/Qostanay`, `Asia/Atyrau`, `Asia/Aqtau`), with **46 deaths** and **107 people injured**. All 35 are catalogued; 34 fall inside the model's 20:00–08:00 window and are scored. Kazakhstan moved to UTC+5 nationwide in March 2024; storing the IANA zone lets the model apply the offset that was valid on each night.
 - Two extra columns, `region` and `notes`, support human review. The model ignores them.
-- `night_start` is the local evening on which the exposure night began. Reports between 00:00 and 08:59 belong to the previous calendar day; daytime discoveries belong to the previous evening; reports from 20:00 belong to the same day.
-- `report_time_local` is filled only when the source states the exact time and it falls between 20:00 and 08:59.
+- `night_start` is the local evening on which the exposure night began. Reports between 00:00 and 08:00 belong to the previous calendar day; daytime discoveries belong to the previous evening; reports from 20:00 belong to the same day. A report after 08:00 stays in the catalogue but is outside the overnight cohort.
+- `report_time_local` is filled only when the source states the exact time and it falls between 20:00 and 08:00.
 - `device` is one of `stove`, `open_chamber`, `closed_chamber`. Most cases are solid-fuel stoves; seven are open-chamber gas appliances (gas-fired stoves and boilers). Where a report says only "gas equipment" without the chamber type, the case is recorded as `open_chamber`; there are no confirmed closed-chamber (turbo) cases.
 - Every row has a public `source` URL. No case is invented, and no row is a duplicate.
 
-The case-crossover controls are in [`data/case_control.csv`](data/case_control.csv): 116 control nights, 3–4 per case, matched on settlement, calendar month, year and weekday, excluding other known incident nights at the same point. [`data/make_case_control.py`](data/make_case_control.py) validates the incident table against the contract and regenerates the controls:
+The case-crossover controls are in [`data/case_control.csv`](data/case_control.csv): 113 control nights, 3–4 per scored case, matched on settlement, calendar month, year and weekday; `collect()` also drops every other known incident night at the same point. [`data/make_case_control.py`](data/make_case_control.py) validates the incident table against the contract and regenerates the controls:
 
 ```bash
 python data/make_case_control.py           # validate and rewrite controls
@@ -99,7 +99,7 @@ python data/make_case_control.py --check   # validate only
 
 **Exclusions.** Examples of cases checked and rejected: a 2026 Shymkent death where the emergency service found no CO; a 2026 Aktobe case that remained an unconfirmed gas incident; a 2023 Ayagoz and a 2026 Karaganda fire; a 2025 train incident in Almaty; and cases before 2021.
 
-**Approximations.** Settlement coordinates come from OpenStreetMap Nominatim and are the settlement centre, not the exact house. A few nights are inferred when the report gives only a discovery date, a daytime discovery or says "the previous day"; these rows carry an explanatory note in the `notes` column (for example Turkestan 2021, Gorkoye 2021, Tomarly 2025 and Terenkol 2026). Where a report states an after-midnight discovery or admission time, the exposure night is placed on the preceding evening (Taraz 2023, Turkestan 2021); a report received the next morning is assigned to the previous night (Antonovka 2024). The Saryagash 2025 event is located in Akzhar village, Saryagash district, on the night of 24 November, following the Otyrar report of a morning incident. Two reports name only a district (Ulan 2024, Terenkol 2026); the district centre is used and the rows say so.
+**Approximations.** Settlement coordinates come from OpenStreetMap Nominatim and are the settlement centre, not the exact house. Only 8 of the 35 cases have an explicit source time; the other 27 are documented night by night in `notes`. Each note says whether the night comes from an event time, a discovery or admission time, a next-day report, or a publication-date inference. Publication-date-only rows are kept as approximations (for example Gorkoye 2021, Ulken Naryn 2022, Baskamys 2023 and Karaturyk 2024). Where a report states an after-midnight discovery or admission time, the exposure night is placed on the preceding evening (Taraz 2023, Turkestan 2021); a report received the next morning is assigned to the previous night (Antonovka 2024). The Saryagash 2025 event is located in Akzhar village, Saryagash district, on the night of 24 November, following the Otyrar report of a morning incident. Two reports name only a district (Ulan 2024, Terenkol 2026); the district centre is used and the rows say so. Taraz 2023 is recorded as `open_chamber` because the source names a heating stove running on natural gas; the Nura pilot labels the same case `stove`, and the difference is fuel type, not equipment class.
 
 ### Replay cases
 
@@ -117,7 +117,7 @@ Replay is descriptive: it shows the reconstructed night index and the factors be
 
 | Folder | Contents |
 |---|---|
-| `data/` | Weather client (`weather.py`), district points (`districts.csv`), curated incident database (`incidents.csv`: 35 cases), case-crossover controls (`case_control.csv`: 116 nights), validator and control generator (`make_case_control.py`), API cache |
+| `data/` | Weather client (`weather.py`), district points (`districts.csv`), curated incident database (`incidents.csv`: 35 cases, 34 scored), case-crossover controls (`case_control.csv`: 113 nights), validator and control generator (`make_case_control.py`), API cache |
 | `model/` | Risk index (`index.py`), backtest (`backtest.py`), results |
 | `app/` | Streamlit dashboard (`app.py`): district map, risk card, "why" chart, Emergency Dept view, replay, backtest |
 | `bot/` | Telegram bot: subscription by district, appliance and language (EN / RU / KZ) |
@@ -177,7 +177,7 @@ The weather data comes from Open-Meteo, which is free and needs no API key. Ever
 
 ## References
 
-- Dataset: [`data/incidents.csv`](data/incidents.csv) (35 cases) and [`data/case_control.csv`](data/case_control.csv) (116 matched control nights). Every incident row links to its public source in the `source` column.
+- Dataset: [`data/incidents.csv`](data/incidents.csv) (35 cases, 34 scored) and [`data/case_control.csv`](data/case_control.csv) (113 matched control nights). Every incident row links to its public source in the `source` column.
 - Kazakhstan Emergency Ministry and regional Emergency Departments: [gov.kz](https://www.gov.kz/memleket/entities/emer?lang=en) press releases. The 2023 incidents in Mankent, Zhylandy, Ust-Kamenogorsk, Petropavl, Astana, Novoishimskoye and Semey come from these releases.
 - News sources used for specific cases: [Tengrinews](https://tengrinews.kz), [Zakon.kz](https://www.zakon.kz), [NUR.KZ](https://www.nur.kz), [Kazinform](https://qazinform.com), [Sputnik Kazakhstan](https://ru.sputnik.kz), [Kazakhstan Today](https://www.kt.kz), [Informburo](https://informburo.kz), [Astana TV](https://astanatv.kz), [Lada.kz](https://www.lada.kz), [Azh.kz](https://azh.kz), [Total.kz](https://total.kz), [Baribar.kz](https://baribar.kz), [Egemen.kz](https://egemen.kz). The exact URL for each case is in `data/incidents.csv`.
 - Case-crossover method: Maclure M. *The case-crossover design: a method for studying transient effects on the risk of acute events.* American Journal of Epidemiology, 1991. [doi:10.1093/oxfordjournals.aje.a115853](https://doi.org/10.1093/oxfordjournals.aje.a115853)
