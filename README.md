@@ -49,8 +49,10 @@ evening alerts. Ctrl+C stops both.
 **4. Demo flow.**
 
 1. **Public dashboard**: the map and risk card for each district answer the four case questions. Switch the appliance to see the index change.
-2. **Emergency Dept view**: districts sorted by tonight's risk, with "Alert: YES/NO" from the alert rule. Click **Send alert** on a row and enter `ALERT_API_TOKEN` once. Every Telegram subscriber of that district receives the alert, and the page shows how many messages were sent.
-3. **Backtest & replay**: past incident nights and the pilot results, shown honestly (the red threshold never fired).
+2. **Emergency Dept view**: districts sorted by tonight's risk, with "Alert: YES/NO" from the alert rule. Click **Send alert** on a row (that district's subscribers) or **Send alert to all subscribers**. The server reads `ALERT_API_TOKEN` from its private `.env`; the dashboard never asks for or receives it. The page shows how many Telegram messages were sent.
+3. **Telegram demo**: send a clearly labelled `[DEMO]` "all clear" or "high danger" status through the bot (`POST /api/telegram-test`, same token rule). Use it to show a red alert on a calm night.
+4. **Expert view**: hourly weather inputs, model output and the Almaty wind rose behind each score.
+5. **Replay** and **Backtest**: past incident nights and the pilot results, shown honestly (the red threshold never fired).
 
 **Offline.** Keep the local server running, disconnect the internet and reload. The dashboard shows the
 cached forecast with its retrieval time (`python -m data.weather --offline` replays the bundled snapshot;
@@ -129,7 +131,7 @@ The source-linked registry contains 21 unique incident location-dates. Six have 
 
 | Folder | Contents |
 |---|---|
-| `data/` | Mansur handoff: 35 reported incidents, 116 proposed controls, structural validator; exposure nights require review |
+| `data/` | Mansur handoff: 35 reported incidents (34 inside the 20:00–08:00 window), 113 matched control nights, validator and control generator; exposure nights require review |
 | `model/` | Risk index (`index.py`), backtest (`backtest.py`), results |
 | `web/dashboard/` | District map, four-block risk card, appliance selector, Emergency Dept view, offline Backtest & replay panel |
 | `bot/` | Telegram bot: subscription by district, appliance and language (EN / RU / KZ) — [README](bot/README.md) |

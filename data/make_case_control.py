@@ -17,7 +17,9 @@ Usage:
 The model reads ``night_start`` as the local evening date on which the
 exposure night began (20:00 local time). Reports after midnight belong to
 the preceding evening. ``report_time_local`` is optional and, when present,
-must fall between 20:00 on ``night_start`` and 08:59 the next morning.
+must fall between 20:00 on ``night_start`` and 08:00 the next morning. Rows
+outside that window stay in the catalogue but are excluded from the
+overnight cohort and from the generated controls.
 """
 from __future__ import annotations
 
@@ -62,8 +64,24 @@ def read_rows(path: Path) -> list[dict[str, str]]:
         return rows
 
 
-def validate(rows: list[dict[str, str]]) -> list[str]:
+def in_overnight_window(row: dict[str, str]) -> bool:
+    """Return True when a row belongs to the scored 20:00-08:00 cohort.
+
+    Rows without ``report_time_local`` are accepted: the field is optional
+    and the night is assigned from the source text. Rows with an explicit
+    time are scored only when the time lies inside the model window.
+    """
+    if not row.get("report_time_local"):
+        return True
+    night = date.fromisoformat(row["night_start"])
+    report = datetime.fromisoformat(row["report_time_local"])
+    start = datetime.combine(night, datetime.min.time()).replace(hour=20)
+    return start <= report <= start + timedelta(hours=12)
+
+
+def validate(rows: list[dict[str, str]]) -> tuple[list[str], list[str]]:
     errors: list[str] = []
+    outside_window: list[str] = []
     seen_ids: set[str] = set()
     seen_points: set[tuple[float, float, str]] = set()
 
@@ -80,11 +98,6 @@ def validate(rows: list[dict[str, str]]) -> list[str]:
                 raise ValueError(f"unknown device {row['device']!r}")
             int(row["injured"])
             int(row["deaths"])
-            if row.get("report_time_local"):
-                report = datetime.fromisoformat(row["report_time_local"])
-                start = datetime.combine(night, datetime.min.time()).replace(hour=20)
-                if not start <= report <= start + timedelta(hours=12, minutes=59):
-                    raise ValueError("report_time_local outside assigned night")
             if key in seen_ids:
                 raise ValueError("duplicate id")
             point_night = (round(lat, 4), round(lon, 4), night.isoformat())
@@ -92,12 +105,14 @@ def validate(rows: list[dict[str, str]]) -> list[str]:
                 raise ValueError("duplicate location-night")
             seen_ids.add(key)
             seen_points.add(point_night)
+            if not in_overnight_window(row):
+                outside_window.append(key)
         except (ValueError, KeyError, TypeError) as exc:
             errors.append(f"line {line} ({key}): {exc}")
 
     if not 30 <= len(rows) <= 60:
         errors.append(f"sample size {len(rows)} is outside the planned 30-60 range")
-    return errors
+    return errors, outside_window
 
 
 def build_controls(rows: list[dict[str, str]]) -> list[dict[str, object]]:
@@ -108,6 +123,8 @@ def build_controls(rows: list[dict[str, str]]) -> list[dict[str, object]]:
 
     controls: list[dict[str, object]] = []
     for row in rows:
+        if not in_overnight_window(row):
+            continue
         night = date.fromisoformat(row["night_start"])
         point = (round(float(row["lat"]), 4), round(float(row["lon"]), 4))
         last_day = calendar.monthrange(night.year, night.month)[1]
@@ -134,7 +151,9 @@ def build_controls(rows: list[dict[str, str]]) -> list[dict[str, object]]:
 
 def write_controls(controls: list[dict[str, object]]) -> None:
     with CONTROLS.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=CONTROL_FIELDS)
+        writer = csv.DictWriter(
+            handle, fieldnames=CONTROL_FIELDS, lineterminator="\n"
+        )
         writer.writeheader()
         writer.writerows(controls)
 
@@ -145,7 +164,7 @@ def main() -> int:
     args = parser.parse_args()
 
     rows = read_rows(INCIDENTS)
-    errors = validate(rows)
+    errors, outside_window = validate(rows)
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
@@ -159,6 +178,9 @@ def main() -> int:
     for row in rows:
         years[row["night_start"][:4]] += 1
     print(f"incidents: {len(rows)}")
+    print(f"scored overnight cases: {len(rows) - len(outside_window)}")
+    if outside_window:
+        print(f"catalogue-only, outside 20:00-08:00: {', '.join(outside_window)}")
     print(f"year counts: {dict(sorted(years.items()))}")
     print(f"deaths: {sum(int(r['deaths']) for r in rows)}")
     print(f"injured: {sum(int(r['injured']) for r in rows)}")

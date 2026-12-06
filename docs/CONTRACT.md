@@ -83,3 +83,5 @@ Content-Type: application/json
 ```
 
 `status` must be `all_clear` or `high_risk`. `district` is optional; without it, each subscribed Telegram chat receives the selected status once.
+
+**Server-side secret rule.** `ALERT_API_TOKEN` is never exposed to the browser. Both control endpoints require the dashboard's configured same origin, including the public `PUBLIC_URL` used by ngrok.

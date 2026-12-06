@@ -108,3 +108,17 @@ def test_warm_loop_fetches_every_district_and_survives_errors(monkeypatch):
     with pytest.raises(asyncio.CancelledError):
         asyncio.run(server.warm_loop())
     assert len(seen) == 8 and "Zhetysu" in seen
+
+
+def test_dashboard_controls_require_configured_origin():
+    from types import SimpleNamespace
+
+    allowed = SimpleNamespace(headers={"origin": "http://testserver"}, base_url="http://testserver/")
+    server._require_dashboard_origin(allowed)
+
+    denied = SimpleNamespace(headers={"origin": "https://other.example"}, base_url="http://testserver/")
+    try:
+        server._require_dashboard_origin(denied)
+        assert False, "foreign origin must be rejected"
+    except Exception as error:
+        assert error.status_code == 403
