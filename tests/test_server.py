@@ -85,3 +85,25 @@ def test_evening_checks_every_hour_until_23():
     assert server.seconds_to_next_check(datetime(2026, 12, 6, 17, 0, tzinfo=tz)) == 3600
     assert server.seconds_to_next_check(datetime(2026, 12, 6, 18, 30, tzinfo=tz)) == 1800  # 19:00
     assert server.seconds_to_next_check(datetime(2026, 12, 6, 23, 30, tzinfo=tz)) == 18.5 * 3600  # 18:00 next day
+
+
+def test_warm_loop_fetches_every_district_and_survives_errors(monkeypatch):
+    import asyncio
+
+    import pytest
+
+    seen = []
+
+    def fake_get_risk(district, device):
+        seen.append(district)
+        if district == "Almaly":
+            raise OSError("Open-Meteo down")
+
+    async def stop(_seconds):
+        raise asyncio.CancelledError
+
+    monkeypatch.setattr(server, "get_risk", fake_get_risk)
+    monkeypatch.setattr(server.asyncio, "sleep", stop)
+    with pytest.raises(asyncio.CancelledError):
+        asyncio.run(server.warm_loop())
+    assert len(seen) == 8 and "Zhetysu" in seen

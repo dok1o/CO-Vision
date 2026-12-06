@@ -65,9 +65,13 @@ def body(risk: dict, lang: str = "en", label: str = None) -> str:
     """SMS-sized alert text. `label` names a relative's home, e.g. "Mom"."""
     lang = _lang(lang)
     level = risk["level"]
-    text = _BODY[lang][level].format(
+    template = _BODY[lang][level]
+    confidence = risk.get("confidence")
+    if confidence is None:
+        template = template.replace(" ({conf}% sure)", "").replace(" ({conf}%)", "")
+    text = template.format(
         window=_window(risk),
-        conf=round(float(risk.get("confidence", 0)) * 100),
+        conf=round(float(confidence) * 100) if confidence is not None else "",
         district=districts.get(risk["district"]).name(lang),
         action=_ACTION[lang][level],
     )

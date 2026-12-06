@@ -84,6 +84,24 @@ async def start_bot():
     return bot_app
 
 
+WARM_EVERY = timedelta(minutes=60)  # weather cache stays fresh for 2 h (data/weather.py)
+
+
+async def warm_loop():
+    """Keep the forecast cache warm so the dashboard never waits on a cold Open-Meteo fetch.
+
+    A cold start sends eight parallel fetches and can take 20-30 s; one district at a time
+    in the background keeps every /api/risk call on the cached path.
+    """
+    while True:
+        for d in districts.all_districts():
+            try:
+                await asyncio.to_thread(get_risk, d.key, "open_chamber")
+            except Exception:  # noqa: BLE001 - warming is best effort; requests still work
+                log.warning("Cache warm-up failed for %s", d.key, exc_info=True)
+        await asyncio.sleep(WARM_EVERY.total_seconds())
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     if not logging.getLogger().handlers:
@@ -94,14 +112,18 @@ async def lifespan(app: FastAPI):
         task = asyncio.create_task(alert_loop())
         log.info("Alert checks %s-%s %s", config.env("ALERT_TIME", "18:00"),
                  config.env("ALERT_RECHECK_UNTIL", "23:00"), config.env("ALERT_TZ", "Asia/Almaty"))
+    warm = None
+    if config.env("RISK_SOURCE", "auto").lower() != "mock" and config.env("WARM_CACHE", "on").lower() != "off":
+        warm = asyncio.create_task(warm_loop())
     bot_app = await start_bot()
     yield
     if bot_app:
         await bot_app.updater.stop()
         await bot_app.stop()
         await bot_app.shutdown()
-    if task:
-        task.cancel()
+    for t in (task, warm):
+        if t:
+            t.cancel()
 
 
 app = FastAPI(title="CO-Vision alerts", lifespan=lifespan)

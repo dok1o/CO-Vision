@@ -10,7 +10,8 @@ $envFile = Join-Path $root ".env"
 if (-not (Test-Path $envFile)) { throw ".env not found. Copy .env.example to .env and fill it in." }
 
 $domain = (Get-Content $envFile | Where-Object { $_ -match '^\s*NGROK_DOMAIN\s*=' } | Select-Object -First 1) -replace '^\s*NGROK_DOMAIN\s*=\s*', ''
-$domain = $domain.Trim()
+# Accept "my-team.ngrok-free.app" as well as "https://my-team.ngrok-free.app/".
+$domain = ($domain.Trim() -replace '^https?://', '') -replace '/+$', ''
 if (-not $domain) { throw "Set NGROK_DOMAIN in .env (for example my-team.ngrok-free.app)." }
 
 $python = Join-Path $root ".venv\Scripts\python.exe"

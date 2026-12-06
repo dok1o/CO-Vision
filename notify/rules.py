@@ -15,4 +15,6 @@ def level_for(index: float) -> str:
 
 def should_alert(risk: dict) -> bool:
     """Alert only on a red night that most forecast scenarios agree on."""
-    return risk.get("level") == "red" and float(risk.get("confidence", 0)) >= MIN_CONFIDENCE
+    confidence = risk.get("confidence")
+    return (not risk.get("weather_expired") and
+            risk.get("level") == "red" and confidence is not None and float(confidence) >= MIN_CONFIDENCE)

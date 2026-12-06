@@ -4,7 +4,59 @@
 
 Built for AIH 2026, "Carbon Monoxide" case.
 
-> The model runs on this branch. See the [analyst handoff](model/README.md) for the forecast contract, historical results, evidence and English defence notes.
+## Quick start (Windows)
+
+Requirements: Python 3.10+ (tested on 3.12), Git, and for phone demos [ngrok](https://ngrok.com/download).
+All commands run from the repository root in PowerShell.
+
+**1. Install once.**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+copy .env.example .env
+```
+
+Fill in `.env` (see the comments in [.env.example](.env.example)): `TELEGRAM_BOT_TOKEN` from @BotFather,
+VAPID keys from `.venv\Scripts\python web\gen_vapid.py`, any long random `ALERT_API_TOKEN`,
+and `NGROK_DOMAIN` (your free static domain, without `https://`). Never commit `.env`.
+
+**2. Check.**
+
+```powershell
+.venv\Scripts\python -m pytest -q
+```
+
+**3a. Run locally (laptop only).**
+
+```powershell
+.venv\Scripts\python -m uvicorn web.server:app --port 8000
+```
+
+Open http://localhost:8000. Wait for the "Python model v0 · GFS 31" banner and the eight districts.
+
+**3b. Run the stage demo (server + public HTTPS for phones).** Once per machine run
+`ngrok config add-authtoken <token>`, then:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-demo.ps1
+```
+
+The script starts the server and prints the public address. On the demo phone, open the Telegram bot
+and subscribe to a district. Browser push subscriptions (`<address>/alerts`) receive the scheduled
+evening alerts. Ctrl+C stops both.
+
+**4. Demo flow.**
+
+1. **Public dashboard**: the map and risk card for each district answer the four case questions. Switch the appliance to see the index change.
+2. **Emergency Dept view**: districts sorted by tonight's risk, with "Alert: YES/NO" from the alert rule. Click **Send alert** on a row and enter `ALERT_API_TOKEN` once. Every Telegram subscriber of that district receives the alert, and the page shows how many messages were sent.
+3. **Backtest & replay**: past incident nights and the pilot results, shown honestly (the red threshold never fired).
+
+**Offline.** Keep the local server running, disconnect the internet and reload. The dashboard shows the
+cached forecast with its retrieval time (`python -m data.weather --offline` replays the bundled snapshot;
+see the [weather handoff](data/README.md)). District outlines and scores are local; the street basemap needs the internet.
+
+> More detail: [model and analyst handoff](model/README.md), [alert server](web/README.md), [Telegram bot](bot/README.md), [dashboard](web/dashboard/README.md).
 
 ## The problem
 
@@ -109,22 +161,17 @@ The complete [forecast snapshot](model/forecast.json) contains real cards for ei
 
 Use Python 3.10 or newer. On systems without an IANA time zone database, including Windows, install `tzdata` with `python -m pip install tzdata`.
 
-```bash
-python -m unittest discover -v
-python -m model.weather
-python -m model.backtest
+```powershell
+.venv\Scripts\python -m pytest -q
+.venv\Scripts\python -m model.weather
+.venv\Scripts\python -m model.backtest
 ```
 
-The first command tests the model offline. The second refreshes two nights of forecast cards. The third reproduces the published pilot offline from the packaged ERA5 responses.
+The first command runs all tests offline. The second refreshes two nights of forecast cards. The third reproduces the published pilot offline from the packaged ERA5 responses.
 
 ## Run the dashboard and alerts
 
-```bash
-pip install -r requirements.txt
-uvicorn web.server:app --port 8000
-```
-
-Open http://localhost:8000 for the dashboard and http://localhost:8000/alerts for the push subscription page. The language can be switched in the header or with `?lang=en`, `?lang=ru` or `?lang=kk`. District polygons are stored in `web/dashboard/data/`; refresh them with `powershell -File scripts/fetch_districts.ps1`. `web/dashboard/preview.html` is a generated standalone build; rebuild it with `powershell -File scripts/build_preview.ps1`.
+See [Quick start](#quick-start-windows). Open http://localhost:8000 for the dashboard and http://localhost:8000/alerts for the push subscription page. Set `ALERT_SCHEDULE=off` to disable the evening alert scheduler during rehearsals. The language can be switched in the header or with `?lang=en`, `?lang=ru` or `?lang=kk`. District polygons are stored in `web/dashboard/data/`; refresh them with `powershell -File scripts/fetch_districts.ps1`. `web/dashboard/preview.html` is a generated standalone build; rebuild it with `powershell -File scripts/build_preview.ps1`.
 
 The weather data comes from Open-Meteo, which is free and needs no API key. Every API response is cached, so the dashboard also works offline from the last forecast.
 
@@ -147,7 +194,14 @@ The weather data comes from Open-Meteo, which is free and needs no API key. Ever
 - [Open-Meteo Forecast API](https://open-meteo.com/en/docs): hourly forecast
 - [Open-Meteo Ensemble API](https://open-meteo.com/en/docs/ensemble-api): forecast scenarios for confidence
 - [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api): ERA5 archive for the backtest
-- Kazakhstan Emergency Ministry and regional Emergency Departments (gov.kz), Tengrinews, Zakon.kz, NUR.KZ, Kazinform: incident reports
+- Kazakhstan Emergency Ministry and regional Emergency Departments (gov.kz), Tengrinews, Zakon.kz, NUR.KZ, Kazinform, Sputnik Kazakhstan, Kazakhstan Today, Informburo, Astana TV, Lada.kz, Azh.kz, Total.kz, Baribar.kz, Egemen.kz: incident reports (every row of [`data/incidents.csv`](data/incidents.csv) links to its source)
+- OpenStreetMap Nominatim: settlement coordinates for each incident (settlement centre, not the exact house); OpenStreetMap: district boundaries and map tiles
+
+## References
+
+- Case-crossover method: Maclure M. *The case-crossover design: a method for studying transient effects on the risk of acute events.* American Journal of Epidemiology, 1991. [doi:10.1093/oxfordjournals.aje.a115853](https://doi.org/10.1093/oxfordjournals.aje.a115853)
+- Carbon monoxide health effects and prevention: [CDC CO poisoning](https://www.cdc.gov/co/), World Health Organization air-quality guidelines.
+- Kazakhstan Emergency Ministry press releases: [gov.kz](https://www.gov.kz/memleket/entities/emer?lang=en).
 
 ## Analyst audit and offline evidence
 
@@ -155,4 +209,4 @@ See [the project audit](model/PROJECT_AUDIT.md) for verified components, role co
 
 After rerunning the pilot, run `python -m model.export_dashboard` and `powershell -File scripts/build_preview.ps1` to refresh the bundled Backtest & replay panel. It includes all six case timelines, 21 controls, winter results and all twelve weight variations. Open the dashboard and follow **Backtest & replay**. The saved preview contains the same evidence without an API request.
 
-The Nura dashboard reads the authoritative Python cards from `/api/risk`, including the night index, explanations and GFS agreement. Cached model cards retain their evening date and retrieval time. Browser estimates are explicitly labelled, and their ensemble agreement is withheld. The shared `demo` branch still needs this Nura update merged by the integrator.
+The Nura dashboard reads the authoritative Python cards from `/api/risk`, including the night index, explanations and GFS agreement. Cached model cards retain their evening date and retrieval time. Browser estimates are explicitly labelled, and their ensemble agreement is withheld.
