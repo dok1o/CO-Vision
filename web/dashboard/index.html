@@ -162,7 +162,8 @@
           <h2 data-i18n="sendAlertTitle">Send verified alert</h2>
           <p class="alert-rule-copy" data-i18n="alertRuleHelp">Alert: YES means a red night with at least 60% red ensemble scenarios. Send alert on a row is a manual dispatcher override and always sends.</p>
           <label id="alert-server-row"><span data-i18n="serverAddress">Server address</span><input id="alert-server" type="url" autocomplete="url" placeholder="https://alerts.example.kz"></label>
-          <label><span data-i18n="alertToken">Alert token</span><input id="alert-token" type="password" autocomplete="off" placeholder="X-Alert-Token"></label>
+          <label class="token-row"><span data-i18n="alertToken">Alert token</span><input id="alert-token" type="password" autocomplete="off" placeholder="X-Alert-Token"></label>
+          <button id="send-all-btn" class="row-alert-button send-all-button" type="button" data-i18n="sendAllAlert">Send alert to all subscribers</button>
           <p id="alert-send-status" class="alert-send-status" role="status"></p>
           <p class="secret-note" data-i18n="secretNote">The token stays in this browser session and is never committed to Git.</p>
         </aside>
@@ -177,7 +178,7 @@
         <div class="telegram-form">
           <label><span data-i18n="telegramAudience">Recipients</span><select id="telegram-district"></select></label>
           <label id="telegram-server-row"><span data-i18n="serverAddress">Server address</span><input id="telegram-server" type="url" autocomplete="url" placeholder="https://alerts.example.kz"></label>
-          <label><span data-i18n="alertToken">Alert token</span><input id="telegram-token" type="password" autocomplete="off" placeholder="X-Alert-Token"></label>
+          <label class="token-row"><span data-i18n="alertToken">Alert token</span><input id="telegram-token" type="password" autocomplete="off" placeholder="X-Alert-Token"></label>
           <div class="telegram-actions">
             <button type="button" class="telegram-send-button all-clear" data-telegram-status="all_clear" data-i18n="telegramAllClear">Send “All clear”</button>
             <button type="button" class="telegram-send-button high-risk" data-telegram-status="high_risk" data-i18n="telegramHighRisk">Send “High danger”</button>

@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Literal, Optional
 from zoneinfo import ZoneInfo
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -176,7 +176,24 @@ def _check_device(device: str) -> str:
     return device
 
 
-def _require_alert_token(value: str) -> None:
+LOOPBACK = {"127.0.0.1", "::1", "localhost"}
+PROXY_HEADERS = ("x-forwarded-for", "x-forwarded-host", "forwarded", "x-real-ip")
+
+
+def _is_operator_laptop(request: Optional[Request]) -> bool:
+    """True for the dashboard opened on the server machine itself (http://localhost:8000).
+
+    ngrok also connects from localhost, but it always adds forwarding headers, so
+    anyone reaching the server through the public address still needs the token.
+    """
+    if request is None or request.client is None or request.client.host not in LOOPBACK:
+        return False
+    return not any(h in request.headers for h in PROXY_HEADERS)
+
+
+def _require_alert_token(value: str, request: Optional[Request] = None) -> None:
+    if _is_operator_laptop(request):
+        return
     expected = config.env("ALERT_API_TOKEN")
     if not expected:
         raise HTTPException(503, "ALERT_API_TOKEN is not configured on the server")
@@ -256,18 +273,18 @@ def api_test_push(body: EndpointIn):
 
 
 @app.post("/api/alert")
-def api_alert(body: AlertIn, x_alert_token: str = Header(default="")):
+def api_alert(body: AlertIn, request: Request, x_alert_token: str = Header(default="")):
     """Dashboard "Send alert" button: alert Telegram subscribers only."""
-    _require_alert_token(x_alert_token)
+    _require_alert_token(x_alert_token, request)
     district_list = [_check_district(body.district)] if body.district else None
     return dispatch.run(force=body.force, districts=district_list, store=store,
                         channels=("telegram",)).as_dict()
 
 
 @app.post("/api/telegram-test")
-def api_telegram_test(body: TelegramTestIn, x_alert_token: str = Header(default="")):
+def api_telegram_test(body: TelegramTestIn, request: Request, x_alert_token: str = Header(default="")):
     """Send one of two labelled demo statuses to Telegram, never browser push."""
-    _require_alert_token(x_alert_token)
+    _require_alert_token(x_alert_token, request)
     district = _check_district(body.district) if body.district else None
     message = {
         "all_clear": (

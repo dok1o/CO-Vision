@@ -194,3 +194,4 @@ select { min-width: 220px; padding: 0 28px 5px 0; border: 0; border-bottom: 1px 
   .expert-charts { grid-template-columns: 1fr; }.wind-rose-card { grid-column: auto; }.expert-chart-head { flex-direction: column; }.expert-chart-legend { justify-content: flex-start; }.telegram-actions { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+.send-all-button { width: 100%; margin-top: 14px; padding: 11px 14px; font-size: 11px; }

@@ -94,3 +94,5 @@ Content-Type: application/json
 ```
 
 `status` must be `all_clear` or `high_risk`. `district` is optional; without it, each subscribed Telegram chat receives the selected status once.
+
+**Token rule.** `POST /api/alert` and `POST /api/telegram-test` accept requests without `X-Alert-Token` only from the server machine itself (loopback address, no proxy forwarding headers), so the operator laptop at `http://localhost:8000` sends with one click. Requests through ngrok or any other proxy still need the token.

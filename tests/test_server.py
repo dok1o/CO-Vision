@@ -107,3 +107,17 @@ def test_warm_loop_fetches_every_district_and_survives_errors(monkeypatch):
     with pytest.raises(asyncio.CancelledError):
         asyncio.run(server.warm_loop())
     assert len(seen) == 8 and "Zhetysu" in seen
+
+
+def test_operator_laptop_needs_no_token_but_ngrok_does():
+    from types import SimpleNamespace
+
+    def req(host, headers=None):
+        return SimpleNamespace(client=SimpleNamespace(host=host), headers=headers or {})
+
+    assert server._is_operator_laptop(req("127.0.0.1"))
+    assert server._is_operator_laptop(req("::1"))
+    # ngrok connects from localhost too, but always adds forwarding headers.
+    assert not server._is_operator_laptop(req("127.0.0.1", {"x-forwarded-for": "203.0.113.5"}))
+    assert not server._is_operator_laptop(req("192.168.1.20"))
+    assert not server._is_operator_laptop(None)

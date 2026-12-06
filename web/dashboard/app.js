@@ -25,7 +25,7 @@ const COPY = {
     deviceLabel: 'Heating appliance', deviceStove: 'Stove', deviceOpen: 'Open-chamber gas', deviceClosed: 'Closed-chamber (turbo)', deviceNote: '{temp} °C flue gas · ×{factor} index',
     overviewTab: 'Public dashboard', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Emergency operations', emergencyTitle: 'Tonight risk queue', emergencySubtitle: 'Districts ranked by the highest weather-risk score from 20:00 to 08:00.',
     districtColumn: 'District', scoreColumn: 'Score', levelColumn: 'Level', confidenceColumn: 'Reliability', ruleColumn: 'Alert rule', notificationServer: 'Telegram notification server', sendAlertTitle: 'Send Telegram alert', alertRuleHelp: 'Alert: YES means a red night with at least 60% red ensemble scenarios. Send alert on a row is a manual dispatcher override and always sends to Telegram.', serverAddress: 'Server address', alertToken: 'Alert token', sendAlert: 'Send alert', secretNote: 'The token stays in this browser session and is never committed to Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% red scenarios', unavailable: 'Unavailable', alertMissingConfig: 'Enter the server address and token.', alertNoEligible: 'No district meets the alert rule tonight. Manual send is still available.', alertSending: 'Sending alert…', alertFailed: 'Send failed: {message}', redHoursColumn: 'Red hours', alertSentCounts: 'Sent for {district}: {telegram} Telegram, {errors} failed.', alertBadToken: 'Wrong alert token.', alertNotConfigured: 'Alert server not configured.', alertTokenPrompt: 'Alert token (X-Alert-Token)',
-    telegramTab: 'Telegram demo', telegramLabel: 'Manual Telegram status', telegramTitle: 'Send a demo status through the bot', telegramSubtitle: 'Choose a district and send one of two clearly labelled demo scenarios.', telegramAudience: 'Recipients', telegramAll: 'All subscribers', telegramAllClear: 'Send “All clear”', telegramHighRisk: 'Send “High danger”', telegramSafetyTitle: 'Demo channel', telegramSafety: 'Only users who started the bot and subscribed receive the message. Every message is labelled DEMO and browser push is not triggered.', telegramSending: 'Sending to Telegram…', telegramSent: 'Delivered to {sent} Telegram chat(s); {errors} failed.',
+    telegramTab: 'Telegram demo', telegramLabel: 'Manual Telegram status', telegramTitle: 'Send a demo status through the bot', telegramSubtitle: 'Choose a district and send one of two clearly labelled demo scenarios.', telegramAudience: 'Recipients', telegramAll: 'All subscribers', sendAllAlert: 'Send alert to all subscribers', telegramAllClear: 'Send “All clear”', telegramHighRisk: 'Send “High danger”', telegramSafetyTitle: 'Demo channel', telegramSafety: 'Only users who started the bot and subscribed receive the message. Every message is labelled DEMO and browser push is not triggered.', telegramSending: 'Sending to Telegram…', telegramSent: 'Delivered to {sent} Telegram chat(s); {errors} failed.',
     expertTab: 'For experts', expertLabel: 'Meteorological detail', expertTitle: 'Forecast data for experts', expertSubtitle: 'Hourly inputs and model output for transparent review.', expertTime: 'Time', expertTemp: 'Air °C', expertT850: '850 hPa °C', expertHumidity: 'Humidity', expertWind: 'Wind m/s', expertGust: 'Gust m/s', expertCode: 'Weather code', expertRisk: 'Index', expertLevel: 'Level', expertNote: 'Source: Open-Meteo. The 850 hPa temperature is used to estimate inversion; the index is not a direct CO measurement.', expertNightPeak: 'Night peak', expertMinTemp: 'Minimum air temperature', expertMaxHumidity: 'Maximum humidity', expertMaxWind: 'Maximum gust', expertLoading: 'Loading detailed weather data…', expertFailed: 'Detailed weather data could not be loaded.',
     expertAtmosphereLabel: 'Atmosphere', expertAtmosphereTitle: 'Temperature and humidity', expertAirLegend: 'Air', expertT850Legend: '850 hPa', expertHumidityLegend: 'Humidity', expertWindLabel: 'Air flow', expertWindTitle: 'Wind and gust profile', expertWindLegend: 'Wind', expertGustLegend: 'Gust', expertWindRoseLabel: 'Almaty · 48 hours', expertWindRoseTitle: 'Wind rose', expertDirection: 'Direction', expertWindRoseNote: 'Prevailing wind: {direction} · {share}% of hours · average {speed} m/s',
     replayTab: 'Replay', replayLabel: 'Historical case replay', replayTitle: 'Reconstruct an incident night', replayCaseLabel: 'Documented case', openSource: 'Open source ↗', selectReplay: 'Select a case to load historical weather.', replayLoading: 'Loading ERA5 historical weather…', replayFailed: 'Historical weather could not be loaded: {message}', incidentNight: 'Incident night', archiveNote: 'ERA5 archive · inversion proxy: humidity >95% and wind <2 m/s', nightPeak: 'Night peak', peakTime: 'Peak time', peoplePoisoned: '{count} people poisoned', replayBanner: 'Replay: {place}, {date} — {people}',
@@ -54,7 +54,7 @@ const COPY = {
     deviceLabel: 'Тип отопительного прибора', deviceStove: 'Печь', deviceOpen: 'Газовая открытая камера', deviceClosed: 'Закрытая камера (турбо)', deviceNote: 'Газы {temp} °C · индекс ×{factor}',
     overviewTab: 'Общий дашборд', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Оперативный режим ЧС', emergencyTitle: 'Риски на сегодняшнюю ночь', emergencySubtitle: 'Районы отсортированы по максимальному погодному риску с 20:00 до 08:00.',
     districtColumn: 'Район', scoreColumn: 'Балл', levelColumn: 'Уровень', confidenceColumn: 'Надёжность', ruleColumn: 'Правило', notificationServer: 'Сервер Telegram-уведомлений', sendAlertTitle: 'Отправить в Telegram', alertRuleHelp: 'Alert: YES — красная ночь и не менее 60% красных сценариев. Send alert в строке — ручная отправка диспетчером в Telegram.', serverAddress: 'Адрес сервера', alertToken: 'Токен оповещений', sendAlert: 'Send alert', secretNote: 'Токен хранится только в текущей сессии браузера и не попадает в Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% красных сценариев', unavailable: 'Недоступно', alertMissingConfig: 'Введите адрес сервера и токен.', alertNoEligible: 'Сегодня ни один район не проходит правило. Ручная отправка доступна.', alertSending: 'Отправляем оповещение…', alertFailed: 'Ошибка отправки: {message}', redHoursColumn: 'Красные часы', alertSentCounts: 'Отправлено ({district}): Telegram {telegram}, ошибок {errors}.', alertBadToken: 'Неверный токен оповещений.', alertNotConfigured: 'Сервер оповещений не настроен.', alertTokenPrompt: 'Токен оповещений (X-Alert-Token)',
-    telegramTab: 'Демо Telegram', telegramLabel: 'Ручной статус в Telegram', telegramTitle: 'Отправить демо-статус через бота', telegramSubtitle: 'Выберите район и отправьте один из двух явно обозначенных демо-сценариев.', telegramAudience: 'Получатели', telegramAll: 'Все подписчики', telegramAllClear: 'Отправить «Всё хорошо»', telegramHighRisk: 'Отправить «Высокая опасность»', telegramSafetyTitle: 'Демо-канал', telegramSafety: 'Сообщение получат только подписчики бота. Каждое сообщение помечено как ДЕМО; browser push не запускается.', telegramSending: 'Отправляем в Telegram…', telegramSent: 'Доставлено в {sent} Telegram-чат(ов); ошибок: {errors}.',
+    telegramTab: 'Демо Telegram', telegramLabel: 'Ручной статус в Telegram', telegramTitle: 'Отправить демо-статус через бота', telegramSubtitle: 'Выберите район и отправьте один из двух явно обозначенных демо-сценариев.', telegramAudience: 'Получатели', telegramAll: 'Все подписчики', sendAllAlert: 'Отправить всем подписчикам', telegramAllClear: 'Отправить «Всё хорошо»', telegramHighRisk: 'Отправить «Высокая опасность»', telegramSafetyTitle: 'Демо-канал', telegramSafety: 'Сообщение получат только подписчики бота. Каждое сообщение помечено как ДЕМО; browser push не запускается.', telegramSending: 'Отправляем в Telegram…', telegramSent: 'Доставлено в {sent} Telegram-чат(ов); ошибок: {errors}.',
     expertTab: 'Для экспертов', expertLabel: 'Метеорологические данные', expertTitle: 'Подробный прогноз для экспертов', expertSubtitle: 'Почасовые входные данные и результат модели для прозрачной проверки.', expertTime: 'Время', expertTemp: 'Воздух °C', expertT850: '850 гПа °C', expertHumidity: 'Влажность', expertWind: 'Ветер м/с', expertGust: 'Порывы м/с', expertCode: 'Код погоды', expertRisk: 'Индекс', expertLevel: 'Уровень', expertNote: 'Источник: Open-Meteo. Температура на 850 гПа используется для оценки инверсии; индекс не является прямым измерением CO.', expertNightPeak: 'Ночной пик', expertMinTemp: 'Минимальная температура', expertMaxHumidity: 'Максимальная влажность', expertMaxWind: 'Максимальный порыв', expertLoading: 'Загружаем подробные погодные данные…', expertFailed: 'Не удалось загрузить подробные погодные данные.',
     expertAtmosphereLabel: 'Атмосфера', expertAtmosphereTitle: 'Температура и влажность', expertAirLegend: 'Воздух', expertT850Legend: '850 гПа', expertHumidityLegend: 'Влажность', expertWindLabel: 'Воздушный поток', expertWindTitle: 'Ветер и порывы', expertWindLegend: 'Ветер', expertGustLegend: 'Порывы', expertWindRoseLabel: 'Алматы · 48 часов', expertWindRoseTitle: 'Роза ветров', expertDirection: 'Направление', expertWindRoseNote: 'Преобладающий ветер: {direction} · {share}% часов · средняя скорость {speed} м/с',
     replayTab: 'Replay', replayLabel: 'Повтор исторического случая', replayTitle: 'Восстановить ночь происшествия', replayCaseLabel: 'Подтверждённый случай', openSource: 'Открыть источник ↗', selectReplay: 'Выберите случай для загрузки архивной погоды.', replayLoading: 'Загружаем историческую погоду ERA5…', replayFailed: 'Не удалось загрузить архивную погоду: {message}', incidentNight: 'Ночь происшествия', archiveNote: 'Архив ERA5 · прокси инверсии: влажность >95% и ветер <2 м/с', nightPeak: 'Пик за ночь', peakTime: 'Время пика', peoplePoisoned: '{count} человека отравились', replayBanner: 'Replay: {place}, {date} — {people}',
@@ -83,7 +83,7 @@ const COPY = {
     deviceLabel: 'Жылыту құрылғысы', deviceStove: 'Пеш', deviceOpen: 'Ашық камералы газ', deviceClosed: 'Жабық камера (турбо)', deviceNote: 'Газ температурасы {temp} °C · индекс ×{factor}',
     overviewTab: 'Жалпы дашборд', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Төтенше жағдай режимі', emergencyTitle: 'Бүгінгі түнгі қауіп кезегі', emergencySubtitle: 'Аудандар 20:00–08:00 аралығындағы ең жоғары ауа райы қаупі бойынша реттелген.',
     districtColumn: 'Аудан', scoreColumn: 'Балл', levelColumn: 'Деңгей', confidenceColumn: 'Сенімділік', ruleColumn: 'Ереже', notificationServer: 'Telegram хабарлама сервері', sendAlertTitle: 'Telegram-ға жіберу', alertRuleHelp: 'Alert: YES — қызыл түн және кемінде 60% қызыл сценарий. Жолдағы Send alert — диспетчердің Telegram-ға қолмен жіберуі.', serverAddress: 'Сервер мекенжайы', alertToken: 'Ескерту токені', sendAlert: 'Send alert', secretNote: 'Токен тек осы браузер сессиясында сақталады және Git-ке түспейді.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% қызыл сценарий', unavailable: 'Қолжетімсіз', alertMissingConfig: 'Сервер мекенжайы мен токенді енгізіңіз.', alertNoEligible: 'Бүгін бірде-бір аудан ережеге сай емес. Қолмен жіберу қолжетімді.', alertSending: 'Ескерту жіберілуде…', alertFailed: 'Жіберу қатесі: {message}', redHoursColumn: 'Қызыл сағаттар', alertSentCounts: 'Жіберілді ({district}): Telegram {telegram}, қате {errors}.', alertBadToken: 'Ескерту токені қате.', alertNotConfigured: 'Ескерту сервері бапталмаған.', alertTokenPrompt: 'Ескерту токені (X-Alert-Token)',
-    telegramTab: 'Telegram демосы', telegramLabel: 'Telegram-дағы қолмен статус', telegramTitle: 'Бот арқылы демо-статус жіберу', telegramSubtitle: 'Ауданды таңдап, екі демо-сценарийдің бірін жіберіңіз.', telegramAudience: 'Алушылар', telegramAll: 'Барлық жазылушылар', telegramAllClear: '«Бәрі жақсы» жіберу', telegramHighRisk: '«Жоғары қауіп» жіберу', telegramSafetyTitle: 'Демо арна', telegramSafety: 'Хабарламаны тек бот жазылушылары алады. Әр хабарлама ДЕМО деп белгіленеді; browser push іске қосылмайды.', telegramSending: 'Telegram-ға жіберілуде…', telegramSent: '{sent} Telegram чатқа жеткізілді; қате: {errors}.',
+    telegramTab: 'Telegram демосы', telegramLabel: 'Telegram-дағы қолмен статус', telegramTitle: 'Бот арқылы демо-статус жіберу', telegramSubtitle: 'Ауданды таңдап, екі демо-сценарийдің бірін жіберіңіз.', telegramAudience: 'Алушылар', telegramAll: 'Барлық жазылушылар', sendAllAlert: 'Барлық жазылушыларға жіберу', telegramAllClear: '«Бәрі жақсы» жіберу', telegramHighRisk: '«Жоғары қауіп» жіберу', telegramSafetyTitle: 'Демо арна', telegramSafety: 'Хабарламаны тек бот жазылушылары алады. Әр хабарлама ДЕМО деп белгіленеді; browser push іске қосылмайды.', telegramSending: 'Telegram-ға жіберілуде…', telegramSent: '{sent} Telegram чатқа жеткізілді; қате: {errors}.',
     expertTab: 'Сарапшыларға', expertLabel: 'Метеорологиялық деректер', expertTitle: 'Сарапшыларға арналған толық болжам', expertSubtitle: 'Ашық тексеруге арналған сағаттық кіріс деректері мен модель нәтижесі.', expertTime: 'Уақыт', expertTemp: 'Ауа °C', expertT850: '850 гПа °C', expertHumidity: 'Ылғалдылық', expertWind: 'Жел м/с', expertGust: 'Екпін м/с', expertCode: 'Ауа райы коды', expertRisk: 'Индекс', expertLevel: 'Деңгей', expertNote: 'Дереккөз: Open-Meteo. 850 гПа температурасы инверсияны бағалау үшін қолданылады; индекс CO-ны тікелей өлшемейді.', expertNightPeak: 'Түнгі шың', expertMinTemp: 'Ең төмен температура', expertMaxHumidity: 'Ең жоғары ылғалдылық', expertMaxWind: 'Ең жоғары екпін', expertLoading: 'Толық ауа райы деректері жүктелуде…', expertFailed: 'Толық ауа райы деректерін жүктеу мүмкін болмады.',
     expertAtmosphereLabel: 'Атмосфера', expertAtmosphereTitle: 'Температура және ылғалдылық', expertAirLegend: 'Ауа', expertT850Legend: '850 гПа', expertHumidityLegend: 'Ылғалдылық', expertWindLabel: 'Ауа ағыны', expertWindTitle: 'Жел және екпін', expertWindLegend: 'Жел', expertGustLegend: 'Екпін', expertWindRoseLabel: 'Алматы · 48 сағат', expertWindRoseTitle: 'Жел раушаны', expertDirection: 'Бағыт', expertWindRoseNote: 'Басым жел: {direction} · сағаттардың {share}% · орташа жылдамдық {speed} м/с',
     replayTab: 'Replay', replayLabel: 'Тарихи жағдайды қайталау', replayTitle: 'Оқиға түнін қалпына келтіру', replayCaseLabel: 'Расталған жағдай', openSource: 'Дереккөзді ашу ↗', selectReplay: 'Архивтік ауа райын жүктеу үшін жағдайды таңдаңыз.', replayLoading: 'ERA5 тарихи ауа райы жүктелуде…', replayFailed: 'Архивтік ауа райын жүктеу мүмкін болмады: {message}', incidentNight: 'Оқиға түні', archiveNote: 'ERA5 архиві · инверсия проксиі: ылғал >95% және жел <2 м/с', nightPeak: 'Түнгі шың', peakTime: 'Шың уақыты', peoplePoisoned: '{count} адам зардап шекті', replayBanner: 'Replay: {place}, {date} — {people}',
@@ -431,6 +431,7 @@ function renderEmergency() {
     const redHours = result.nightHours.filter((hour) => hour.score >= 60).length;
     return `<div class="emergency-row"><div class="emergency-rank"><b>${String(index + 1).padStart(2, '0')}</b><strong>${districtName(result.district)}</strong></div><strong class="emergency-score">${Math.round(score)}</strong><span class="risk-badge ${level(score)}">${levelLabel(score)}</span><span class="emergency-red-hours">${redHours}</span><span class="emergency-confidence">${Number.isFinite(confidence) ? tr('redAgreement', { value: Math.round(confidence) }) : tr('unavailable')}</span><span class="alert-rule ${canAlert ? 'yes' : 'no'}">${tr(canAlert ? 'alertYes' : 'alertNo')}</span><button type="button" class="row-alert-button" data-alert-district="${result.district.id}"${state.alertSending ? ' disabled' : ''}>${tr('sendAlert')}</button></div>`;
   }).join('');
+  if ($('send-all-btn')) $('send-all-btn').disabled = state.alertSending;
   const status = $('alert-send-status');
   if (state.alertStatusKey) status.textContent = tr(state.alertStatusKey, state.alertStatusVars);
   else if (!alertServer()) status.textContent = tr('alertMissingConfig');
@@ -440,6 +441,19 @@ function renderEmergency() {
 }
 // Served by FastAPI (D7): the alert API is on the same origin, so no address is needed.
 const sameOriginServer = /^https?:$/.test(browserLocation.protocol || '');
+// On http://localhost the server trusts the operator laptop, so no token is needed.
+const operatorLaptop = sameOriginServer && ['localhost', '127.0.0.1', '[::1]'].includes(browserLocation.hostname);
+async function postWithToken(url, body, tokenInput) {
+  const send = (token) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { 'X-Alert-Token': token } : {}) }, body: JSON.stringify(body) });
+  let token = $(tokenInput).value.trim(), response = await send(token);
+  if (response.status === 401) {
+    token = (window.prompt(tr('alertTokenPrompt')) || '').trim();
+    if (token) response = await send(token);
+  }
+  const keep = response.status === 401 ? '' : token;
+  $(tokenInput).value = keep; browserSession.setItem('co-vision-alert-token', keep);
+  return response;
+}
 function alertServer() {
   return (typeof document !== 'undefined' && $('alert-server').value.trim()) || (sameOriginServer ? browserLocation.origin : '');
 }
@@ -449,7 +463,7 @@ function alertEndpoint(serverAddress) {
   return url.toString();
 }
 // Contract (docs/CONTRACT.md › Alert API): one district per call; force:true is the manual dispatcher override.
-function alertPayload(districtId) { return { district: districtId, force: true }; }
+function alertPayload(districtId) { return districtId ? { district: districtId, force: true } : { force: true }; }
 function alertResultStatus(httpStatus, report = {}) {
   if (httpStatus === 401) return { key: 'alertBadToken', cls: 'error' };
   if (httpStatus === 503) return { key: 'alertNotConfigured', cls: 'error' };
@@ -459,18 +473,14 @@ function alertResultStatus(httpStatus, report = {}) {
 async function sendAlert(districtId) {
   if (state.alertSending) return;
   const server = alertServer();
-  let token = $('alert-token').value.trim();
-  if (server && !token) { token = (window.prompt(tr('alertTokenPrompt')) || '').trim(); $('alert-token').value = token; }
-  if (!server || !token) { state.alertStatusKey = 'alertMissingConfig'; state.alertStatusVars = {}; state.alertStatusClass = 'error'; renderEmergency(); return; }
+  if (!server) { state.alertStatusKey = 'alertMissingConfig'; state.alertStatusVars = {}; state.alertStatusClass = 'error'; renderEmergency(); return; }
   if (!sameOriginServer) browserStorage.setItem('co-vision-alert-server', server);
-  browserSession.setItem('co-vision-alert-token', token);
-  const result = state.forecasts.get(districtId), name = result ? districtName(result.district) : districtId;
+  const result = districtId && state.forecasts.get(districtId), name = result ? districtName(result.district) : (districtId || tr('telegramAll'));
   state.alertSending = true; state.alertStatusKey = 'alertSending'; state.alertStatusVars = {}; state.alertStatusClass = ''; renderEmergency();
   try {
-    const response = await fetch(alertEndpoint(server), { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Alert-Token': token }, body: JSON.stringify(alertPayload(districtId)) });
+    const response = await postWithToken(alertEndpoint(server), alertPayload(districtId), 'alert-token');
     if (!response.ok && ![401, 503].includes(response.status)) throw new Error(`HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''}`);
     const outcome = alertResultStatus(response.status, response.ok ? await response.json() : {});
-    if (response.status === 401) { $('alert-token').value = ''; browserSession.setItem('co-vision-alert-token', ''); }
     state.alertStatusKey = outcome.key; state.alertStatusVars = { district: name, ...outcome.vars }; state.alertStatusClass = outcome.cls;
   } catch (error) {
     state.alertStatusKey = 'alertFailed'; state.alertStatusVars = { message: error.message }; state.alertStatusClass = 'error';
@@ -498,16 +508,13 @@ function renderTelegramStatus(key = null, vars = {}, cls = '') {
 async function sendTelegramStatus(status) {
   if (state.telegramSending) return;
   const server = telegramServer();
-  let token = $('telegram-token').value.trim();
-  if (server && !token) { token = (window.prompt(tr('alertTokenPrompt')) || '').trim(); $('telegram-token').value = token; }
-  if (!server || !token) { renderTelegramStatus('alertMissingConfig', {}, 'error'); return; }
+  if (!server) { renderTelegramStatus('alertMissingConfig', {}, 'error'); return; }
   if (!sameOriginServer) browserStorage.setItem('co-vision-alert-server', server);
-  browserSession.setItem('co-vision-alert-token', token);
   state.telegramSending = true; renderTelegramStatus('telegramSending');
   try {
     const district = $('telegram-district').value || null;
-    const response = await fetch(telegramTestEndpoint(server), { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Alert-Token': token }, body: JSON.stringify({ status, district }) });
-    if (response.status === 401) { $('telegram-token').value = ''; browserSession.setItem('co-vision-alert-token', ''); renderTelegramStatus('alertBadToken', {}, 'error'); return; }
+    const response = await postWithToken(telegramTestEndpoint(server), { status, district }, 'telegram-token');
+    if (response.status === 401) { renderTelegramStatus('alertBadToken', {}, 'error'); return; }
     if (response.status === 503) { renderTelegramStatus('alertNotConfigured', {}, 'error'); return; }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const report = await response.json();
@@ -823,6 +830,8 @@ function init() {
   document.querySelectorAll('[data-telegram-status]').forEach((button) => button.addEventListener('click', () => sendTelegramStatus(button.dataset.telegramStatus)));
   $('expert-district').addEventListener('change', renderExpert);
   if (sameOriginServer) { $('alert-server-row').style.display = 'none'; $('telegram-server-row').style.display = 'none'; }
+  if (operatorLaptop) document.querySelectorAll('.token-row, .secret-note').forEach((element) => { element.style.display = 'none'; });
+  $('send-all-btn').addEventListener('click', () => sendAlert(null));
   applyTranslations(); initMap();
   state.countdownTimer = setInterval(updateCountdown, 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && state.nextRefreshAt && Date.now() >= state.nextRefreshAt.getTime()) loadForecasts({ silent: true }); });
