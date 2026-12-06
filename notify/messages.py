@@ -58,7 +58,8 @@ def _window(risk: dict) -> str:
     window = risk.get("window")
     if not window:
         return ""
-    return f"{window[0][-5:]}-{window[1][-5:]}"  # "2026-12-06T22:00" -> "22:00"
+    # "2026-12-06T22:00" or "2026-12-06T22:00+05:00" -> "22:00" (not the "+05:00" offset)
+    return f"{window[0][11:16]}-{window[1][11:16]}"
 
 
 def body(risk: dict, lang: str = "en", label: str = None) -> str:
@@ -87,3 +88,40 @@ def body(risk: dict, lang: str = "en", label: str = None) -> str:
 
 def title(risk: dict, lang: str = "en") -> str:
     return _TITLE[_lang(lang)][risk["level"]]
+
+
+# Telegram has room for a readable card: one fact per line, with emoji markers.
+_ICON = {"red": "🔴", "yellow": "🟡", "green": "🟢"}
+_HEAD = {
+    "en": {"red": "CO DANGER TONIGHT", "yellow": "CO RISK: MODERATE", "green": "CO RISK: LOW"},
+    "ru": {"red": "УГАРНЫЙ ГАЗ: ОПАСНО", "yellow": "УГАРНЫЙ ГАЗ: СРЕДНИЙ РИСК", "green": "УГАРНЫЙ ГАЗ: НИЗКИЙ РИСК"},
+    "kk": {"red": "ИІС ГАЗЫ: ҚАУІП ЖОҒАРЫ", "yellow": "ИІС ГАЗЫ: ҚАУІП ОРТАША", "green": "ИІС ГАЗЫ: ҚАУІП ТӨМЕН"},
+}
+_LINES = {
+    "en": {"when": "Danger window", "tonight": "Tonight", "sure": "{conf}% of forecast scenarios agree",
+           "todo": "What to do:", "sos": "If the CO alarm sounds or someone feels unwell, go outside and call 112."},
+    "ru": {"when": "Опасное время", "tonight": "Сегодня ночью", "sure": "{conf}% сценариев прогноза согласны",
+           "todo": "Что сделать:", "sos": "Если сработал датчик CO или кому-то плохо, выйдите на улицу и звоните 112."},
+    "kk": {"when": "Қауіпті уақыт", "tonight": "Бүгін түнде", "sure": "Болжам сценарийлерінің {conf}% келіседі",
+           "todo": "Не істеу керек:", "sos": "CO датчигі іске қосылса немесе біреудің жағдайы нашарласа, сыртқа шығып, 112-ге қоңырау шалыңыз."},
+}
+
+
+def telegram(risk: dict, lang: str = "en", label: str = None) -> str:
+    """Multi-line Telegram alert: headline, place, time, agreement, steps, emergency line."""
+    lang, level = _lang(lang), risk["level"]
+    words = _LINES[lang]
+    place = districts.get(risk["district"]).name(lang)
+    label = (label or "").strip()
+    lines = [f"{_ICON[level]} {_HEAD[lang][level]}", "",
+             f"📍 {place}" + (f" · 🏠 {label}" if label else "")]
+    window = _window(risk)
+    lines.append(f"⏰ {words['when']}: {window.replace('-', '–')}" if window else f"🌙 {words['tonight']}")
+    confidence = risk.get("confidence")
+    if level == "red" and confidence is not None:
+        lines.append("📊 " + words["sure"].format(conf=round(float(confidence) * 100)))
+    steps = [s.strip().rstrip(".") for s in _ACTION[lang][level].split(",")]
+    lines += ["", f"✅ {words['todo']}"] + [f"• {s[:1].upper()}{s[1:]}" for s in steps]
+    if level != "green":
+        lines += ["", f"🆘 {words['sos']}"]
+    return "\n".join(lines)

@@ -101,7 +101,7 @@ def run(force=False, districts=None, store=None, risk_fn=get_risk,
             risk = selected(sub)
             if risk is None:
                 continue
-            if tg_send(sub["chat_id"], messages.body(risk, sub["lang"], sub["label"])):
+            if tg_send(sub["chat_id"], messages.telegram(risk, sub["lang"], sub["label"])):
                 report.telegram_sent += 1
                 mark("tg", sub["id"])
             else:

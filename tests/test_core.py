@@ -149,3 +149,23 @@ def test_model_empty_window_keeps_model_source(monkeypatch):
     monkeypatch.setattr("notify.risk._from_model", lambda d, dev: card)
     risk = get_risk("Medeu", "stove")
     assert risk["source"] == "model" and risk["window"] is None
+
+
+def test_window_ignores_timezone_offset():
+    from notify import messages
+    risk = {"window": ["2026-12-06T22:00+05:00", "2026-12-07T06:00+05:00"]}
+    assert messages._window(risk) == "22:00-06:00"
+
+
+@pytest.mark.parametrize("lang", ["en", "ru", "kk"])
+@pytest.mark.parametrize("level", ["red", "yellow", "green"])
+def test_telegram_card_is_multiline_with_emoji(lang, level):
+    from notify import messages
+    risk = {"district": "Medeu", "level": level, "confidence": 0.74,
+            "window": ["2026-12-06T22:00+05:00", "2026-12-07T06:00+05:00"] if level == "red" else None}
+    text = messages.telegram(risk, lang, "Mom")
+    lines = text.split("\n")
+    assert lines[0].startswith({"red": "🔴", "yellow": "🟡", "green": "🟢"}[level])
+    assert "" in lines and any(line.startswith("• ") for line in lines) and "🏠 Mom" in text
+    if level == "red":
+        assert "22:00–06:00" in text and "74%" in text and "🆘" in text

@@ -297,18 +297,31 @@ def api_telegram_test(body: TelegramTestIn, request: Request, x_alert_token: str
     """Send one of two labelled demo statuses to Telegram, never browser push."""
     _require_dashboard_origin(request, x_alert_token)
     district = _check_district(body.district) if body.district else None
-    message = {
-        "all_clear": (
-            "[DEMO] CO-Vision: ALL CLEAR. No high weather-related CO risk is shown.\n"
-            "[ДЕМО] Всё хорошо: высокий погодный риск CO не выявлен.\n"
-            "[ДЕМО] Қауіп жоғары емес: CO бойынша жоғары ауа райы қаупі анықталмады."
-        ),
-        "high_risk": (
-            "[DEMO] CO-Vision: HIGH DANGER. Ventilate, check the CO alarm and leave immediately if anyone feels unwell; call 112.\n"
-            "[ДЕМО] ВЫСОКАЯ ОПАСНОСТЬ. Проветрите помещение, проверьте датчик CO; при плохом самочувствии выйдите и звоните 112.\n"
-            "[ДЕМО] ЖОҒАРЫ ҚАУІП. Бөлмені желдетіп, CO датчигін тексеріңіз; жағдай нашарласа сыртқа шығып, 112-ге қоңырау шалыңыз."
-        ),
-    }[body.status]
+    message = "\n".join({
+        "all_clear": [
+            "🟢 CO-Vision · ALL CLEAR",
+            "🧪 DEMO MESSAGE",
+            "",
+            "ENG · ALL CLEAR: no high weather-related CO risk tonight.",
+            "",
+            "РУС · Всё хорошо: высокий погодный риск CO не выявлен.",
+            "",
+            "ҚАЗ · Қауіп жоғары емес: CO бойынша жоғары ауа райы қаупі анықталмады.",
+        ],
+        "high_risk": [
+            "🔴 CO-Vision · HIGH DANGER",
+            "🧪 DEMO MESSAGE",
+            "",
+            "ENG · HIGH DANGER: ventilate the room and check your CO alarm.",
+            "🆘 If anyone feels unwell, go outside and call 112.",
+            "",
+            "РУС · ВЫСОКАЯ ОПАСНОСТЬ: проветрите помещение и проверьте датчик CO.",
+            "🆘 При плохом самочувствии выйдите на улицу и звоните 112.",
+            "",
+            "ҚАЗ · ЖОҒАРЫ ҚАУІП: бөлмені желдетіп, CO датчигін тексеріңіз.",
+            "🆘 Жағдай нашарласа, сыртқа шығып, 112-ге қоңырау шалыңыз.",
+        ],
+    }[body.status])
     chat_ids = {
         sub["chat_id"] for sub in store.list_tg()
         if district is None or sub["district"].lower() == district.lower()

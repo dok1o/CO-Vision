@@ -70,7 +70,7 @@ async def ask_device(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
 
 def risk_text(sub: dict) -> str:
     risk = get_risk(sub["district"], sub["device"])
-    return messages.body(risk, sub["lang"], sub.get("label"))
+    return messages.telegram(risk, sub["lang"], sub.get("label"))
 
 
 # Commands
