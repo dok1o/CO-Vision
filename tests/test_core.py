@@ -30,11 +30,20 @@ def test_label_is_prefixed():
     assert messages.body(get_risk("Nauryzbay", "stove"), "ru", "Мама").startswith("Мама: ")
 
 
+@pytest.mark.parametrize("lang", messages.LANGS)
+def test_manual_alert_without_ensemble(lang):
+    risk = dict(get_risk("Nauryzbay", "stove"), confidence=None)
+    text = messages.body(risk, lang)
+    assert "%" not in text and "22:00-05:00" in text
+
+
 # Rules and risk
 def test_alert_rule():
     assert should_alert({"level": "red", "confidence": 0.76})
     assert not should_alert({"level": "red", "confidence": 0.52})
     assert not should_alert({"level": "yellow", "confidence": 0.9})
+    assert not should_alert({"level": "red", "confidence": None})
+    assert not should_alert({"level": "red", "confidence": 1, "weather_expired": True})
 
 
 def test_closed_chamber_lowers_risk():
