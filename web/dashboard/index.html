@@ -194,8 +194,13 @@
         <label><span data-i18n="districtColumn">District</span><select id="expert-district"></select></label>
       </div>
       <div id="expert-summary" class="expert-summary"></div>
+      <div class="expert-charts">
+        <article class="expert-chart-card"><div class="expert-chart-head"><div><p class="section-label" data-i18n="expertAtmosphereLabel">Atmosphere</p><h3 data-i18n="expertAtmosphereTitle">Temperature and humidity</h3></div><div class="expert-chart-legend"><span><i class="temp"></i><span data-i18n="expertAirLegend">Air</span></span><span><i class="upper"></i><span data-i18n="expertT850Legend">850 hPa</span></span><span><i class="humidity"></i><span data-i18n="expertHumidityLegend">Humidity</span></span></div></div><div id="expert-atmosphere-chart" class="expert-chart" role="img"></div></article>
+        <article class="expert-chart-card"><div class="expert-chart-head"><div><p class="section-label" data-i18n="expertWindLabel">Air flow</p><h3 data-i18n="expertWindTitle">Wind and gust profile</h3></div><div class="expert-chart-legend"><span><i class="wind"></i><span data-i18n="expertWindLegend">Wind</span></span><span><i class="gust"></i><span data-i18n="expertGustLegend">Gust</span></span></div></div><div id="expert-wind-chart" class="expert-chart" role="img"></div></article>
+        <article class="expert-chart-card wind-rose-card"><div class="expert-chart-head"><div><p class="section-label" data-i18n="expertWindRoseLabel">Almaty · 48 hours</p><h3 data-i18n="expertWindRoseTitle">Wind rose</h3></div></div><div id="expert-wind-rose" class="wind-rose" role="img"></div><p id="expert-wind-rose-note" class="wind-rose-note"></p></article>
+      </div>
       <article class="expert-table-card">
-        <div class="expert-table-scroll"><table><thead><tr><th data-i18n="expertTime">Time</th><th data-i18n="expertTemp">Air °C</th><th data-i18n="expertT850">850 hPa °C</th><th data-i18n="expertHumidity">Humidity</th><th data-i18n="expertWind">Wind m/s</th><th data-i18n="expertGust">Gust m/s</th><th data-i18n="expertCode">Weather code</th><th data-i18n="expertRisk">Index</th><th data-i18n="expertLevel">Level</th></tr></thead><tbody id="expert-rows"></tbody></table></div>
+        <div class="expert-table-scroll"><table><thead><tr><th data-i18n="expertTime">Time</th><th data-i18n="expertTemp">Air °C</th><th data-i18n="expertT850">850 hPa °C</th><th data-i18n="expertHumidity">Humidity</th><th data-i18n="expertWind">Wind m/s</th><th data-i18n="expertDirection">Direction</th><th data-i18n="expertGust">Gust m/s</th><th data-i18n="expertCode">Weather code</th><th data-i18n="expertRisk">Index</th><th data-i18n="expertLevel">Level</th></tr></thead><tbody id="expert-rows"></tbody></table></div>
       </article>
       <p class="expert-note" data-i18n="expertNote">Source: Open-Meteo. The 850 hPa temperature is used to estimate inversion; the index is not a direct CO measurement.</p>
     </section>

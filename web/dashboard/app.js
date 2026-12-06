@@ -27,6 +27,7 @@ const COPY = {
     districtColumn: 'District', scoreColumn: 'Score', levelColumn: 'Level', confidenceColumn: 'Reliability', ruleColumn: 'Alert rule', notificationServer: 'Telegram notification server', sendAlertTitle: 'Send Telegram alert', alertRuleHelp: 'Alert: YES means a red night with at least 60% red ensemble scenarios. Send alert on a row is a manual dispatcher override and always sends to Telegram.', serverAddress: 'Server address', alertToken: 'Alert token', sendAlert: 'Send alert', secretNote: 'The token stays in this browser session and is never committed to Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% red scenarios', unavailable: 'Unavailable', alertMissingConfig: 'Enter the server address and token.', alertNoEligible: 'No district meets the alert rule tonight. Manual send is still available.', alertSending: 'Sending alert…', alertFailed: 'Send failed: {message}', redHoursColumn: 'Red hours', alertSentCounts: 'Sent for {district}: {telegram} Telegram, {errors} failed.', alertBadToken: 'Wrong alert token.', alertNotConfigured: 'Alert server not configured.', alertTokenPrompt: 'Alert token (X-Alert-Token)',
     telegramTab: 'Telegram demo', telegramLabel: 'Manual Telegram status', telegramTitle: 'Send a demo status through the bot', telegramSubtitle: 'Choose a district and send one of two clearly labelled demo scenarios.', telegramAudience: 'Recipients', telegramAll: 'All subscribers', telegramAllClear: 'Send “All clear”', telegramHighRisk: 'Send “High danger”', telegramSafetyTitle: 'Demo channel', telegramSafety: 'Only users who started the bot and subscribed receive the message. Every message is labelled DEMO and browser push is not triggered.', telegramSending: 'Sending to Telegram…', telegramSent: 'Delivered to {sent} Telegram chat(s); {errors} failed.',
     expertTab: 'For experts', expertLabel: 'Meteorological detail', expertTitle: 'Forecast data for experts', expertSubtitle: 'Hourly inputs and model output for transparent review.', expertTime: 'Time', expertTemp: 'Air °C', expertT850: '850 hPa °C', expertHumidity: 'Humidity', expertWind: 'Wind m/s', expertGust: 'Gust m/s', expertCode: 'Weather code', expertRisk: 'Index', expertLevel: 'Level', expertNote: 'Source: Open-Meteo. The 850 hPa temperature is used to estimate inversion; the index is not a direct CO measurement.', expertNightPeak: 'Night peak', expertMinTemp: 'Minimum air temperature', expertMaxHumidity: 'Maximum humidity', expertMaxWind: 'Maximum gust', expertLoading: 'Loading detailed weather data…', expertFailed: 'Detailed weather data could not be loaded.',
+    expertAtmosphereLabel: 'Atmosphere', expertAtmosphereTitle: 'Temperature and humidity', expertAirLegend: 'Air', expertT850Legend: '850 hPa', expertHumidityLegend: 'Humidity', expertWindLabel: 'Air flow', expertWindTitle: 'Wind and gust profile', expertWindLegend: 'Wind', expertGustLegend: 'Gust', expertWindRoseLabel: 'Almaty · 48 hours', expertWindRoseTitle: 'Wind rose', expertDirection: 'Direction', expertWindRoseNote: 'Prevailing wind: {direction} · {share}% of hours · average {speed} m/s',
     replayTab: 'Replay', replayLabel: 'Historical case replay', replayTitle: 'Reconstruct an incident night', replayCaseLabel: 'Documented case', openSource: 'Open source ↗', selectReplay: 'Select a case to load historical weather.', replayLoading: 'Loading ERA5 historical weather…', replayFailed: 'Historical weather could not be loaded: {message}', incidentNight: 'Incident night', archiveNote: 'ERA5 archive · inversion proxy: humidity >95% and wind <2 m/s', nightPeak: 'Night peak', peakTime: 'Peak time', peoplePoisoned: '{count} people poisoned', replayBanner: 'Replay: {place}, {date} — {people}',
     backtestTab: 'Backtest', backtestLabel: 'Retrospective validation', backtestTitle: 'Incident nights vs matched controls', backtestSource: 'Frozen pilot · Nura model', backtestLoading: 'Loading backtest results…', backtestFailed: 'Backtest results could not be loaded.', poisoningNights: 'Poisoning nights', controlNights: 'Control nights', meanIndex: 'mean index', backtestSummary: 'Poisoning nights: mean index {cases} vs {controls} on control nights, n = {n}', incidentValue: 'Incident night', controlsValue: 'Control nights', importantContext: 'Important context', backtestCaveat: 'Small sample from news reports; next step — calibration on Emergency Dept data.',
     timelineLabel: '48-hour outlook', timelineTitle: 'Risk by hour', driversLabel: 'Transparent model', driversTitle: 'Why this score?',
@@ -55,6 +56,7 @@ const COPY = {
     districtColumn: 'Район', scoreColumn: 'Балл', levelColumn: 'Уровень', confidenceColumn: 'Надёжность', ruleColumn: 'Правило', notificationServer: 'Сервер Telegram-уведомлений', sendAlertTitle: 'Отправить в Telegram', alertRuleHelp: 'Alert: YES — красная ночь и не менее 60% красных сценариев. Send alert в строке — ручная отправка диспетчером в Telegram.', serverAddress: 'Адрес сервера', alertToken: 'Токен оповещений', sendAlert: 'Send alert', secretNote: 'Токен хранится только в текущей сессии браузера и не попадает в Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% красных сценариев', unavailable: 'Недоступно', alertMissingConfig: 'Введите адрес сервера и токен.', alertNoEligible: 'Сегодня ни один район не проходит правило. Ручная отправка доступна.', alertSending: 'Отправляем оповещение…', alertFailed: 'Ошибка отправки: {message}', redHoursColumn: 'Красные часы', alertSentCounts: 'Отправлено ({district}): Telegram {telegram}, ошибок {errors}.', alertBadToken: 'Неверный токен оповещений.', alertNotConfigured: 'Сервер оповещений не настроен.', alertTokenPrompt: 'Токен оповещений (X-Alert-Token)',
     telegramTab: 'Демо Telegram', telegramLabel: 'Ручной статус в Telegram', telegramTitle: 'Отправить демо-статус через бота', telegramSubtitle: 'Выберите район и отправьте один из двух явно обозначенных демо-сценариев.', telegramAudience: 'Получатели', telegramAll: 'Все подписчики', telegramAllClear: 'Отправить «Всё хорошо»', telegramHighRisk: 'Отправить «Высокая опасность»', telegramSafetyTitle: 'Демо-канал', telegramSafety: 'Сообщение получат только подписчики бота. Каждое сообщение помечено как ДЕМО; browser push не запускается.', telegramSending: 'Отправляем в Telegram…', telegramSent: 'Доставлено в {sent} Telegram-чат(ов); ошибок: {errors}.',
     expertTab: 'Для экспертов', expertLabel: 'Метеорологические данные', expertTitle: 'Подробный прогноз для экспертов', expertSubtitle: 'Почасовые входные данные и результат модели для прозрачной проверки.', expertTime: 'Время', expertTemp: 'Воздух °C', expertT850: '850 гПа °C', expertHumidity: 'Влажность', expertWind: 'Ветер м/с', expertGust: 'Порывы м/с', expertCode: 'Код погоды', expertRisk: 'Индекс', expertLevel: 'Уровень', expertNote: 'Источник: Open-Meteo. Температура на 850 гПа используется для оценки инверсии; индекс не является прямым измерением CO.', expertNightPeak: 'Ночной пик', expertMinTemp: 'Минимальная температура', expertMaxHumidity: 'Максимальная влажность', expertMaxWind: 'Максимальный порыв', expertLoading: 'Загружаем подробные погодные данные…', expertFailed: 'Не удалось загрузить подробные погодные данные.',
+    expertAtmosphereLabel: 'Атмосфера', expertAtmosphereTitle: 'Температура и влажность', expertAirLegend: 'Воздух', expertT850Legend: '850 гПа', expertHumidityLegend: 'Влажность', expertWindLabel: 'Воздушный поток', expertWindTitle: 'Ветер и порывы', expertWindLegend: 'Ветер', expertGustLegend: 'Порывы', expertWindRoseLabel: 'Алматы · 48 часов', expertWindRoseTitle: 'Роза ветров', expertDirection: 'Направление', expertWindRoseNote: 'Преобладающий ветер: {direction} · {share}% часов · средняя скорость {speed} м/с',
     replayTab: 'Replay', replayLabel: 'Повтор исторического случая', replayTitle: 'Восстановить ночь происшествия', replayCaseLabel: 'Подтверждённый случай', openSource: 'Открыть источник ↗', selectReplay: 'Выберите случай для загрузки архивной погоды.', replayLoading: 'Загружаем историческую погоду ERA5…', replayFailed: 'Не удалось загрузить архивную погоду: {message}', incidentNight: 'Ночь происшествия', archiveNote: 'Архив ERA5 · прокси инверсии: влажность >95% и ветер <2 м/с', nightPeak: 'Пик за ночь', peakTime: 'Время пика', peoplePoisoned: '{count} человека отравились', replayBanner: 'Replay: {place}, {date} — {people}',
     backtestTab: 'Бэктест', backtestLabel: 'Ретроспективная проверка', backtestTitle: 'Ночи отравлений и контрольные ночи', backtestSource: 'Зафиксированный пилот · модель Нуры', backtestLoading: 'Загружаем результаты бэктеста…', backtestFailed: 'Не удалось загрузить результаты бэктеста.', poisoningNights: 'Ночи отравлений', controlNights: 'Контрольные ночи', meanIndex: 'средний индекс', backtestSummary: 'Ночи отравлений: средний индекс {cases} против {controls} в контрольные ночи, n = {n}', incidentValue: 'Ночь отравления', controlsValue: 'Контрольные ночи', importantContext: 'Важное ограничение', backtestCaveat: 'Малая выборка из новостных сообщений; следующий шаг — калибровка на данных приёмных отделений.',
     timelineLabel: 'Прогноз на 48 часов', timelineTitle: 'Риск по часам', driversLabel: 'Прозрачная модель', driversTitle: 'Из чего складывается оценка?',
@@ -83,6 +85,7 @@ const COPY = {
     districtColumn: 'Аудан', scoreColumn: 'Балл', levelColumn: 'Деңгей', confidenceColumn: 'Сенімділік', ruleColumn: 'Ереже', notificationServer: 'Telegram хабарлама сервері', sendAlertTitle: 'Telegram-ға жіберу', alertRuleHelp: 'Alert: YES — қызыл түн және кемінде 60% қызыл сценарий. Жолдағы Send alert — диспетчердің Telegram-ға қолмен жіберуі.', serverAddress: 'Сервер мекенжайы', alertToken: 'Ескерту токені', sendAlert: 'Send alert', secretNote: 'Токен тек осы браузер сессиясында сақталады және Git-ке түспейді.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% қызыл сценарий', unavailable: 'Қолжетімсіз', alertMissingConfig: 'Сервер мекенжайы мен токенді енгізіңіз.', alertNoEligible: 'Бүгін бірде-бір аудан ережеге сай емес. Қолмен жіберу қолжетімді.', alertSending: 'Ескерту жіберілуде…', alertFailed: 'Жіберу қатесі: {message}', redHoursColumn: 'Қызыл сағаттар', alertSentCounts: 'Жіберілді ({district}): Telegram {telegram}, қате {errors}.', alertBadToken: 'Ескерту токені қате.', alertNotConfigured: 'Ескерту сервері бапталмаған.', alertTokenPrompt: 'Ескерту токені (X-Alert-Token)',
     telegramTab: 'Telegram демосы', telegramLabel: 'Telegram-дағы қолмен статус', telegramTitle: 'Бот арқылы демо-статус жіберу', telegramSubtitle: 'Ауданды таңдап, екі демо-сценарийдің бірін жіберіңіз.', telegramAudience: 'Алушылар', telegramAll: 'Барлық жазылушылар', telegramAllClear: '«Бәрі жақсы» жіберу', telegramHighRisk: '«Жоғары қауіп» жіберу', telegramSafetyTitle: 'Демо арна', telegramSafety: 'Хабарламаны тек бот жазылушылары алады. Әр хабарлама ДЕМО деп белгіленеді; browser push іске қосылмайды.', telegramSending: 'Telegram-ға жіберілуде…', telegramSent: '{sent} Telegram чатқа жеткізілді; қате: {errors}.',
     expertTab: 'Сарапшыларға', expertLabel: 'Метеорологиялық деректер', expertTitle: 'Сарапшыларға арналған толық болжам', expertSubtitle: 'Ашық тексеруге арналған сағаттық кіріс деректері мен модель нәтижесі.', expertTime: 'Уақыт', expertTemp: 'Ауа °C', expertT850: '850 гПа °C', expertHumidity: 'Ылғалдылық', expertWind: 'Жел м/с', expertGust: 'Екпін м/с', expertCode: 'Ауа райы коды', expertRisk: 'Индекс', expertLevel: 'Деңгей', expertNote: 'Дереккөз: Open-Meteo. 850 гПа температурасы инверсияны бағалау үшін қолданылады; индекс CO-ны тікелей өлшемейді.', expertNightPeak: 'Түнгі шың', expertMinTemp: 'Ең төмен температура', expertMaxHumidity: 'Ең жоғары ылғалдылық', expertMaxWind: 'Ең жоғары екпін', expertLoading: 'Толық ауа райы деректері жүктелуде…', expertFailed: 'Толық ауа райы деректерін жүктеу мүмкін болмады.',
+    expertAtmosphereLabel: 'Атмосфера', expertAtmosphereTitle: 'Температура және ылғалдылық', expertAirLegend: 'Ауа', expertT850Legend: '850 гПа', expertHumidityLegend: 'Ылғалдылық', expertWindLabel: 'Ауа ағыны', expertWindTitle: 'Жел және екпін', expertWindLegend: 'Жел', expertGustLegend: 'Екпін', expertWindRoseLabel: 'Алматы · 48 сағат', expertWindRoseTitle: 'Жел раушаны', expertDirection: 'Бағыт', expertWindRoseNote: 'Басым жел: {direction} · сағаттардың {share}% · орташа жылдамдық {speed} м/с',
     replayTab: 'Replay', replayLabel: 'Тарихи жағдайды қайталау', replayTitle: 'Оқиға түнін қалпына келтіру', replayCaseLabel: 'Расталған жағдай', openSource: 'Дереккөзді ашу ↗', selectReplay: 'Архивтік ауа райын жүктеу үшін жағдайды таңдаңыз.', replayLoading: 'ERA5 тарихи ауа райы жүктелуде…', replayFailed: 'Архивтік ауа райын жүктеу мүмкін болмады: {message}', incidentNight: 'Оқиға түні', archiveNote: 'ERA5 архиві · инверсия проксиі: ылғал >95% және жел <2 м/с', nightPeak: 'Түнгі шың', peakTime: 'Шың уақыты', peoplePoisoned: '{count} адам зардап шекті', replayBanner: 'Replay: {place}, {date} — {people}',
     backtestTab: 'Бэктест', backtestLabel: 'Ретроспективті тексеру', backtestTitle: 'Улану түндері және бақылау түндері', backtestSource: 'Бекітілген пилот · Нұра моделі', backtestLoading: 'Бэктест нәтижелері жүктелуде…', backtestFailed: 'Бэктест нәтижелерін жүктеу мүмкін болмады.', poisoningNights: 'Улану түндері', controlNights: 'Бақылау түндері', meanIndex: 'орташа индекс', backtestSummary: 'Улану түндері: орташа индекс {cases}, бақылау түндерінде {controls}, n = {n}', incidentValue: 'Улану түні', controlsValue: 'Бақылау түндері', importantContext: 'Маңызды шектеу', backtestCaveat: 'Жаңалықтардан алынған шағын іріктеме; келесі қадам — қабылдау бөлімдерінің деректерімен калибрлеу.',
     timelineLabel: '48 сағаттық болжам', timelineTitle: 'Сағаттық қауіп', driversLabel: 'Түсінікті модель', driversTitle: 'Баға неден құралады?',
@@ -103,7 +106,7 @@ const COPY = {
 };
 
 const COLORS = { low: '#17824f', medium: '#d89b00', high: '#c9413a', empty: '#9aa49d' };
-const FORECAST_FIELDS = ['temperature_2m', 'temperature_850hPa', 'relative_humidity_2m', 'wind_speed_10m', 'wind_gusts_10m', 'weather_code'];
+const FORECAST_FIELDS = ['temperature_2m', 'temperature_850hPa', 'relative_humidity_2m', 'wind_speed_10m', 'wind_direction_10m', 'wind_gusts_10m', 'weather_code'];
 const RISK_WEIGHTS = { draft: .30, thaw: .20, inversion: .20, fog: .10, gust: .10, frost: .10 };
 const DEVICES = {
   stove: { flueTemperature: 200, multiplier: 1.0 },
@@ -520,6 +523,64 @@ function populateExpertDistrict() {
 function expertValue(value, digits = 1, suffix = '') {
   return Number.isFinite(Number(value)) ? `${Number(value).toFixed(digits)}${suffix}` : '—';
 }
+function chartPath(values, x, y) {
+  return values.map((value, index) => `${index ? 'L' : 'M'}${x(index).toFixed(1)},${y(Number(value)).toFixed(1)}`).join(' ');
+}
+function expertChartLabels(hours, x, baseline) {
+  return [0, 12, 24, 36, hours.length - 1].filter((value, index, all) => value >= 0 && value < hours.length && all.indexOf(value) === index)
+    .map((index) => `<text x="${x(index)}" y="${baseline}" text-anchor="middle">${formatShortHour(hours[index].time)}</text>`).join('');
+}
+function atmosphereChart(hours) {
+  const width = 760, height = 245, left = 44, right = 42, top = 20, bottom = 34;
+  const x = (index) => left + index * (width - left - right) / Math.max(1, hours.length - 1);
+  const temperatures = hours.flatMap((row) => [Number(row.temperature_2m), Number(row.temperature_850hPa)]).filter(Number.isFinite);
+  const minTemp = Math.floor(Math.min(...temperatures) - 2), maxTemp = Math.ceil(Math.max(...temperatures) + 2);
+  const yTemp = (value) => top + (maxTemp - value) / Math.max(1, maxTemp - minTemp) * (height - top - bottom);
+  const yHumidity = (value) => top + (100 - value) / 100 * (height - top - bottom);
+  const grids = [0, .25, .5, .75, 1].map((ratio) => { const y = top + ratio * (height - top - bottom), temp = Math.round(maxTemp - ratio * (maxTemp - minTemp)), humidity = Math.round(100 - ratio * 100); return `<line x1="${left}" x2="${width-right}" y1="${y}" y2="${y}"/><text x="${left-8}" y="${y+3}" text-anchor="end">${temp}°</text><text x="${width-right+8}" y="${y+3}">${humidity}%</text>`; }).join('');
+  const humidityArea = `${left},${height-bottom} ${hours.map((row, index) => `${x(index)},${yHumidity(Number(row.relative_humidity_2m))}`).join(' ')} ${width-right},${height-bottom}`;
+  return `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"><g class="expert-grid">${grids}</g><polygon class="humidity-area" points="${humidityArea}"/><path class="expert-line temp-line" d="${chartPath(hours.map((row) => row.temperature_2m), x, yTemp)}"/><path class="expert-line upper-line" d="${chartPath(hours.map((row) => row.temperature_850hPa), x, yTemp)}"/><g class="expert-axis-labels">${expertChartLabels(hours, x, height-8)}</g></svg>`;
+}
+function windChart(hours) {
+  const width = 760, height = 245, left = 42, right = 18, top = 20, bottom = 34;
+  const x = (index) => left + index * (width - left - right) / Math.max(1, hours.length - 1);
+  const maxValue = Math.max(5, Math.ceil(Math.max(...hours.flatMap((row) => [Number(row.wind_speed_10m), Number(row.wind_gusts_10m)]).filter(Number.isFinite)) / 5) * 5);
+  const y = (value) => top + (maxValue - value) / maxValue * (height - top - bottom);
+  const grids = [0, .25, .5, .75, 1].map((ratio) => { const gridY = top + ratio * (height - top - bottom), value = Math.round(maxValue - ratio * maxValue); return `<line x1="${left}" x2="${width-right}" y1="${gridY}" y2="${gridY}"/><text x="${left-8}" y="${gridY+3}" text-anchor="end">${value}</text>`; }).join('');
+  const gustArea = `${left},${height-bottom} ${hours.map((row, index) => `${x(index)},${y(Number(row.wind_gusts_10m))}`).join(' ')} ${width-right},${height-bottom}`;
+  return `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"><g class="expert-grid">${grids}</g><polygon class="gust-area" points="${gustArea}"/><path class="expert-line gust-line" d="${chartPath(hours.map((row) => row.wind_gusts_10m), x, y)}"/><path class="expert-line wind-line" d="${chartPath(hours.map((row) => row.wind_speed_10m), x, y)}"/><g class="expert-axis-labels">${expertChartLabels(hours, x, height-8)}</g><text class="chart-unit" x="8" y="12">m/s</text></svg>`;
+}
+function polarPoint(cx, cy, radius, degrees) {
+  const radians = (degrees - 90) * Math.PI / 180;
+  return { x: cx + radius * Math.cos(radians), y: cy + radius * Math.sin(radians) };
+}
+function windRose(hours) {
+  const names = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  const sectors = names.map((name) => ({ name, count: 0, speed: 0 }));
+  hours.forEach((row) => {
+    const direction = Number(row.wind_direction_10m), speed = Number(row.wind_speed_10m);
+    if (!Number.isFinite(direction) || !Number.isFinite(speed)) return;
+    const sector = sectors[Math.floor(((direction + 22.5) % 360) / 45)]; sector.count += 1; sector.speed += speed;
+  });
+  sectors.forEach((sector) => { sector.average = sector.count ? sector.speed / sector.count : 0; });
+  const maxCount = Math.max(1, ...sectors.map((sector) => sector.count)), maxSpeed = Math.max(1, ...sectors.map((sector) => sector.average));
+  const cx = 150, cy = 150, outer = 108;
+  const rings = [27, 54, 81, 108].map((radius) => `<circle cx="${cx}" cy="${cy}" r="${radius}"/>`).join('');
+  const spokes = names.map((name, index) => { const end = polarPoint(cx, cy, outer, index * 45), label = polarPoint(cx, cy, outer + 18, index * 45); return `<line x1="${cx}" y1="${cy}" x2="${end.x}" y2="${end.y}"/><text x="${label.x}" y="${label.y+4}" text-anchor="middle">${name}</text>`; }).join('');
+  const petals = sectors.map((sector, index) => { const radius = 16 + sector.count / maxCount * (outer - 16), start = polarPoint(cx, cy, radius, index * 45 - 18), end = polarPoint(cx, cy, radius, index * 45 + 18), opacity = (.28 + sector.average / maxSpeed * .58).toFixed(2), share = Math.round(sector.count / Math.max(1, hours.length) * 100); return `<path d="M${cx},${cy} L${start.x},${start.y} A${radius},${radius} 0 0 1 ${end.x},${end.y} Z" fill="rgba(37,94,145,${opacity})"><title>${sector.name}: ${share}% · ${sector.average.toFixed(1)} m/s</title></path>`; }).join('');
+  const prevailing = sectors.reduce((best, sector) => sector.count > best.count ? sector : best, sectors[0]);
+  return { svg: `<svg viewBox="0 0 300 300"><g class="wind-rose-grid">${rings}${spokes}</g><g class="wind-rose-petals">${petals}</g><circle class="wind-rose-centre" cx="${cx}" cy="${cy}" r="5"/></svg>`, prevailing, share: Math.round(prevailing.count / Math.max(1, hours.length) * 100) };
+}
+function renderExpertVisuals(hours) {
+  $('expert-atmosphere-chart').innerHTML = atmosphereChart(hours);
+  $('expert-wind-chart').innerHTML = windChart(hours);
+  const rose = windRose(hours); $('expert-wind-rose').innerHTML = rose.svg;
+  $('expert-wind-rose-note').textContent = tr('expertWindRoseNote', { direction: rose.prevailing.name, share: rose.share, speed: rose.prevailing.average.toFixed(1) });
+}
+function clearExpertVisuals() {
+  ['expert-atmosphere-chart', 'expert-wind-chart', 'expert-wind-rose'].forEach((id) => { $(id).innerHTML = ''; });
+  $('expert-wind-rose-note').textContent = '';
+}
 async function loadExpertWeather() {
   state.expertLoading = true; state.expertError = null; renderExpert();
   try { state.expertRows = await fetchDeterministicForecasts(); }
@@ -529,11 +590,11 @@ async function loadExpertWeather() {
 function renderExpert() {
   if (!$('expert-rows')) return;
   populateExpertDistrict();
-  if (state.expertLoading) { $('expert-summary').innerHTML = `<p>${tr('expertLoading')}</p>`; $('expert-rows').innerHTML = ''; return; }
-  if (state.expertError) { $('expert-summary').innerHTML = `<p class="expert-error">${tr('expertFailed')}</p>`; $('expert-rows').innerHTML = ''; return; }
+  if (state.expertLoading) { $('expert-summary').innerHTML = `<p>${tr('expertLoading')}</p>`; $('expert-rows').innerHTML = ''; clearExpertVisuals(); return; }
+  if (state.expertError) { $('expert-summary').innerHTML = `<p class="expert-error">${tr('expertFailed')}</p>`; $('expert-rows').innerHTML = ''; clearExpertVisuals(); return; }
   const districtId = $('expert-district').value, districtIndex = DISTRICTS.findIndex((item) => item.id === districtId);
   const result = state.expertRows?.[districtIndex] ? analyseForecast(DISTRICTS[districtIndex], state.expertRows[districtIndex], state.device) : state.forecasts.get(districtId);
-  if (!result || !result.hours.some((row) => Number.isFinite(Number(row.temperature_2m)))) { $('expert-summary').innerHTML = `<p>${tr('expertLoading')}</p>`; $('expert-rows').innerHTML = ''; return; }
+  if (!result || !result.hours.some((row) => Number.isFinite(Number(row.temperature_2m)))) { $('expert-summary').innerHTML = `<p>${tr('expertLoading')}</p>`; $('expert-rows').innerHTML = ''; clearExpertVisuals(); return; }
   const hours = result.hours, minTemp = Math.min(...hours.map((row) => Number(row.temperature_2m)).filter(Number.isFinite));
   const maxHumidity = Math.max(...hours.map((row) => Number(row.relative_humidity_2m)).filter(Number.isFinite));
   const maxGust = Math.max(...hours.map((row) => Number(row.wind_gusts_10m)).filter(Number.isFinite));
@@ -543,7 +604,8 @@ function renderExpert() {
     [tr('expertMaxHumidity'), expertValue(maxHumidity, 0, '%')],
     [tr('expertMaxWind'), expertValue(maxGust, 1, ' m/s')],
   ].map(([label, value]) => `<article><span>${label}</span><strong>${value}</strong></article>`).join('');
-  $('expert-rows').innerHTML = hours.map((row) => `<tr><td>${formatHour(row.time)}</td><td>${expertValue(row.temperature_2m)}</td><td>${expertValue(row.temperature_850hPa)}</td><td>${expertValue(row.relative_humidity_2m, 0, '%')}</td><td>${expertValue(row.wind_speed_10m)}</td><td>${expertValue(row.wind_gusts_10m)}</td><td>${expertValue(row.weather_code, 0)}</td><td><strong>${Math.round(row.score)}</strong></td><td><span class="risk-badge ${level(row.score)}">${levelLabel(row.score)}</span></td></tr>`).join('');
+  renderExpertVisuals(hours);
+  $('expert-rows').innerHTML = hours.map((row) => `<tr><td>${formatHour(row.time)}</td><td>${expertValue(row.temperature_2m)}</td><td>${expertValue(row.temperature_850hPa)}</td><td>${expertValue(row.relative_humidity_2m, 0, '%')}</td><td>${expertValue(row.wind_speed_10m)}</td><td>${Number.isFinite(Number(row.wind_direction_10m)) ? `${Math.round(Number(row.wind_direction_10m))}°` : '—'}</td><td>${expertValue(row.wind_gusts_10m)}</td><td>${expertValue(row.weather_code, 0)}</td><td><strong>${Math.round(row.score)}</strong></td><td><span class="risk-badge ${level(row.score)}">${levelLabel(row.score)}</span></td></tr>`).join('');
 }
 function populateDistrictSelect() {
   const select = $('district-select');
@@ -768,4 +830,4 @@ function init() {
 }
 
 if (typeof document !== 'undefined') init();
-if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, DEVICES, REPLAY_CASES, draftPressure, scoreHour, frostRunForDate, alertEndpoint, alertPayload, alertResultStatus, archiveParams, rowsFromHourly, analyseReplay, modelResult };
+if (typeof module !== 'undefined') module.exports = { RISK_WEIGHTS, DEVICES, REPLAY_CASES, draftPressure, scoreHour, frostRunForDate, alertEndpoint, alertPayload, alertResultStatus, archiveParams, rowsFromHourly, analyseReplay, modelResult, atmosphereChart, windChart, windRose };
