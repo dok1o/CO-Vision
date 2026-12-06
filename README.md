@@ -129,7 +129,7 @@ The source-linked registry contains 21 unique incident location-dates. Six have 
 
 | Folder | Contents |
 |---|---|
-| `data/` | Mansur handoff: 35 reported incidents, 116 proposed controls, structural validator; exposure nights require review |
+| `data/` | Mansur handoff: 35 reported incidents (34 inside the 20:00–08:00 window), 113 matched control nights, validator and control generator; exposure nights require review |
 | `model/` | Risk index (`index.py`), backtest (`backtest.py`), results |
 | `web/dashboard/` | District map, four-block risk card, appliance selector, Emergency Dept view, offline Backtest & replay panel |
 | `bot/` | Telegram bot: subscription by district, appliance and language (EN / RU / KZ) — [README](bot/README.md) |
