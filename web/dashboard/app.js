@@ -25,6 +25,8 @@ const COPY = {
     deviceLabel: 'Heating appliance', deviceStove: 'Stove', deviceOpen: 'Open-chamber gas', deviceClosed: 'Closed-chamber (turbo)', deviceNote: '{temp} °C flue gas · ×{factor} index',
     overviewTab: 'Public dashboard', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Emergency operations', emergencyTitle: 'Tonight risk queue', emergencySubtitle: 'Districts ranked by the highest weather-risk score from 20:00 to 08:00.',
     districtColumn: 'District', scoreColumn: 'Score', levelColumn: 'Level', confidenceColumn: 'Reliability', ruleColumn: 'Alert rule', notificationServer: 'Telegram notification server', sendAlertTitle: 'Send Telegram alert', alertRuleHelp: 'Alert: YES means a red night with at least 60% red ensemble scenarios. Send alert on a row is a manual dispatcher override and always sends to Telegram.', serverAddress: 'Server address', alertToken: 'Alert token', sendAlert: 'Send alert', secretNote: 'The token stays in this browser session and is never committed to Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% red scenarios', unavailable: 'Unavailable', alertMissingConfig: 'Enter the server address and token.', alertNoEligible: 'No district meets the alert rule tonight. Manual send is still available.', alertSending: 'Sending alert…', alertFailed: 'Send failed: {message}', redHoursColumn: 'Red hours', alertSentCounts: 'Sent for {district}: {telegram} Telegram, {errors} failed.', alertBadToken: 'Wrong alert token.', alertNotConfigured: 'Alert server not configured.', alertTokenPrompt: 'Alert token (X-Alert-Token)',
+    telegramTab: 'Telegram demo', telegramLabel: 'Manual Telegram status', telegramTitle: 'Send a demo status through the bot', telegramSubtitle: 'Choose a district and send one of two clearly labelled demo scenarios.', telegramAudience: 'Recipients', telegramAll: 'All subscribers', telegramAllClear: 'Send “All clear”', telegramHighRisk: 'Send “High danger”', telegramSafetyTitle: 'Demo channel', telegramSafety: 'Only users who started the bot and subscribed receive the message. Every message is labelled DEMO and browser push is not triggered.', telegramSending: 'Sending to Telegram…', telegramSent: 'Delivered to {sent} Telegram chat(s); {errors} failed.',
+    expertTab: 'For experts', expertLabel: 'Meteorological detail', expertTitle: 'Forecast data for experts', expertSubtitle: 'Hourly inputs and model output for transparent review.', expertTime: 'Time', expertTemp: 'Air °C', expertT850: '850 hPa °C', expertHumidity: 'Humidity', expertWind: 'Wind m/s', expertGust: 'Gust m/s', expertCode: 'Weather code', expertRisk: 'Index', expertLevel: 'Level', expertNote: 'Source: Open-Meteo. The 850 hPa temperature is used to estimate inversion; the index is not a direct CO measurement.', expertNightPeak: 'Night peak', expertMinTemp: 'Minimum air temperature', expertMaxHumidity: 'Maximum humidity', expertMaxWind: 'Maximum gust', expertLoading: 'Loading detailed weather data…', expertFailed: 'Detailed weather data could not be loaded.',
     replayTab: 'Replay', replayLabel: 'Historical case replay', replayTitle: 'Reconstruct an incident night', replayCaseLabel: 'Documented case', openSource: 'Open source ↗', selectReplay: 'Select a case to load historical weather.', replayLoading: 'Loading ERA5 historical weather…', replayFailed: 'Historical weather could not be loaded: {message}', incidentNight: 'Incident night', archiveNote: 'ERA5 archive · inversion proxy: humidity >95% and wind <2 m/s', nightPeak: 'Night peak', peakTime: 'Peak time', peoplePoisoned: '{count} people poisoned', replayBanner: 'Replay: {place}, {date} — {people}',
     backtestTab: 'Backtest', backtestLabel: 'Retrospective validation', backtestTitle: 'Incident nights vs matched controls', backtestSource: 'Frozen pilot · Nura model', backtestLoading: 'Loading backtest results…', backtestFailed: 'Backtest results could not be loaded.', poisoningNights: 'Poisoning nights', controlNights: 'Control nights', meanIndex: 'mean index', backtestSummary: 'Poisoning nights: mean index {cases} vs {controls} on control nights, n = {n}', incidentValue: 'Incident night', controlsValue: 'Control nights', importantContext: 'Important context', backtestCaveat: 'Small sample from news reports; next step — calibration on Emergency Dept data.',
     timelineLabel: '48-hour outlook', timelineTitle: 'Risk by hour', driversLabel: 'Transparent model', driversTitle: 'Why this score?',
@@ -51,6 +53,8 @@ const COPY = {
     deviceLabel: 'Тип отопительного прибора', deviceStove: 'Печь', deviceOpen: 'Газовая открытая камера', deviceClosed: 'Закрытая камера (турбо)', deviceNote: 'Газы {temp} °C · индекс ×{factor}',
     overviewTab: 'Общий дашборд', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Оперативный режим ЧС', emergencyTitle: 'Риски на сегодняшнюю ночь', emergencySubtitle: 'Районы отсортированы по максимальному погодному риску с 20:00 до 08:00.',
     districtColumn: 'Район', scoreColumn: 'Балл', levelColumn: 'Уровень', confidenceColumn: 'Надёжность', ruleColumn: 'Правило', notificationServer: 'Сервер Telegram-уведомлений', sendAlertTitle: 'Отправить в Telegram', alertRuleHelp: 'Alert: YES — красная ночь и не менее 60% красных сценариев. Send alert в строке — ручная отправка диспетчером в Telegram.', serverAddress: 'Адрес сервера', alertToken: 'Токен оповещений', sendAlert: 'Send alert', secretNote: 'Токен хранится только в текущей сессии браузера и не попадает в Git.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% красных сценариев', unavailable: 'Недоступно', alertMissingConfig: 'Введите адрес сервера и токен.', alertNoEligible: 'Сегодня ни один район не проходит правило. Ручная отправка доступна.', alertSending: 'Отправляем оповещение…', alertFailed: 'Ошибка отправки: {message}', redHoursColumn: 'Красные часы', alertSentCounts: 'Отправлено ({district}): Telegram {telegram}, ошибок {errors}.', alertBadToken: 'Неверный токен оповещений.', alertNotConfigured: 'Сервер оповещений не настроен.', alertTokenPrompt: 'Токен оповещений (X-Alert-Token)',
+    telegramTab: 'Демо Telegram', telegramLabel: 'Ручной статус в Telegram', telegramTitle: 'Отправить демо-статус через бота', telegramSubtitle: 'Выберите район и отправьте один из двух явно обозначенных демо-сценариев.', telegramAudience: 'Получатели', telegramAll: 'Все подписчики', telegramAllClear: 'Отправить «Всё хорошо»', telegramHighRisk: 'Отправить «Высокая опасность»', telegramSafetyTitle: 'Демо-канал', telegramSafety: 'Сообщение получат только подписчики бота. Каждое сообщение помечено как ДЕМО; browser push не запускается.', telegramSending: 'Отправляем в Telegram…', telegramSent: 'Доставлено в {sent} Telegram-чат(ов); ошибок: {errors}.',
+    expertTab: 'Для экспертов', expertLabel: 'Метеорологические данные', expertTitle: 'Подробный прогноз для экспертов', expertSubtitle: 'Почасовые входные данные и результат модели для прозрачной проверки.', expertTime: 'Время', expertTemp: 'Воздух °C', expertT850: '850 гПа °C', expertHumidity: 'Влажность', expertWind: 'Ветер м/с', expertGust: 'Порывы м/с', expertCode: 'Код погоды', expertRisk: 'Индекс', expertLevel: 'Уровень', expertNote: 'Источник: Open-Meteo. Температура на 850 гПа используется для оценки инверсии; индекс не является прямым измерением CO.', expertNightPeak: 'Ночной пик', expertMinTemp: 'Минимальная температура', expertMaxHumidity: 'Максимальная влажность', expertMaxWind: 'Максимальный порыв', expertLoading: 'Загружаем подробные погодные данные…', expertFailed: 'Не удалось загрузить подробные погодные данные.',
     replayTab: 'Replay', replayLabel: 'Повтор исторического случая', replayTitle: 'Восстановить ночь происшествия', replayCaseLabel: 'Подтверждённый случай', openSource: 'Открыть источник ↗', selectReplay: 'Выберите случай для загрузки архивной погоды.', replayLoading: 'Загружаем историческую погоду ERA5…', replayFailed: 'Не удалось загрузить архивную погоду: {message}', incidentNight: 'Ночь происшествия', archiveNote: 'Архив ERA5 · прокси инверсии: влажность >95% и ветер <2 м/с', nightPeak: 'Пик за ночь', peakTime: 'Время пика', peoplePoisoned: '{count} человека отравились', replayBanner: 'Replay: {place}, {date} — {people}',
     backtestTab: 'Бэктест', backtestLabel: 'Ретроспективная проверка', backtestTitle: 'Ночи отравлений и контрольные ночи', backtestSource: 'Зафиксированный пилот · модель Нуры', backtestLoading: 'Загружаем результаты бэктеста…', backtestFailed: 'Не удалось загрузить результаты бэктеста.', poisoningNights: 'Ночи отравлений', controlNights: 'Контрольные ночи', meanIndex: 'средний индекс', backtestSummary: 'Ночи отравлений: средний индекс {cases} против {controls} в контрольные ночи, n = {n}', incidentValue: 'Ночь отравления', controlsValue: 'Контрольные ночи', importantContext: 'Важное ограничение', backtestCaveat: 'Малая выборка из новостных сообщений; следующий шаг — калибровка на данных приёмных отделений.',
     timelineLabel: 'Прогноз на 48 часов', timelineTitle: 'Риск по часам', driversLabel: 'Прозрачная модель', driversTitle: 'Из чего складывается оценка?',
@@ -77,6 +81,8 @@ const COPY = {
     deviceLabel: 'Жылыту құрылғысы', deviceStove: 'Пеш', deviceOpen: 'Ашық камералы газ', deviceClosed: 'Жабық камера (турбо)', deviceNote: 'Газ температурасы {temp} °C · индекс ×{factor}',
     overviewTab: 'Жалпы дашборд', emergencyTab: 'Emergency Dept view', emergencyLabel: 'Төтенше жағдай режимі', emergencyTitle: 'Бүгінгі түнгі қауіп кезегі', emergencySubtitle: 'Аудандар 20:00–08:00 аралығындағы ең жоғары ауа райы қаупі бойынша реттелген.',
     districtColumn: 'Аудан', scoreColumn: 'Балл', levelColumn: 'Деңгей', confidenceColumn: 'Сенімділік', ruleColumn: 'Ереже', notificationServer: 'Telegram хабарлама сервері', sendAlertTitle: 'Telegram-ға жіберу', alertRuleHelp: 'Alert: YES — қызыл түн және кемінде 60% қызыл сценарий. Жолдағы Send alert — диспетчердің Telegram-ға қолмен жіберуі.', serverAddress: 'Сервер мекенжайы', alertToken: 'Ескерту токені', sendAlert: 'Send alert', secretNote: 'Токен тек осы браузер сессиясында сақталады және Git-ке түспейді.', alertYes: 'Alert: YES', alertNo: 'Alert: NO', redAgreement: '{value}% қызыл сценарий', unavailable: 'Қолжетімсіз', alertMissingConfig: 'Сервер мекенжайы мен токенді енгізіңіз.', alertNoEligible: 'Бүгін бірде-бір аудан ережеге сай емес. Қолмен жіберу қолжетімді.', alertSending: 'Ескерту жіберілуде…', alertFailed: 'Жіберу қатесі: {message}', redHoursColumn: 'Қызыл сағаттар', alertSentCounts: 'Жіберілді ({district}): Telegram {telegram}, қате {errors}.', alertBadToken: 'Ескерту токені қате.', alertNotConfigured: 'Ескерту сервері бапталмаған.', alertTokenPrompt: 'Ескерту токені (X-Alert-Token)',
+    telegramTab: 'Telegram демосы', telegramLabel: 'Telegram-дағы қолмен статус', telegramTitle: 'Бот арқылы демо-статус жіберу', telegramSubtitle: 'Ауданды таңдап, екі демо-сценарийдің бірін жіберіңіз.', telegramAudience: 'Алушылар', telegramAll: 'Барлық жазылушылар', telegramAllClear: '«Бәрі жақсы» жіберу', telegramHighRisk: '«Жоғары қауіп» жіберу', telegramSafetyTitle: 'Демо арна', telegramSafety: 'Хабарламаны тек бот жазылушылары алады. Әр хабарлама ДЕМО деп белгіленеді; browser push іске қосылмайды.', telegramSending: 'Telegram-ға жіберілуде…', telegramSent: '{sent} Telegram чатқа жеткізілді; қате: {errors}.',
+    expertTab: 'Сарапшыларға', expertLabel: 'Метеорологиялық деректер', expertTitle: 'Сарапшыларға арналған толық болжам', expertSubtitle: 'Ашық тексеруге арналған сағаттық кіріс деректері мен модель нәтижесі.', expertTime: 'Уақыт', expertTemp: 'Ауа °C', expertT850: '850 гПа °C', expertHumidity: 'Ылғалдылық', expertWind: 'Жел м/с', expertGust: 'Екпін м/с', expertCode: 'Ауа райы коды', expertRisk: 'Индекс', expertLevel: 'Деңгей', expertNote: 'Дереккөз: Open-Meteo. 850 гПа температурасы инверсияны бағалау үшін қолданылады; индекс CO-ны тікелей өлшемейді.', expertNightPeak: 'Түнгі шың', expertMinTemp: 'Ең төмен температура', expertMaxHumidity: 'Ең жоғары ылғалдылық', expertMaxWind: 'Ең жоғары екпін', expertLoading: 'Толық ауа райы деректері жүктелуде…', expertFailed: 'Толық ауа райы деректерін жүктеу мүмкін болмады.',
     replayTab: 'Replay', replayLabel: 'Тарихи жағдайды қайталау', replayTitle: 'Оқиға түнін қалпына келтіру', replayCaseLabel: 'Расталған жағдай', openSource: 'Дереккөзді ашу ↗', selectReplay: 'Архивтік ауа райын жүктеу үшін жағдайды таңдаңыз.', replayLoading: 'ERA5 тарихи ауа райы жүктелуде…', replayFailed: 'Архивтік ауа райын жүктеу мүмкін болмады: {message}', incidentNight: 'Оқиға түні', archiveNote: 'ERA5 архиві · инверсия проксиі: ылғал >95% және жел <2 м/с', nightPeak: 'Түнгі шың', peakTime: 'Шың уақыты', peoplePoisoned: '{count} адам зардап шекті', replayBanner: 'Replay: {place}, {date} — {people}',
     backtestTab: 'Бэктест', backtestLabel: 'Ретроспективті тексеру', backtestTitle: 'Улану түндері және бақылау түндері', backtestSource: 'Бекітілген пилот · Нұра моделі', backtestLoading: 'Бэктест нәтижелері жүктелуде…', backtestFailed: 'Бэктест нәтижелерін жүктеу мүмкін болмады.', poisoningNights: 'Улану түндері', controlNights: 'Бақылау түндері', meanIndex: 'орташа индекс', backtestSummary: 'Улану түндері: орташа индекс {cases}, бақылау түндерінде {controls}, n = {n}', incidentValue: 'Улану түні', controlsValue: 'Бақылау түндері', importantContext: 'Маңызды шектеу', backtestCaveat: 'Жаңалықтардан алынған шағын іріктеме; келесі қадам — қабылдау бөлімдерінің деректерімен калибрлеу.',
     timelineLabel: '48 сағаттық болжам', timelineTitle: 'Сағаттық қауіп', driversLabel: 'Түсінікті модель', driversTitle: 'Баға неден құралады?',
@@ -113,11 +119,13 @@ const browserStorage = typeof localStorage === 'undefined' ? { getItem: () => nu
 const browserSession = typeof sessionStorage === 'undefined' ? { getItem: () => null, setItem: () => {} } : sessionStorage;
 const query = new URLSearchParams(browserLocation.search), requestedLanguage = query.get('lang'), requestedView = query.get('view');
 const state = {
-  forecasts: new Map(), selected: 'bostandyk', device: 'open_chamber', activeView: ['emergency', 'replay', 'backtest'].includes(requestedView) ? requestedView : 'overview', language: COPY[requestedLanguage] ? requestedLanguage : (browserStorage.getItem('co-vision-language') || 'en'), demo: false,
+  forecasts: new Map(), selected: 'bostandyk', device: 'open_chamber', activeView: ['emergency', 'replay', 'backtest', 'telegram', 'expert'].includes(requestedView) ? requestedView : 'overview', language: COPY[requestedLanguage] ? requestedLanguage : (browserStorage.getItem('co-vision-language') || 'en'), demo: false,
   deterministicRows: [], ensembleRows: [], cachedEnsembles: {},
   replaySelected: 'karaganda-2021', replayResult: null, replayLoading: false, replayError: null,
   backtestData: null, backtestLoading: false, backtestError: null,
   alertSending: false, alertStatusKey: null, alertStatusVars: {}, alertStatusClass: '',
+  telegramSending: false,
+  expertRows: null, expertLoading: false, expertError: null,
   loading: false, lastUpdated: null, nextRefreshAt: null, refreshTimer: null, countdownTimer: null,
   map: null, geoLayer: null, districtLayers: new Map(), bannerKey: null, bannerVars: {},
 };
@@ -277,6 +285,7 @@ function applyTranslations() {
   document.querySelectorAll('[data-lang]').forEach((button) => button.classList.toggle('active', button.dataset.lang === state.language));
   document.title = `CO‑Vision · ${tr('mapTitle')}`;
   populateDistrictSelect();
+  populateTelegramDistrict(); populateExpertDistrict();
   renderDevicePicker();
   renderAll();
   setView(state.activeView);
@@ -305,15 +314,16 @@ function deviceLabel(device = state.device) {
 function replayCaseName(item) { return item.names[state.language] || item.names.en; }
 function formatReplayDate(dateString) { return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${dateString}T12:00:00Z`)); }
 function setView(view) {
-  if (!['overview', 'emergency', 'replay', 'backtest'].includes(view)) return;
+  if (!['overview', 'emergency', 'replay', 'backtest', 'telegram', 'expert'].includes(view)) return;
   state.activeView = view;
   document.querySelectorAll('[data-view]').forEach((button) => {
     const active = button.dataset.view === view; button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active));
   });
-  $('overview-view').hidden = view !== 'overview'; $('emergency-view').hidden = view !== 'emergency'; $('replay-view').hidden = view !== 'replay'; $('backtest-view').hidden = view !== 'backtest';
+  $('overview-view').hidden = view !== 'overview'; $('emergency-view').hidden = view !== 'emergency'; $('replay-view').hidden = view !== 'replay'; $('backtest-view').hidden = view !== 'backtest'; $('telegram-view').hidden = view !== 'telegram'; $('expert-view').hidden = view !== 'expert';
   if (view === 'emergency') renderEmergency();
   if (view === 'replay') { renderReplay(); if (!state.replayResult && !state.replayLoading) loadReplay(state.replaySelected); }
   if (view === 'backtest') { renderBacktest(); if (!state.backtestData && !state.backtestLoading) loadBacktest(); }
+  if (view === 'expert') { renderExpert(); if (!state.expertRows && !state.expertLoading) loadExpertWeather(); }
 }
 function populateReplaySelect() {
   const select = $('replay-select');
@@ -458,6 +468,78 @@ async function sendAlert(districtId) {
   } catch (error) {
     state.alertStatusKey = 'alertFailed'; state.alertStatusVars = { message: error.message }; state.alertStatusClass = 'error';
   } finally { state.alertSending = false; renderEmergency(); }
+}
+function telegramServer() {
+  return $('telegram-server').value.trim() || (sameOriginServer ? browserLocation.origin : '');
+}
+function telegramTestEndpoint(serverAddress) {
+  const url = new URL(serverAddress);
+  if (!url.pathname.endsWith('/api/telegram-test')) url.pathname = `${url.pathname.replace(/\/$/, '')}/api/telegram-test`;
+  return url.toString();
+}
+function populateTelegramDistrict() {
+  const select = $('telegram-district'), current = select.value;
+  select.innerHTML = `<option value="">${tr('telegramAll')}</option>${DISTRICTS.map((district) => `<option value="${district.id}">${districtName(district)}</option>`).join('')}`;
+  select.value = current;
+}
+function renderTelegramStatus(key = null, vars = {}, cls = '') {
+  const status = $('telegram-status');
+  status.textContent = key ? tr(key, vars) : '';
+  status.className = `alert-send-status ${cls}`;
+  document.querySelectorAll('[data-telegram-status]').forEach((button) => { button.disabled = state.telegramSending; });
+}
+async function sendTelegramStatus(status) {
+  if (state.telegramSending) return;
+  const server = telegramServer();
+  let token = $('telegram-token').value.trim();
+  if (server && !token) { token = (window.prompt(tr('alertTokenPrompt')) || '').trim(); $('telegram-token').value = token; }
+  if (!server || !token) { renderTelegramStatus('alertMissingConfig', {}, 'error'); return; }
+  if (!sameOriginServer) browserStorage.setItem('co-vision-alert-server', server);
+  browserSession.setItem('co-vision-alert-token', token);
+  state.telegramSending = true; renderTelegramStatus('telegramSending');
+  try {
+    const district = $('telegram-district').value || null;
+    const response = await fetch(telegramTestEndpoint(server), { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Alert-Token': token }, body: JSON.stringify({ status, district }) });
+    if (response.status === 401) { $('telegram-token').value = ''; browserSession.setItem('co-vision-alert-token', ''); renderTelegramStatus('alertBadToken', {}, 'error'); return; }
+    if (response.status === 503) { renderTelegramStatus('alertNotConfigured', {}, 'error'); return; }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const report = await response.json();
+    renderTelegramStatus('telegramSent', { sent: report.telegram_sent || 0, errors: report.errors || 0 }, report.errors ? 'error' : 'success');
+  } catch (error) { renderTelegramStatus('alertFailed', { message: error.message }, 'error'); }
+  finally { state.telegramSending = false; document.querySelectorAll('[data-telegram-status]').forEach((button) => { button.disabled = false; }); }
+}
+function populateExpertDistrict() {
+  const select = $('expert-district'), current = select.value || state.selected;
+  select.innerHTML = DISTRICTS.map((district) => `<option value="${district.id}">${districtName(district)}</option>`).join('');
+  select.value = current;
+}
+function expertValue(value, digits = 1, suffix = '') {
+  return Number.isFinite(Number(value)) ? `${Number(value).toFixed(digits)}${suffix}` : '—';
+}
+async function loadExpertWeather() {
+  state.expertLoading = true; state.expertError = null; renderExpert();
+  try { state.expertRows = await fetchDeterministicForecasts(); }
+  catch (error) { console.warn('Expert weather unavailable', error); state.expertError = error.message; }
+  finally { state.expertLoading = false; renderExpert(); }
+}
+function renderExpert() {
+  if (!$('expert-rows')) return;
+  populateExpertDistrict();
+  if (state.expertLoading) { $('expert-summary').innerHTML = `<p>${tr('expertLoading')}</p>`; $('expert-rows').innerHTML = ''; return; }
+  if (state.expertError) { $('expert-summary').innerHTML = `<p class="expert-error">${tr('expertFailed')}</p>`; $('expert-rows').innerHTML = ''; return; }
+  const districtId = $('expert-district').value, districtIndex = DISTRICTS.findIndex((item) => item.id === districtId);
+  const result = state.expertRows?.[districtIndex] ? analyseForecast(DISTRICTS[districtIndex], state.expertRows[districtIndex], state.device) : state.forecasts.get(districtId);
+  if (!result || !result.hours.some((row) => Number.isFinite(Number(row.temperature_2m)))) { $('expert-summary').innerHTML = `<p>${tr('expertLoading')}</p>`; $('expert-rows').innerHTML = ''; return; }
+  const hours = result.hours, minTemp = Math.min(...hours.map((row) => Number(row.temperature_2m)).filter(Number.isFinite));
+  const maxHumidity = Math.max(...hours.map((row) => Number(row.relative_humidity_2m)).filter(Number.isFinite));
+  const maxGust = Math.max(...hours.map((row) => Number(row.wind_gusts_10m)).filter(Number.isFinite));
+  $('expert-summary').innerHTML = [
+    [tr('expertNightPeak'), `${Math.round(result.nightPeak.score)}/100`],
+    [tr('expertMinTemp'), expertValue(minTemp, 1, ' °C')],
+    [tr('expertMaxHumidity'), expertValue(maxHumidity, 0, '%')],
+    [tr('expertMaxWind'), expertValue(maxGust, 1, ' m/s')],
+  ].map(([label, value]) => `<article><span>${label}</span><strong>${value}</strong></article>`).join('');
+  $('expert-rows').innerHTML = hours.map((row) => `<tr><td>${formatHour(row.time)}</td><td>${expertValue(row.temperature_2m)}</td><td>${expertValue(row.temperature_850hPa)}</td><td>${expertValue(row.relative_humidity_2m, 0, '%')}</td><td>${expertValue(row.wind_speed_10m)}</td><td>${expertValue(row.wind_gusts_10m)}</td><td>${expertValue(row.weather_code, 0)}</td><td><strong>${Math.round(row.score)}</strong></td><td><span class="risk-badge ${level(row.score)}">${levelLabel(row.score)}</span></td></tr>`).join('');
 }
 function populateDistrictSelect() {
   const select = $('district-select');
@@ -613,6 +695,7 @@ function renderAll() {
   renderDetails(result); renderChart(result); renderFactors(result);
   if (state.lastUpdated) $('updated-at').textContent = tr('updated', { time: formatClock(state.lastUpdated) });
   if (state.activeView === 'emergency') renderEmergency();
+  if (state.activeView === 'expert') renderExpert();
 }
 function renderBanner() {
   const banner = $('status-banner');
@@ -669,8 +752,11 @@ function init() {
   $('district-select').addEventListener('change', (event) => selectDistrict(event.target.value)); $('refresh-btn').addEventListener('click', () => loadForecasts());
   $('replay-select').addEventListener('change', (event) => loadReplay(event.target.value));
   $('alert-server').value = browserStorage.getItem('co-vision-alert-server') || ''; $('alert-token').value = browserSession.getItem('co-vision-alert-token') || '';
+  $('telegram-server').value = browserStorage.getItem('co-vision-alert-server') || ''; $('telegram-token').value = browserSession.getItem('co-vision-alert-token') || '';
   $('alert-server').addEventListener('input', () => { state.alertStatusKey = null; renderEmergency(); }); $('alert-token').addEventListener('input', () => { state.alertStatusKey = null; renderEmergency(); }); $('emergency-list').addEventListener('click', (event) => { const button = event.target.closest('[data-alert-district]'); if (button) sendAlert(button.dataset.alertDistrict); });
-  if (sameOriginServer) $('alert-server-row').style.display = 'none';
+  document.querySelectorAll('[data-telegram-status]').forEach((button) => button.addEventListener('click', () => sendTelegramStatus(button.dataset.telegramStatus)));
+  $('expert-district').addEventListener('change', renderExpert);
+  if (sameOriginServer) { $('alert-server-row').style.display = 'none'; $('telegram-server-row').style.display = 'none'; }
   applyTranslations(); initMap();
   state.countdownTimer = setInterval(updateCountdown, 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && state.nextRefreshAt && Date.now() >= state.nextRefreshAt.getTime()) loadForecasts({ silent: true }); });

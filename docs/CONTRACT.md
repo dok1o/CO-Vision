@@ -80,3 +80,17 @@ r = requests.post(
 )
 st.success(f"Sent: {r.json()}")
 ```
+
+## Telegram demo status API
+
+The dashboard has two protected Telegram demo actions. Both messages are clearly marked `DEMO`, go only to Telegram subscribers, and never trigger browser push.
+
+```http
+POST /api/telegram-test
+X-Alert-Token: <ALERT_API_TOKEN from .env>
+Content-Type: application/json
+
+{"status":"all_clear","district":"Nauryzbay"}
+```
+
+`status` must be `all_clear` or `high_risk`. `district` is optional; without it, each subscribed Telegram chat receives the selected status once.

@@ -49,6 +49,28 @@ def test_alert_disabled_without_token(monkeypatch):
     assert client.post("/api/alert", json={}, headers={"X-Alert-Token": ""}).status_code == 503
 
 
+def test_telegram_test_sends_selected_status_once_per_chat(monkeypatch):
+    server.store.add_tg(101, "Nauryzbay", "stove", "en")
+    server.store.add_tg(101, "Nauryzbay", "open_chamber", "en")
+    server.store.add_tg(202, "Medeu", "stove", "en")
+    sent = []
+    monkeypatch.setattr(server.telegram_api, "send_message", lambda chat_id, message: sent.append((chat_id, message)) or True)
+    response = client.post(
+        "/api/telegram-test",
+        json={"status": "high_risk", "district": "nauryzbay"},
+        headers={"X-Alert-Token": "test-token"},
+    )
+    assert response.status_code == 200
+    assert response.json() == {"telegram_sent": 1, "skipped": 0, "errors": 0}
+    assert sent[0][0] == 101
+    assert "HIGH DANGER" in sent[0][1] and "ВЫСОКАЯ ОПАСНОСТЬ" in sent[0][1]
+
+
+def test_telegram_test_requires_token_and_valid_status():
+    assert client.post("/api/telegram-test", json={"status": "all_clear"}).status_code == 401
+    assert client.post("/api/telegram-test", json={"status": "custom"}, headers={"X-Alert-Token": "test-token"}).status_code == 422
+
+
 def test_test_push_only_to_own_subscription(monkeypatch):
     client.post("/api/subscribe", json={"subscription": SUB, "district": "Nauryzbay"})
     sent = []

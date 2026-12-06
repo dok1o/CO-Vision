@@ -77,6 +77,8 @@
       <button type="button" role="tab" data-view="emergency" data-i18n="emergencyTab">Emergency Dept view</button>
       <button type="button" role="tab" data-view="replay" data-i18n="replayTab">Replay</button>
       <button type="button" role="tab" data-view="backtest" data-i18n="backtestTab">Backtest</button>
+      <button type="button" role="tab" data-view="telegram" data-i18n="telegramTab">Telegram test</button>
+      <button type="button" role="tab" data-view="expert" data-i18n="expertTab">For experts</button>
     </div>
 
     <div id="overview-view" class="dashboard-view" role="tabpanel">
@@ -165,6 +167,37 @@
           <p class="secret-note" data-i18n="secretNote">The token stays in this browser session and is never committed to Git.</p>
         </aside>
       </div>
+    </section>
+    <section id="telegram-view" class="dashboard-view telegram-view" role="tabpanel" hidden>
+      <div class="telegram-head">
+        <div><p class="section-label" data-i18n="telegramLabel">Manual Telegram message</p><h2 data-i18n="telegramTitle">Send a demo message through the bot</h2><p data-i18n="telegramSubtitle">Use this panel to demonstrate delivery without changing the risk forecast.</p></div>
+        <span class="device-context">@CO_Vision11_bot</span>
+      </div>
+      <article class="telegram-compose-card">
+        <div class="telegram-form">
+          <label><span data-i18n="telegramAudience">Recipients</span><select id="telegram-district"></select></label>
+          <label id="telegram-server-row"><span data-i18n="serverAddress">Server address</span><input id="telegram-server" type="url" autocomplete="url" placeholder="https://alerts.example.kz"></label>
+          <label><span data-i18n="alertToken">Alert token</span><input id="telegram-token" type="password" autocomplete="off" placeholder="X-Alert-Token"></label>
+          <div class="telegram-actions">
+            <button type="button" class="telegram-send-button all-clear" data-telegram-status="all_clear" data-i18n="telegramAllClear">Send “All clear”</button>
+            <button type="button" class="telegram-send-button high-risk" data-telegram-status="high_risk" data-i18n="telegramHighRisk">Send “High danger”</button>
+          </div>
+          <p id="telegram-status" class="alert-send-status" role="status"></p>
+        </div>
+        <aside class="telegram-safety"><strong data-i18n="telegramSafetyTitle">Demo channel</strong><p data-i18n="telegramSafety">The message is sent only to users who started the bot and subscribed. It does not change forecast data or trigger browser push.</p><p class="secret-note" data-i18n="secretNote">The token stays in this browser session and is never committed to Git.</p></aside>
+      </article>
+    </section>
+
+    <section id="expert-view" class="dashboard-view expert-view" role="tabpanel" hidden>
+      <div class="expert-head">
+        <div><p class="section-label" data-i18n="expertLabel">Meteorological detail</p><h2 data-i18n="expertTitle">Forecast data for experts</h2><p data-i18n="expertSubtitle">Hourly inputs and model output for transparent review.</p></div>
+        <label><span data-i18n="districtColumn">District</span><select id="expert-district"></select></label>
+      </div>
+      <div id="expert-summary" class="expert-summary"></div>
+      <article class="expert-table-card">
+        <div class="expert-table-scroll"><table><thead><tr><th data-i18n="expertTime">Time</th><th data-i18n="expertTemp">Air °C</th><th data-i18n="expertT850">850 hPa °C</th><th data-i18n="expertHumidity">Humidity</th><th data-i18n="expertWind">Wind m/s</th><th data-i18n="expertGust">Gust m/s</th><th data-i18n="expertCode">Weather code</th><th data-i18n="expertRisk">Index</th><th data-i18n="expertLevel">Level</th></tr></thead><tbody id="expert-rows"></tbody></table></div>
+      </article>
+      <p class="expert-note" data-i18n="expertNote">Source: Open-Meteo. The 850 hPa temperature is used to estimate inversion; the index is not a direct CO measurement.</p>
     </section>
     <section id="replay-view" class="dashboard-view replay-view" role="tabpanel" hidden>
       <div class="replay-toolbar">

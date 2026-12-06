@@ -13,7 +13,7 @@ import secrets
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Optional
+from typing import Literal, Optional
 from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, Header, HTTPException
@@ -21,7 +21,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from notify import config, dispatch, districts, messages, push
+from notify import config, dispatch, districts, messages, push, telegram_api
 from notify.risk import get_risk
 from notify.rules import DEVICES
 from notify.storage import Store
@@ -136,6 +136,11 @@ class AlertIn(BaseModel):
     force: bool = False
 
 
+class TelegramTestIn(BaseModel):
+    status: Literal["all_clear", "high_risk"]
+    district: Optional[str] = None
+
+
 def _check_district(key: str) -> str:
     try:
         return districts.get(key).key
@@ -147,6 +152,14 @@ def _check_device(device: str) -> str:
     if device not in DEVICES:
         raise HTTPException(400, f"Unknown device {device!r}")
     return device
+
+
+def _require_alert_token(value: str) -> None:
+    expected = config.env("ALERT_API_TOKEN")
+    if not expected:
+        raise HTTPException(503, "ALERT_API_TOKEN is not configured on the server")
+    if not secrets.compare_digest(value.encode(), expected.encode()):
+        raise HTTPException(401, "Bad or missing X-Alert-Token")
 
 
 # Pages
@@ -223,14 +236,35 @@ def api_test_push(body: EndpointIn):
 @app.post("/api/alert")
 def api_alert(body: AlertIn, x_alert_token: str = Header(default="")):
     """Dashboard "Send alert" button: alert Telegram subscribers only."""
-    expected = config.env("ALERT_API_TOKEN")
-    if not expected:
-        raise HTTPException(503, "ALERT_API_TOKEN is not configured on the server")
-    if not secrets.compare_digest(x_alert_token.encode(), expected.encode()):
-        raise HTTPException(401, "Bad or missing X-Alert-Token")
+    _require_alert_token(x_alert_token)
     district_list = [_check_district(body.district)] if body.district else None
     return dispatch.run(force=body.force, districts=district_list, store=store,
                         channels=("telegram",)).as_dict()
+
+
+@app.post("/api/telegram-test")
+def api_telegram_test(body: TelegramTestIn, x_alert_token: str = Header(default="")):
+    """Send one of two labelled demo statuses to Telegram, never browser push."""
+    _require_alert_token(x_alert_token)
+    district = _check_district(body.district) if body.district else None
+    message = {
+        "all_clear": (
+            "[DEMO] CO-Vision: ALL CLEAR. No high weather-related CO risk is shown.\n"
+            "[ДЕМО] Всё хорошо: высокий погодный риск CO не выявлен.\n"
+            "[ДЕМО] Қауіп жоғары емес: CO бойынша жоғары ауа райы қаупі анықталмады."
+        ),
+        "high_risk": (
+            "[DEMO] CO-Vision: HIGH DANGER. Ventilate, check the CO alarm and leave immediately if anyone feels unwell; call 112.\n"
+            "[ДЕМО] ВЫСОКАЯ ОПАСНОСТЬ. Проветрите помещение, проверьте датчик CO; при плохом самочувствии выйдите и звоните 112.\n"
+            "[ДЕМО] ЖОҒАРЫ ҚАУІП. Бөлмені желдетіп, CO датчигін тексеріңіз; жағдай нашарласа сыртқа шығып, 112-ге қоңырау шалыңыз."
+        ),
+    }[body.status]
+    chat_ids = {
+        sub["chat_id"] for sub in store.list_tg()
+        if district is None or sub["district"].lower() == district.lower()
+    }
+    sent = sum(1 for chat_id in chat_ids if telegram_api.send_message(chat_id, message))
+    return {"telegram_sent": sent, "skipped": max(0, len(chat_ids) - sent), "errors": len(chat_ids) - sent}
 
 
 # Dashboard at "/". Mounted last so every API and page route above takes precedence.
