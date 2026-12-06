@@ -9,13 +9,14 @@ This one process does everything users need without opening any app:
 """
 import asyncio
 import logging
+import secrets
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Literal, Optional
 from zoneinfo import ZoneInfo
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -175,14 +176,37 @@ def _check_device(device: str) -> str:
     return device
 
 
-def _require_dashboard_origin(request: Request) -> None:
-    """Keep the secret server-side and accept controls only from this dashboard origin."""
-    if not config.env("ALERT_API_TOKEN"):
+LOOPBACK = {"127.0.0.1", "::1", "localhost"}
+PROXY_HEADERS = ("x-forwarded-for", "x-forwarded-host", "forwarded", "x-real-ip")
+
+
+def _is_operator_laptop(request) -> bool:
+    """True for the dashboard opened on the server machine itself (http://localhost:8000).
+
+    ngrok also connects from localhost, but it always adds forwarding headers.
+    """
+    client = getattr(request, "client", None)
+    if client is None or client.host not in LOOPBACK:
+        return False
+    return not any(h in request.headers for h in PROXY_HEADERS)
+
+
+def _require_dashboard_origin(request: Request, token: str = "") -> None:
+    """Accept alert controls only from this dashboard; the public address also needs the token.
+
+    The Origin check stops other web pages from posting here, but any script can forge
+    Origin, so requests through ngrok must also carry X-Alert-Token. The operator laptop
+    (localhost, no proxy) sends with one click.
+    """
+    expected = config.env("ALERT_API_TOKEN")
+    if not expected:
         raise HTTPException(503, "ALERT_API_TOKEN is not configured on the server")
     origin = request.headers.get("origin", "").rstrip("/")
     allowed = {config.public_url(), str(request.base_url).rstrip("/")}
     if not origin or origin not in allowed:
         raise HTTPException(403, "Dashboard controls are restricted to the same origin")
+    if not _is_operator_laptop(request) and not secrets.compare_digest(token.encode(), expected.encode()):
+        raise HTTPException(401, "Through the public address, send X-Alert-Token")
 
 
 # Pages
@@ -257,18 +281,18 @@ def api_test_push(body: EndpointIn):
 
 
 @app.post("/api/alert")
-def api_alert(body: AlertIn, request: Request):
+def api_alert(body: AlertIn, request: Request, x_alert_token: str = Header(default="")):
     """Dashboard "Send alert" button: alert Telegram subscribers only."""
-    _require_dashboard_origin(request)
+    _require_dashboard_origin(request, x_alert_token)
     district_list = [_check_district(body.district)] if body.district else None
     return dispatch.run(force=body.force, districts=district_list, store=store,
                         channels=("telegram",)).as_dict()
 
 
 @app.post("/api/telegram-test")
-def api_telegram_test(body: TelegramTestIn, request: Request):
+def api_telegram_test(body: TelegramTestIn, request: Request, x_alert_token: str = Header(default="")):
     """Send one of two labelled demo statuses to Telegram, never browser push."""
-    _require_dashboard_origin(request)
+    _require_dashboard_origin(request, x_alert_token)
     district = _check_district(body.district) if body.district else None
     message = {
         "all_clear": (

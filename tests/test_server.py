@@ -8,7 +8,7 @@ from web import server
 
 client = TestClient(server.app)
 SUB = {"endpoint": "https://push.example/xyz", "keys": {"p256dh": "k", "auth": "a"}}
-ORIGIN = {"Origin": "http://testserver"}
+ORIGIN = {"Origin": "http://testserver", "X-Alert-Token": "test-token"}  # TestClient is not loopback
 
 
 def test_pages_served():
@@ -114,7 +114,7 @@ def test_dashboard_controls_require_configured_origin():
     from types import SimpleNamespace
 
     allowed = SimpleNamespace(headers={"origin": "http://testserver"}, base_url="http://testserver/")
-    server._require_dashboard_origin(allowed)
+    server._require_dashboard_origin(allowed, "test-token")
 
     denied = SimpleNamespace(headers={"origin": "https://other.example"}, base_url="http://testserver/")
     try:
@@ -122,3 +122,20 @@ def test_dashboard_controls_require_configured_origin():
         assert False, "foreign origin must be rejected"
     except Exception as error:
         assert error.status_code == 403
+
+
+def test_public_address_needs_token_operator_laptop_does_not():
+    from types import SimpleNamespace
+
+    import pytest
+    from fastapi import HTTPException
+
+    def req(host, extra=None):
+        headers = {"origin": "http://localhost:8000", **(extra or {})}
+        return SimpleNamespace(client=SimpleNamespace(host=host), headers=headers, base_url="http://localhost:8000/")
+
+    server._require_dashboard_origin(req("127.0.0.1"))  # operator laptop: no token
+    with pytest.raises(HTTPException) as e:  # ngrok: loopback + forwarding header, forged Origin
+        server._require_dashboard_origin(req("127.0.0.1", {"x-forwarded-for": "203.0.113.5"}))
+    assert e.value.status_code == 401
+    server._require_dashboard_origin(req("127.0.0.1", {"x-forwarded-for": "203.0.113.5"}), "test-token")

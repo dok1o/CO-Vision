@@ -68,7 +68,7 @@ Response:
 {"telegram_sent": 2, "push_sent": 0, "skipped": 1, "errors": 0, "removed": 0}
 ```
 
-`ALERT_API_TOKEN` remains in the server's private `.env` file. The browser never receives it. The endpoint accepts controls only from the same origin as the dashboard (`PUBLIC_URL` or the direct server origin).
+`ALERT_API_TOKEN` stays in the server's private `.env` file and is never sent to the browser. Requests must come from the dashboard origin; through the public address they also need `X-Alert-Token` (see the access rule below).
 
 ## Telegram demo status API
 
@@ -84,4 +84,4 @@ Content-Type: application/json
 
 `status` must be `all_clear` or `high_risk`. `district` is optional; without it, each subscribed Telegram chat receives the selected status once.
 
-**Server-side secret rule.** `ALERT_API_TOKEN` is never exposed to the browser. Both control endpoints require the dashboard's configured same origin, including the public `PUBLIC_URL` used by ngrok.
+**Access rule.** Both control endpoints require the dashboard's same origin (`PUBLIC_URL` or the direct server origin). From the server machine itself (`http://localhost:8000`, loopback, no proxy headers) no token is needed. Through ngrok or any proxy the request must also carry `X-Alert-Token: <ALERT_API_TOKEN>`, because any script can forge `Origin`; the dashboard asks for it once and keeps it only in the browser session.

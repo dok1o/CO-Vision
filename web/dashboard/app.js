@@ -122,6 +122,7 @@ const ENSEMBLE_MEMBER_SUFFIXES = ['', ...Array.from({ length: 30 }, (_, index) =
 const REFRESH_INTERVAL_MS = 30 * 60 * 1000;
 const browserLocation = typeof location === 'undefined' ? { search: '' } : location;
 const browserStorage = typeof localStorage === 'undefined' ? { getItem: () => null, setItem: () => {} } : localStorage;
+const browserSession = typeof sessionStorage === 'undefined' ? { getItem: () => null, setItem: () => {} } : sessionStorage;
 const query = new URLSearchParams(browserLocation.search), requestedLanguage = query.get('lang'), requestedView = query.get('view');
 const state = {
   forecasts: new Map(), selected: 'bostandyk', device: 'open_chamber', activeView: ['emergency', 'replay', 'backtest', 'telegram', 'expert'].includes(requestedView) ? requestedView : 'overview', language: COPY[requestedLanguage] ? requestedLanguage : (browserStorage.getItem('co-vision-language') || 'en'), demo: false,
@@ -443,6 +444,18 @@ function renderEmergency() {
 }
 // Served by FastAPI (D7): the alert API is on the same origin, so no address is needed.
 const sameOriginServer = /^https?:$/.test(browserLocation.protocol || '');
+// The operator laptop (localhost) sends with one click. Through the public ngrok
+// address the server answers 401 and the page asks once for ALERT_API_TOKEN.
+async function postControl(url, body) {
+  const send = (token) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { 'X-Alert-Token': token } : {}) }, body: JSON.stringify(body) });
+  let token = browserSession.getItem('co-vision-alert-token') || '', response = await send(token);
+  if (response.status === 401) {
+    token = (window.prompt(tr('alertTokenPrompt')) || '').trim();
+    if (token) response = await send(token);
+  }
+  browserSession.setItem('co-vision-alert-token', response.status === 401 ? '' : token);
+  return response;
+}
 function alertServer() {
   return (typeof document !== 'undefined' && $('alert-server').value.trim()) || (sameOriginServer ? browserLocation.origin : '');
 }
@@ -467,9 +480,9 @@ async function sendAlert(districtId) {
   const result = districtId && state.forecasts.get(districtId), name = result ? districtName(result.district) : (districtId || tr('telegramAll'));
   state.alertSending = true; state.alertStatusKey = 'alertSending'; state.alertStatusVars = {}; state.alertStatusClass = ''; renderEmergency();
   try {
-    const response = await fetch(alertEndpoint(server), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(alertPayload(districtId)) });
+    const response = await postControl(alertEndpoint(server), alertPayload(districtId));
     if (response.status === 403) { state.alertStatusKey = 'alertOriginDenied'; state.alertStatusVars = {}; state.alertStatusClass = 'error'; return; }
-    if (!response.ok && response.status !== 503) throw new Error(`HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''}`);
+    if (!response.ok && ![401, 503].includes(response.status)) throw new Error(`HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''}`);
     const outcome = alertResultStatus(response.status, response.ok ? await response.json() : {});
     state.alertStatusKey = outcome.key; state.alertStatusVars = { district: name, ...outcome.vars }; state.alertStatusClass = outcome.cls;
   } catch (error) {
@@ -503,8 +516,9 @@ async function sendTelegramStatus(status) {
   state.telegramSending = true; renderTelegramStatus('telegramSending');
   try {
     const district = $('telegram-district').value || null;
-    const response = await fetch(telegramTestEndpoint(server), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status, district }) });
+    const response = await postControl(telegramTestEndpoint(server), { status, district });
     if (response.status === 403) { renderTelegramStatus('alertOriginDenied', {}, 'error'); return; }
+    if (response.status === 401) { renderTelegramStatus('alertBadToken', {}, 'error'); return; }
     if (response.status === 503) { renderTelegramStatus('alertNotConfigured', {}, 'error'); return; }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const report = await response.json();
