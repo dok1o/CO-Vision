@@ -36,7 +36,7 @@ def test_offline_model_to_telegram_request(monkeypatch, tmp_path):
         assert (card["district"], card["source"], card["ensemble"]["complete"]) == (district, "model", 31)
         assert card["hourly"]
     response = client.post("/api/alert", json={"district": "Medeu", "force": True},
-                           headers={"X-Alert-Token": "rehearsal"})
+                           headers={"Origin": "http://testserver"})
     assert response.json()["telegram_sent"] == 1
     post.assert_called_once()
     payload = post.call_args.kwargs["json"]

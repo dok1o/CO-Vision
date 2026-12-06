@@ -8,6 +8,7 @@ from web import server
 
 client = TestClient(server.app)
 SUB = {"endpoint": "https://push.example/xyz", "keys": {"p256dh": "k", "auth": "a"}}
+ORIGIN = {"Origin": "http://testserver"}
 
 
 def test_pages_served():
@@ -34,11 +35,11 @@ def test_subscribe_validates_input():
     assert client.post("/api/unsubscribe", json={"endpoint": SUB["endpoint"]}).json()["removed"] == 1
 
 
-def test_alert_requires_token(monkeypatch):
-    assert client.post("/api/alert", json={}).status_code == 401
+def test_alert_requires_same_origin(monkeypatch):
+    assert client.post("/api/alert", json={}).status_code == 403
     calls = []
     monkeypatch.setattr(server.dispatch, "run", lambda **kw: calls.append(kw) or server.dispatch.Report(telegram_sent=1))
-    r = client.post("/api/alert", json={"district": "nauryzbay", "force": True}, headers={"X-Alert-Token": "test-token"})
+    r = client.post("/api/alert", json={"district": "nauryzbay", "force": True}, headers=ORIGIN)
     assert r.status_code == 200 and r.json()["telegram_sent"] == 1
     assert calls[0]["districts"] == ["Nauryzbay"] and calls[0]["force"] is True
     assert calls[0]["channels"] == ("telegram",)
@@ -46,7 +47,7 @@ def test_alert_requires_token(monkeypatch):
 
 def test_alert_disabled_without_token(monkeypatch):
     monkeypatch.setenv("ALERT_API_TOKEN", "")
-    assert client.post("/api/alert", json={}, headers={"X-Alert-Token": ""}).status_code == 503
+    assert client.post("/api/alert", json={}, headers=ORIGIN).status_code == 503
 
 
 def test_telegram_test_sends_selected_status_once_per_chat(monkeypatch):
@@ -58,7 +59,7 @@ def test_telegram_test_sends_selected_status_once_per_chat(monkeypatch):
     response = client.post(
         "/api/telegram-test",
         json={"status": "high_risk", "district": "nauryzbay"},
-        headers={"X-Alert-Token": "test-token"},
+        headers=ORIGIN,
     )
     assert response.status_code == 200
     assert response.json() == {"telegram_sent": 1, "skipped": 0, "errors": 0}
@@ -66,9 +67,9 @@ def test_telegram_test_sends_selected_status_once_per_chat(monkeypatch):
     assert "HIGH DANGER" in sent[0][1] and "ВЫСОКАЯ ОПАСНОСТЬ" in sent[0][1]
 
 
-def test_telegram_test_requires_token_and_valid_status():
-    assert client.post("/api/telegram-test", json={"status": "all_clear"}).status_code == 401
-    assert client.post("/api/telegram-test", json={"status": "custom"}, headers={"X-Alert-Token": "test-token"}).status_code == 422
+def test_telegram_test_requires_same_origin_and_valid_status():
+    assert client.post("/api/telegram-test", json={"status": "all_clear"}).status_code == 403
+    assert client.post("/api/telegram-test", json={"status": "custom"}, headers=ORIGIN).status_code == 422
 
 
 def test_test_push_only_to_own_subscription(monkeypatch):

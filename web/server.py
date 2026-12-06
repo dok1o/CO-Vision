@@ -9,14 +9,13 @@ This one process does everything users need without opening any app:
 """
 import asyncio
 import logging
-import secrets
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Literal, Optional
 from zoneinfo import ZoneInfo
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -176,12 +175,14 @@ def _check_device(device: str) -> str:
     return device
 
 
-def _require_alert_token(value: str) -> None:
-    expected = config.env("ALERT_API_TOKEN")
-    if not expected:
+def _require_dashboard_origin(request: Request) -> None:
+    """Keep the secret server-side and accept controls only from this dashboard origin."""
+    if not config.env("ALERT_API_TOKEN"):
         raise HTTPException(503, "ALERT_API_TOKEN is not configured on the server")
-    if not secrets.compare_digest(value.encode(), expected.encode()):
-        raise HTTPException(401, "Bad or missing X-Alert-Token")
+    origin = request.headers.get("origin", "").rstrip("/")
+    allowed = {config.public_url(), str(request.base_url).rstrip("/")}
+    if not origin or origin not in allowed:
+        raise HTTPException(403, "Dashboard controls are restricted to the same origin")
 
 
 # Pages
@@ -256,18 +257,18 @@ def api_test_push(body: EndpointIn):
 
 
 @app.post("/api/alert")
-def api_alert(body: AlertIn, x_alert_token: str = Header(default="")):
+def api_alert(body: AlertIn, request: Request):
     """Dashboard "Send alert" button: alert Telegram subscribers only."""
-    _require_alert_token(x_alert_token)
+    _require_dashboard_origin(request)
     district_list = [_check_district(body.district)] if body.district else None
     return dispatch.run(force=body.force, districts=district_list, store=store,
                         channels=("telegram",)).as_dict()
 
 
 @app.post("/api/telegram-test")
-def api_telegram_test(body: TelegramTestIn, x_alert_token: str = Header(default="")):
+def api_telegram_test(body: TelegramTestIn, request: Request):
     """Send one of two labelled demo statuses to Telegram, never browser push."""
-    _require_alert_token(x_alert_token)
+    _require_dashboard_origin(request)
     district = _check_district(body.district) if body.district else None
     message = {
         "all_clear": (

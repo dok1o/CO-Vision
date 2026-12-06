@@ -77,7 +77,7 @@ All parts share one SQLite file. The schedule lives in one place (the server), s
 - **One alert rule** in `notify/rules.py`, shared by the bot, the server and the CLI.
 - **Messages stay within 160 characters.** Tests check every district, language, appliance and label combination. Note: a real SMS in Cyrillic (UCS-2) holds only 70 characters per segment, so SMS 112 delivery would need a shorter RU/KZ variant.
 - **Secrets only in `.env`** (bot token, VAPID private key, alert token). `.env` and `data/notify.db` are git-ignored.
-- **Protected alert endpoint.** `POST /api/alert` needs the `X-Alert-Token` header. If no token is configured, the endpoint is disabled (HTTP 503). It does not trust "localhost", because behind ngrok every request looks local.
+- **Protected alert endpoint.** `POST /api/alert` keeps `ALERT_API_TOKEN` only in the server `.env` and accepts dashboard controls only from the configured `PUBLIC_URL` or direct server origin. If no token is configured, the endpoint is disabled (HTTP 503).
 - **Push to self only.** `/api/test-push` sends only to the caller's own subscription.
 
 ## Configuration (`.env`)

@@ -19,7 +19,7 @@ Then open the local URL printed in the terminal.
 - Green, yellow and red district fills driven by each district's 48-hour peak risk.
 - Instant appliance switch for a stove, open-chamber gas appliance, or closed-chamber turbo appliance; the full map, chart, district scores, and ensemble distribution recalculate without another API request.
 - Emergency Dept view ranks all eight districts for the local 20:00–08:00 night and exposes the alert rule: deterministic red risk plus at least 60% red ensemble scenarios.
-- Configurable notification POST to `/api/alert` with `X-Alert-Token`; the server address is stored locally and the token only for the browser session, so credentials are never committed.
+- Same-origin notification POST to `/api/alert`; `ALERT_API_TOKEN` stays in the server `.env` and is never exposed to the browser or committed.
 - Four-part risk card: what, when, real ensemble probability, and recommended action.
 - Three-way distribution across 51 ECMWF IFS scenarios: low, watch, and high.
 - 48-hour risk timeline and transparent factor contributions.

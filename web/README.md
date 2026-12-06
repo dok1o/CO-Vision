@@ -49,7 +49,7 @@ Check before the defence: **Send a test alert** on each device; the system notif
 | POST | `/api/subscribe` | Save a push subscription with district, appliance, language and label |
 | POST | `/api/unsubscribe` | Remove a push subscription |
 | POST | `/api/test-push` | Send tonight's alert to the caller's own subscription |
-| POST | `/api/alert` | Dashboard button; needs `X-Alert-Token` ([details](../docs/CONTRACT.md#alert-api)) |
+| POST | `/api/alert` | Same-origin dashboard control; secret remains in server `.env` ([details](../docs/CONTRACT.md#alert-api)) |
 | GET | `/health` | Liveness check |
 
 Set `ALERT_SCHEDULE=off` to disable the evening checks (for example on a second copy of the server).

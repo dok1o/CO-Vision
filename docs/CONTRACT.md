@@ -53,7 +53,7 @@ The dashboard's **Send alert** button calls the alert server (`web/server.py`) a
 
 ```
 POST /api/alert
-X-Alert-Token: <ALERT_API_TOKEN from .env>
+Origin: <the dashboard PUBLIC_URL>
 Content-Type: application/json
 
 {"district": "Nauryzbay", "force": true}
@@ -68,18 +68,7 @@ Response:
 {"telegram_sent": 2, "push_sent": 0, "skipped": 1, "errors": 0, "removed": 0}
 ```
 
-Python example for Streamlit:
-
-```python
-import os, requests
-r = requests.post(
-    os.getenv("ALERT_API_URL", "http://localhost:8000") + "/api/alert",
-    json={"district": district, "force": True},
-    headers={"X-Alert-Token": os.getenv("ALERT_API_TOKEN", "")},
-    timeout=15,
-)
-st.success(f"Sent: {r.json()}")
-```
+`ALERT_API_TOKEN` remains in the server's private `.env` file. The browser never receives it. The endpoint accepts controls only from the same origin as the dashboard (`PUBLIC_URL` or the direct server origin).
 
 ## Telegram demo status API
 
@@ -87,7 +76,7 @@ The dashboard has two protected Telegram demo actions. Both messages are clearly
 
 ```http
 POST /api/telegram-test
-X-Alert-Token: <ALERT_API_TOKEN from .env>
+Origin: <the dashboard PUBLIC_URL>
 Content-Type: application/json
 
 {"status":"all_clear","district":"Nauryzbay"}
