@@ -8,6 +8,21 @@ Built for AIH 2026, "Carbon Monoxide" case.
 the eight-district snapshot bundled with this branch. See the [weather handoff](data/README.md)
 for live refresh, individual ensemble members, the archive export and model input limits.
 
+**Local dashboard rehearsal (Windows).** Install `python -m pip install -r requirements.txt` once.
+From the repository root run:
+
+```powershell
+$env:RISK_SOURCE = "model"
+$env:ALERT_SCHEDULE = "off"
+python -m uvicorn web.server:app --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000 and wait for the Python model banner and eight districts.
+For an offline rehearsal keep the local server running, disconnect the internet and reload
+in the same browser. District outlines and scores are local; the street basemap uses online tiles.
+For a phone rehearsal use a dedicated test bot and a single test subscription. The manual
+Telegram button sends to every Telegram subscription for the selected district.
+
 > The model runs on this branch. See the [analyst handoff](model/README.md) for the forecast contract, historical results, evidence and English defence notes.
 
 ## The problem

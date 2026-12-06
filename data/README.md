@@ -10,9 +10,9 @@ python -m model.weather
 ```
 
 The first weather command replays the most recent complete snapshot. The bundled one was
-retrieved on 5 December 2026 at 20:38–20:39 Almaty time and covers the nights of 5 and
-6 December. The refresh command uses the current local date. Run it again on the morning
-of 6 December for the latest forecast before the demo. The final command produces
+retrieved on 6 December 2026 at 08:41–08:44 Almaty time and covers the nights of 6 and
+7 December. The refresh command uses the current local date. Run it before the demo
+to collect the latest forecast. The final command produces
 `model/forecast.json` using the same weather inputs.
 
 The command prints each source and its UTC retrieval time. The optional JSON output

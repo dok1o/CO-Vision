@@ -402,15 +402,19 @@ function renderBacktest() {
   $('backtest-case-mean').textContent = caseMean; $('backtest-control-mean').textContent = controlMean; $('backtest-summary').textContent = tr('backtestSummary', { cases: caseMean, controls: controlMean, n: data.cases.n });
   $('backtest-cases').innerHTML = data.studies.map((study) => `<article class="case-chart-card"><h3>${backtestPlace(study)}</h3><div class="case-chart-meta"><span>${formatReplayDate(study.night)}</span><a href="${study.source}" target="_blank" rel="noreferrer">${tr('openSource')}</a></div><div class="case-mini-chart">${caseMiniChart(study)}</div><div class="case-chart-legend"><span><i></i>${tr('incidentValue')}: ${study.index.toFixed(1)}</span><span><i></i>${tr('controlsValue')}: ${study.controls.length}</span></div></article>`).join('');
 }
+function eligibleForAlert(result) {
+  return result.card ? result.card.should_alert === true && !result.saved :
+    result.nightPeak.score >= 60 && result.ensemble?.nightRedPercent >= 60;
+}
 function eligibleAlerts() {
-  return [...state.forecasts.values()].filter((result) => result.nightPeak.score >= 60 && result.ensemble?.nightRedPercent >= 60);
+  return [...state.forecasts.values()].filter(eligibleForAlert);
 }
 function renderEmergency() {
   if (!$('emergency-list')) return;
   $('emergency-device').textContent = deviceLabel();
   const ordered = [...state.forecasts.values()].sort((a, b) => b.nightPeak.score - a.nightPeak.score);
   $('emergency-list').innerHTML = ordered.map((result, index) => {
-    const score = result.nightPeak.score, confidence = result.ensemble?.nightRedPercent, canAlert = score >= 60 && confidence >= 60;
+    const score = result.nightPeak.score, confidence = result.ensemble?.nightRedPercent, canAlert = eligibleForAlert(result);
     const redHours = result.nightHours.filter((hour) => hour.score >= 60).length;
     return `<div class="emergency-row"><div class="emergency-rank"><b>${String(index + 1).padStart(2, '0')}</b><strong>${districtName(result.district)}</strong></div><strong class="emergency-score">${Math.round(score)}</strong><span class="risk-badge ${level(score)}">${levelLabel(score)}</span><span class="emergency-red-hours">${redHours}</span><span class="emergency-confidence">${Number.isFinite(confidence) ? tr('redAgreement', { value: Math.round(confidence) }) : tr('unavailable')}</span><span class="alert-rule ${canAlert ? 'yes' : 'no'}">${tr(canAlert ? 'alertYes' : 'alertNo')}</span><button type="button" class="row-alert-button" data-alert-district="${result.district.id}"${state.alertSending ? ' disabled' : ''}>${tr('sendAlert')}</button></div>`;
   }).join('');
@@ -555,9 +559,9 @@ async function loadModelCards() {
     if (!cards || cards.length !== 8) throw error;
   }
   state.forecasts.clear();
-  cards.forEach((c,i) => state.forecasts.set(DISTRICTS[i].id, modelResult(DISTRICTS[i],c)));
+  cards.forEach((c,i) => state.forecasts.set(DISTRICTS[i].id, {...modelResult(DISTRICTS[i],c), saved: offline}));
   state.lastUpdated = new Date(cards[0].forecast_retrieved_utc); state.demo = false;
-  COPY.en.modelSource = COPY.ru.modelSource = COPY.kk.modelSource = offline
+  COPY.en.modelSource = COPY.ru.modelSource = COPY.kk.modelSource = offline || cards.some(c => c.weather_expired)
     ? `Offline — saved Python model for ${cards[0].night}; retrieved ${cards[0].forecast_retrieved_utc}.`
     : `Python model v0 · GFS 31 · night ${cards[0].night} (20:00–08:00 Almaty).`;
   state.bannerKey = 'modelSource'; state.bannerVars = {};
