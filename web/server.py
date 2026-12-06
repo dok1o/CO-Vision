@@ -205,7 +205,10 @@ def _require_dashboard_origin(request: Request, token: str = "") -> None:
     allowed = {config.public_url(), str(request.base_url).rstrip("/")}
     if not origin or origin not in allowed:
         raise HTTPException(403, "Dashboard controls are restricted to the same origin")
-    if not _is_operator_laptop(request) and not secrets.compare_digest(token.encode(), expected.encode()):
+    # Demo default: the public address sends with one click too. Set ALERT_PUBLIC_TOKEN=on
+    # to require X-Alert-Token through ngrok (anyone with the URL could otherwise send).
+    public_needs_token = config.env("ALERT_PUBLIC_TOKEN", "off").lower() == "on"
+    if public_needs_token and not _is_operator_laptop(request) and not secrets.compare_digest(token.encode(), expected.encode()):
         raise HTTPException(401, "Through the public address, send X-Alert-Token")
 
 

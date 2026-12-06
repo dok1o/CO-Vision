@@ -124,7 +124,7 @@ def test_dashboard_controls_require_configured_origin():
         assert error.status_code == 403
 
 
-def test_public_address_needs_token_operator_laptop_does_not():
+def test_public_address_needs_token_only_when_enabled(monkeypatch):
     from types import SimpleNamespace
 
     import pytest
@@ -134,7 +134,10 @@ def test_public_address_needs_token_operator_laptop_does_not():
         headers = {"origin": "http://localhost:8000", **(extra or {})}
         return SimpleNamespace(client=SimpleNamespace(host=host), headers=headers, base_url="http://localhost:8000/")
 
-    server._require_dashboard_origin(req("127.0.0.1"))  # operator laptop: no token
+    proxied = {"x-forwarded-for": "203.0.113.5"}
+    server._require_dashboard_origin(req("127.0.0.1", proxied))  # demo default: one click via ngrok too
+    monkeypatch.setenv("ALERT_PUBLIC_TOKEN", "on")
+    server._require_dashboard_origin(req("127.0.0.1"))  # operator laptop: never a token
     with pytest.raises(HTTPException) as e:  # ngrok: loopback + forwarding header, forged Origin
         server._require_dashboard_origin(req("127.0.0.1", {"x-forwarded-for": "203.0.113.5"}))
     assert e.value.status_code == 401

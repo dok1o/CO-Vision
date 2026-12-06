@@ -49,7 +49,7 @@ evening alerts. Ctrl+C stops both.
 **4. Demo flow.**
 
 1. **Public dashboard**: the map and risk card for each district answer the four case questions. Switch the appliance to see the index change.
-2. **Emergency Dept view**: districts sorted by tonight's risk, with "Alert: YES/NO" from the alert rule. Click **Send alert** on a row (that district's subscribers) or **Send alert to all subscribers**. On the server laptop (`http://localhost:8000`) this is one click. Through the public ngrok address the page asks once for `ALERT_API_TOKEN` from `.env`, so the audience cannot send alerts. The page shows how many Telegram messages were sent.
+2. **Emergency Dept view**: districts sorted by tonight's risk, with "Alert: YES/NO" from the alert rule. Click **Send alert** on a row (that district's subscribers) or **Send alert to all subscribers**. It is one click, on the laptop and through the public ngrok address. Anyone who has the public address can therefore send; after the defense, set `ALERT_PUBLIC_TOKEN=on` in `.env` so the public address asks once for `ALERT_API_TOKEN`. The page shows how many Telegram messages were sent.
 3. **Telegram demo**: send a clearly labelled `[DEMO]` "all clear" or "high danger" status through the bot (`POST /api/telegram-test`, same token rule). Use it to show a red alert on a calm night.
 4. **Expert view**: hourly weather inputs, model output and the Almaty wind rose behind each score.
 5. **Replay** and **Backtest**: past incident nights and the pilot results, shown honestly (the red threshold never fired).
