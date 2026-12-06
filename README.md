@@ -50,7 +50,9 @@ evening alerts. Ctrl+C stops both.
 
 1. **Public dashboard**: the map and risk card for each district answer the four case questions. Switch the appliance to see the index change.
 2. **Emergency Dept view**: districts sorted by tonight's risk, with "Alert: YES/NO" from the alert rule. Click **Send alert** on a row and enter `ALERT_API_TOKEN` once. Every Telegram subscriber of that district receives the alert, and the page shows how many messages were sent.
-3. **Backtest & replay**: past incident nights and the pilot results, shown honestly (the red threshold never fired).
+3. **Telegram demo**: send a clearly labelled `[DEMO]` "all clear" or "high danger" status through the bot (`POST /api/telegram-test`, same token). Use it to show a red alert on a calm night.
+4. **Expert view**: hourly weather inputs, model output and the Almaty wind rose behind each score.
+5. **Replay** and **Backtest**: past incident nights and the pilot results, shown honestly (the red threshold never fired).
 
 **Offline.** Keep the local server running, disconnect the internet and reload. The dashboard shows the
 cached forecast with its retrieval time (`python -m data.weather --offline` replays the bundled snapshot;
